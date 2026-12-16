@@ -40,7 +40,7 @@ async function Oeuvre({ params }: { params: Params }) {
   const { sb, user } = await moi();
 
   const { data } = await sb.from("artworks")
-    .select("id, user_id, title, category, description, price, image_url, images, dimensions, materials, availability, delay_days, delivery_modes, status, created_at, artiste:profiles(id, full_name, city, avatar_url)")
+    .select("id, user_id, title, category, description, price, image_url, images, dimensions, materials, availability, delay_days, delivery_modes, status, created_at, artiste:profiles!artworks_user_id_fkey(id, full_name, city, avatar_url)")
     .eq("id", id).maybeSingle();
   const o = data as unknown as OeuvreComplete | null;
   if (!o) notFound();

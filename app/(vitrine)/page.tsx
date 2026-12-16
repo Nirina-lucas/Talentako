@@ -57,7 +57,6 @@ export default function Accueil() {
       </Suspense>
 
       <Pied />
-      <VitrineVie />
     </div>
   );
 }
@@ -73,7 +72,7 @@ async function Contenu() {
   const [{ data: meilleurs }, { data: oeuvres }, { data: artistes, count: nbArtistes }, { data: prix, count: nbOeuvres }] = await Promise.all([
     sb.from("artist_stats").select("artist_id, note, nb_avis, nb_ventes").not("note", "is", null)
       .order("note", { ascending: false }).order("nb_avis", { ascending: false }).limit(1),
-    sb.from("artworks").select("id, title, category, price, image_url, images, profiles(full_name, city)")
+    sb.from("artworks").select("id, title, category, price, image_url, images, profiles!artworks_user_id_fkey(full_name, city)")
       .eq("status", "disponible").order("created_at", { ascending: false }).limit(3),
     sb.from("profiles").select("id, specialties", { count: "exact" }).eq("role", "artiste").order("created_at", { ascending: false }).limit(500),
     sb.from("artworks").select("category, price", { count: "exact" }).eq("status", "disponible").limit(1000),
@@ -250,6 +249,7 @@ async function Contenu() {
           <div><b>3</b><span>paiements mobiles acceptés</span></div>
         </section>
       </div>
+      <VitrineVie />
     </>
   );
 }

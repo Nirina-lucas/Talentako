@@ -40,7 +40,7 @@ async function Formulaire({ params, searchParams }: { params: Params; searchPara
   if (!user) redirect(`/connexion?suite=${encodeURIComponent(`/oeuvres/${id}/commander`)}`);
 
   const { data } = await sb.from("artworks")
-    .select("id, user_id, title, price, image_url, images, delivery_modes, status, artiste:profiles(full_name, city)")
+    .select("id, user_id, title, price, image_url, images, delivery_modes, status, artiste:profiles!artworks_user_id_fkey(full_name, city)")
     .eq("id", id).maybeSingle();
   const o = data as unknown as OeuvreCommande | null;
   if (!o) notFound();

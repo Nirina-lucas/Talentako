@@ -15,16 +15,23 @@ export function VitrineVie() {
     const nettoyage: (() => void)[] = [];
 
     // ── Apparitions au défilement ──
-    const blocs = racine.querySelectorAll<HTMLElement>("[data-revele], [data-cascade]");
     if (reduit || !("IntersectionObserver" in window)) {
-      blocs.forEach((el) => el.classList.add("vu"));
+      racine.querySelectorAll<HTMLElement>("[data-revele], [data-cascade]").forEach((el) => el.classList.add("vu"));
     } else {
       const io = new IntersectionObserver(
         (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); } }),
-        { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
       );
-      blocs.forEach((el) => io.observe(el));
-      nettoyage.push(() => io.disconnect());
+      const suivre = () => racine.querySelectorAll<HTMLElement>("[data-revele]:not(.vu):not([data-suivi]), [data-cascade]:not(.vu):not([data-suivi])")
+        .forEach((el) => { el.dataset.suivi = "1"; io.observe(el); });
+      suivre();
+      // Le contenu sous le héro arrive en différé (données de la base) : on suit aussi les blocs ajoutés ensuite
+      const mo = new MutationObserver(suivre);
+      mo.observe(racine, { childList: true, subtree: true });
+      // Sécurité : ce qui est déjà à l'écran apparaît au plus tard après 1,5 s
+      const filet = setTimeout(() => racine.querySelectorAll<HTMLElement>("[data-revele]:not(.vu), [data-cascade]:not(.vu)")
+        .forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add("vu"); }), 1500);
+      nettoyage.push(() => { io.disconnect(); mo.disconnect(); clearTimeout(filet); });
     }
     if (reduit) return () => nettoyage.forEach((f) => f());
 
