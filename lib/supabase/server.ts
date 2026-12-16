@@ -1,0 +1,54 @@
+import { createServerClient } from "@supabase/ssr";
+import { cookies } from "next/headers";
+
+// Client Supabase côté serveur (Server Components, Server Actions, Route Handlers).
+// La session vit dans les cookies ; proxy.ts la rafraîchit à chaque requête.
+export async function supabaseServeur() {
+  const jar = await cookies();
+  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => jar.getAll(),
+      setAll: (aPoser) => {
+        try {
+          aPoser.forEach(({ name, value, options }) => jar.set(name, value, options));
+        } catch {
+          // Appelé depuis un Server Component : sans effet, proxy.ts s'en charge.
+        }
+      },
+    },
+  });
+}
+
+// Utilisateur connecté et son profil (ou null)
+export async function moi() {
+  const sb = await supabaseServeur();
+  const { data } = await sb.auth.getUser();
+  if (!data.user) return { sb, user: null, profil: null };
+  const { data: profil } = await sb.from("profiles").select("*").eq("id", data.user.id).maybeSingle();
+  return { sb, user: data.user, profil: profil as Profil | null };
+}
+
+export type Profil = {
+  id: string;
+  full_name: string | null;
+  city: string | null;
+  bio: string | null;
+  role: "artiste" | "client";
+  avatar_url: string | null;
+  cover_url: string | null;
+  specialties: string[] | null;
+  years_exp: number | null;
+  base_price: number | null;
+  delivery: string | null;
+  available: boolean | null;
+  available_from: string | null;
+  whatsapp: string | null;
+  contact_email: string | null;
+  facebook: string | null;
+  instagram: string | null;
+  tiktok: string | null;
+  links: { label: string; url: string }[] | null;
+  contacts_visible: Record<string, boolean> | null;
+  onboarded: boolean | null;
+  created_at: string;
+};
