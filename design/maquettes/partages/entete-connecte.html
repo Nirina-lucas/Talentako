@@ -1,0 +1,18 @@
+<header data-actif="{{actif}}">
+  <a class="logo" href="1-Accueil.html"><span class="m">T</span><span><b>Talentako</b><small>Réseau des arts à Madagascar</small></span></a>
+  <nav>
+    <a data-p="decouvrir" href="1-Accueil.html">Découvrir</a>
+    <a data-p="artistes" href="2-Artistes.html">Artistes</a>
+    <a data-p="tarifs" href="3-Demandes.html">Demandes de devis</a>
+    <a data-p="communaute" href="4-Communaute.html">Communauté</a>
+  </nav>
+  <a class="ic-entete cloche" href="#notifs" title="Notifications"><svg class="i"><use href="#i-cloche"/></svg><i>4</i></a>
+  <a class="ic-entete" data-p="messages" href="5-Messagerie.html" title="Messages"><svg class="i"><use href="#i-bulle"/></svg><i>3</i></a>
+  <a class="btn btn-accent" href="#publier" style="height:46px;margin-right:16px"><svg class="i"><use href="#i-plus"/></svg>Publier</a>
+  <a class="moi" href="#moi"><span class="avatar">{{init}}</span><span>{{qui}}<small>{{role}}</small></span><svg class="i fleche-bas"><use href="#i-bas"/></svg></a>
+</header>
+<x-partage nom="nav-mobile" actif="{{actif}}" init="{{init}}"></x-partage>
+<x-partage nom="modale-publier"></x-partage>
+<x-partage nom="notifs"></x-partage>
+<x-partage nom="menu-moi" init="{{init}}" qui="{{qui}}" role="{{role}}"></x-partage>
+<x-partage nom="modale-discussion"></x-partage>

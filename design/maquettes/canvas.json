@@ -1,0 +1,407 @@
+{
+  "titre": "TALENTAKO",
+  "description": "Refonte du réseau des arts à Madagascar. Accueil sombre, app en clair. Devis à prix souhaité publiés dans la Communauté, notifications, fenêtre « Publier », profils avec réseaux, notes et ventes.",
+  "ordre": [
+    "0-Charte.html",
+    "0b-Mouvement.html",
+    "1-Accueil.html",
+    "2-Artistes.html",
+    "7-Fiche-artiste.html",
+    "8-Oeuvre.html",
+    "8b-Commande.html",
+    "8c-Commande-envoyee.html",
+    "3b-Demandes-visiteur.html",
+    "3c-Publier-demande.html",
+    "3-Demandes.html",
+    "5-Messagerie.html",
+    "5b-Proposition-acceptee.html",
+    "5e-Remise-artiste.html",
+    "5f-Confirmer-reception.html",
+    "5c-Oeuvre-remise.html",
+    "5d-Donner-avis.html",
+    "4-Communaute.html",
+    "9-Discussion.html",
+    "9b-Nouvelle-discussion.html",
+    "6-Connexion.html",
+    "6b-Inscription.html",
+    "6c-Inscription-compte.html",
+    "6d-Inscription-profil.html",
+    "6e-Inscription-arts.html",
+    "12-Mon-profil.html",
+    "10-Publier-oeuvre.html",
+    "11-Notifications.html",
+    "13-Menu-compte.html",
+    "app-01-Accueil.html",
+    "app-02-Artistes.html",
+    "app-03-Fiche-artiste.html",
+    "app-04-Oeuvre.html",
+    "app-05-Commande.html",
+    "app-06-Demandes.html",
+    "app-07-Publier-demande.html",
+    "app-08-Messages.html",
+    "app-09-Conversation.html",
+    "app-10-Communaute.html",
+    "app-11-Discussion.html",
+    "app-12-Profil.html",
+    "app-13-Publier-oeuvre.html",
+    "app-14-Notifications.html",
+    "app-15-Connexion.html"
+  ],
+  "ecrans": {
+    "0-Charte.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3900,
+      "titre": "0 · Design system"
+    },
+    "1-Accueil.html": {
+      "x": 0,
+      "y": 4600,
+      "w": 1440,
+      "h": 3880,
+      "titre": "1 · Accueil (vitrine, sombre)"
+    },
+    "2-Artistes.html": {
+      "x": 1600,
+      "y": 4600,
+      "w": 1440,
+      "h": 2430,
+      "titre": "2 · Artistes : recherche par catégorie d'art"
+    },
+    "7-Fiche-artiste.html": {
+      "x": 3200,
+      "y": 4600,
+      "w": 1440,
+      "h": 1480,
+      "titre": "7 · Fiche artiste : note, ventes, contacts"
+    },
+    "8-Oeuvre.html": {
+      "x": 4800,
+      "y": 4600,
+      "w": 1440,
+      "h": 1520,
+      "titre": "8 · Fiche œuvre"
+    },
+    "8b-Commande.html": {
+      "x": 6400,
+      "y": 4600,
+      "w": 1440,
+      "h": 990,
+      "titre": "8b · Commander"
+    },
+    "8c-Commande-envoyee.html": {
+      "x": 8000,
+      "y": 4600,
+      "w": 1440,
+      "h": 900,
+      "titre": "8c · Commande envoyée"
+    },
+    "3b-Demandes-visiteur.html": {
+      "x": 0,
+      "y": 9180,
+      "w": 1440,
+      "h": 1780,
+      "titre": "3b · Demandes, visiteur (prix cachés)"
+    },
+    "3c-Publier-demande.html": {
+      "x": 1600,
+      "y": 9180,
+      "w": 1440,
+      "h": 1680,
+      "titre": "3c · Le client publie sa demande avec son prix souhaité"
+    },
+    "3-Demandes.html": {
+      "x": 3200,
+      "y": 9180,
+      "w": 1440,
+      "h": 1690,
+      "titre": "3 · L'artiste confirme l'offre ou contacte"
+    },
+    "5-Messagerie.html": {
+      "x": 4800,
+      "y": 9180,
+      "w": 1440,
+      "h": 1000,
+      "titre": "5 · Messagerie : offres confirmées"
+    },
+    "5b-Proposition-acceptee.html": {
+      "x": 6400,
+      "y": 9180,
+      "w": 1440,
+      "h": 1000,
+      "titre": "5b · Artiste choisi, acompte"
+    },
+    "4-Communaute.html": {
+      "x": 0,
+      "y": 12160,
+      "w": 1440,
+      "h": 2040,
+      "titre": "4 · Communauté : demandes de devis, j'aime, commentaires, contacter"
+    },
+    "9-Discussion.html": {
+      "x": 1600,
+      "y": 12160,
+      "w": 1440,
+      "h": 1450,
+      "titre": "9 · Une publication et ses commentaires"
+    },
+    "9b-Nouvelle-discussion.html": {
+      "x": 3200,
+      "y": 12160,
+      "w": 1440,
+      "h": 1000,
+      "titre": "9b · Lancer une discussion"
+    },
+    "6-Connexion.html": {
+      "x": 0,
+      "y": 14900,
+      "w": 1440,
+      "h": 900,
+      "titre": "6 · Connexion"
+    },
+    "6b-Inscription.html": {
+      "x": 1600,
+      "y": 14900,
+      "w": 1440,
+      "h": 900,
+      "titre": "6b · Inscription 1/4 : Google ou e-mail"
+    },
+    "12-Mon-profil.html": {
+      "x": 8000,
+      "y": 14900,
+      "w": 1440,
+      "h": 1820,
+      "titre": "12 · Mon profil : infos, WhatsApp, e-mail, réseaux, liens"
+    },
+    "10-Publier-oeuvre.html": {
+      "x": 9600,
+      "y": 14900,
+      "w": 1440,
+      "h": 1000,
+      "titre": "10 · Publier une œuvre : fenêtre au centre"
+    },
+    "11-Notifications.html": {
+      "x": 11200,
+      "y": 14900,
+      "w": 1440,
+      "h": 1000,
+      "titre": "11 · Notifications : cloche et message après action"
+    },
+    "13-Menu-compte.html": {
+      "x": 12800,
+      "y": 14900,
+      "w": 1440,
+      "h": 900,
+      "titre": "13 · Menu du compte (liste déroulante sous l'avatar)"
+    },
+    "5c-Oeuvre-remise.html": {
+      "x": 11200,
+      "y": 9180,
+      "w": 1440,
+      "h": 1000,
+      "titre": "5c · Réception confirmée : la carte d'avis"
+    },
+    "5d-Donner-avis.html": {
+      "x": 12800,
+      "y": 9180,
+      "w": 1440,
+      "h": 1000,
+      "titre": "5d · Donner son avis : fenêtre au centre"
+    },
+    "5e-Remise-artiste.html": {
+      "w": 1440,
+      "h": 1000,
+      "x": 8000,
+      "y": 9180,
+      "titre": "5e · Côté artiste : « Marquer l'œuvre comme remise »"
+    },
+    "5f-Confirmer-reception.html": {
+      "w": 1440,
+      "h": 1000,
+      "x": 9600,
+      "y": 9180,
+      "titre": "5f · Côté client : « Avez-vous bien reçu ? »"
+    },
+    "0b-Mouvement.html": {
+      "x": 1600,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "titre": "0b · Mouvement (interactif : survole et clique)"
+    },
+    "6c-Inscription-compte.html": {
+      "w": 1440,
+      "h": 900,
+      "x": 3200,
+      "y": 14900,
+      "titre": "6c · Inscription 2/4 : artiste ou client"
+    },
+    "6d-Inscription-profil.html": {
+      "w": 1440,
+      "h": 900,
+      "x": 4800,
+      "y": 14900,
+      "titre": "6d · Inscription 3/4 : nom et ville"
+    },
+    "6e-Inscription-arts.html": {
+      "w": 1440,
+      "h": 900,
+      "x": 6400,
+      "y": 14900,
+      "titre": "6e · Inscription 4/4 : vos arts (artistes)"
+    },
+    "app-01-Accueil.html": {
+      "x": 0,
+      "y": 17620,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 1 · Découvrir"
+    },
+    "app-02-Artistes.html": {
+      "x": 480,
+      "y": 17620,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 2 · Artistes"
+    },
+    "app-03-Fiche-artiste.html": {
+      "x": 960,
+      "y": 17620,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 3 · Fiche artiste"
+    },
+    "app-04-Oeuvre.html": {
+      "x": 1440,
+      "y": 17620,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 4 · Œuvre"
+    },
+    "app-05-Commande.html": {
+      "x": 1920,
+      "y": 17620,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 5 · Commander"
+    },
+    "app-06-Demandes.html": {
+      "x": 0,
+      "y": 19164,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 6 · Demandes de devis"
+    },
+    "app-07-Publier-demande.html": {
+      "x": 480,
+      "y": 19164,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 7 · Publier une demande"
+    },
+    "app-08-Messages.html": {
+      "x": 960,
+      "y": 19164,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 8 · Messages"
+    },
+    "app-09-Conversation.html": {
+      "x": 1440,
+      "y": 19164,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 9 · Conversation"
+    },
+    "app-10-Communaute.html": {
+      "x": 0,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 10 · Communauté"
+    },
+    "app-11-Discussion.html": {
+      "x": 480,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 11 · Discussion"
+    },
+    "app-12-Profil.html": {
+      "x": 960,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 12 · Profil"
+    },
+    "app-13-Publier-oeuvre.html": {
+      "x": 1440,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 13 · Publier une œuvre (feuille)"
+    },
+    "app-14-Notifications.html": {
+      "x": 1920,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 14 · Notifications"
+    },
+    "app-15-Connexion.html": {
+      "x": 2400,
+      "y": 20708,
+      "w": 390,
+      "h": 844,
+      "titre": "App · 15 · Connexion"
+    }
+  },
+  "titres": [
+    {
+      "texte": "Design system",
+      "x": 0,
+      "y": -320
+    },
+    {
+      "texte": "A · Découvrir et commander une œuvre",
+      "x": 0,
+      "y": 4280
+    },
+    {
+      "texte": "B · Demande de devis : prix souhaité, offre confirmée",
+      "x": 0,
+      "y": 8860
+    },
+    {
+      "texte": "C · Communauté",
+      "x": 0,
+      "y": 11840
+    },
+    {
+      "texte": "D · Compte, profil, publier, notifications",
+      "x": 0,
+      "y": 14580
+    },
+    {
+      "texte": "Application mobile (390 × 844)",
+      "x": 0,
+      "y": 16980
+    },
+    {
+      "texte": "App · Découvrir et commander",
+      "x": 0,
+      "y": 17300
+    },
+    {
+      "texte": "App · Devis et messages",
+      "x": 0,
+      "y": 18844
+    },
+    {
+      "texte": "App · Communauté, profil, compte",
+      "x": 0,
+      "y": 20388
+    }
+  ]
+}

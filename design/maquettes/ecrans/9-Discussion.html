@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>9 · Discussion (communauté)</title>
+<style>
+.retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+.retour svg.i { width: 17px; height: 17px; }
+.corps { display: grid; grid-template-columns: 1fr 340px; gap: 48px; padding-top: 24px; }
+.sujet { background: var(--nuit-2); border-radius: 22px; padding: 28px 30px; }
+.meta { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--encre-3); }
+.meta b { color: var(--encre); font-weight: 600; }
+.av { width: 46px; height: 46px; border-radius: 50%; background: var(--accent) center / cover; color: var(--accent-encre); display: grid; place-items: center; font-weight: 700; font-size: 15px; flex: none; }
+.cat { margin-left: auto; height: 30px; padding: 0 13px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--encre); }
+.sujet h1 { margin-top: 18px; font: 500 38px/1.12 "Montserrat"; letter-spacing: -.02em; }
+.sujet p { margin-top: 14px; font-size: 16.5px; line-height: 1.65; color: var(--encre-2); }
+.sujet .photos { display: flex; gap: 10px; margin-top: 18px; }
+.sujet .photos span { width: 200px; height: 140px; border-radius: 14px; background: center / cover; }
+.reponses h2 { margin: 34px 0 6px; font: 600 18px/1.2 "Montserrat"; }
+.rep { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--trait); }
+.rep p { margin-top: 6px; font-size: 15.5px; color: var(--encre-2); line-height: 1.6; }
+.rep .act { margin-top: 8px; display: flex; gap: 16px; font-size: 13.5px; color: var(--encre-3); }
+.saisie { margin-top: 24px; background: var(--nuit-2); border-radius: 20px; padding: 18px; }
+.saisie .z { min-height: 90px; font-size: 15px; color: var(--encre-3); }
+.saisie .b { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.saisie .b span { font-size: 13.5px; color: var(--encre-3); display: inline-flex; gap: 6px; align-items: center; }
+.cote { display: grid; gap: 16px; align-content: start; }
+.encart { background: var(--nuit-2); border-radius: 20px; padding: 22px; }
+.encart h3 { font: 600 17px/1.25 "Montserrat"; }
+.encart p { margin-top: 6px; font-size: 14px; color: var(--encre-2); }
+.encart .btn { width: 100%; justify-content: center; margin-top: 14px; }
+.liens { margin-top: 10px; display: grid; gap: 10px; }
+.liens a { font-size: 14.5px; line-height: 1.35; }
+.liens a small { display: block; color: var(--encre-3); font-size: 12.5px; }
+.rep .act { gap: 18px; }
+.rep .act a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; transition: color .2s; }
+.rep .act a:hover { color: var(--encre); }
+.rep .act svg.i { width: 15px; height: 15px; }
+.rep .act a:last-child { color: var(--accent); }
+.reactions { display: flex; gap: 6px; margin-top: 18px; }
+.reactions .r { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--encre-2); background: var(--nuit); transition: background-color .2s, transform .15s; }
+.reactions .r:active { transform: scale(.94); }
+.reactions .r svg.i { width: 17px; height: 17px; }
+.reactions .aime { color: #C2413A; }
+.reactions .aime svg.i { fill: #C2413A; stroke: #C2413A; }
+.reactions .contact { margin-left: auto; color: var(--accent); }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="communaute" init="LV" qui="Lalao V." role="Artiste"></x-partage>
+<div class="cadre">
+  <a class="retour" href="4-Communaute.html"><svg class="i"><use href="#i-retour"/></svg>Communauté</a>
+  <div class="corps">
+    <div>
+      <article class="sujet">
+        <div class="meta"><span class="av" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><span><b>Fanja Rakoto</b> · Antananarivo · il y a 3 jours</span><span class="cat">Tarifs</span></div>
+        <h1>Combien demandez-vous pour une fresque de 6 m² ?</h1>
+        <p>Un restaurant me demande un devis. Mur intérieur, peinture acrylique, je fournis le matériel. Je ne sais pas où me placer : je pensais à 250 000 Ar, mais j'ai peur que ce soit trop ou pas assez.</p>
+        <div class="photos"><span style="background-image:url('../images/fondation-textile.jpg')"></span><span style="background-image:url('../images/fondation-mosaique.jpg')"></span></div>
+        <div class="reactions"><a class="r aime" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>21 J'aime</a><a class="r" href="#saisie"><svg class="i"><use href="#i-bulle"/></svg>Commenter</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter Fanja par message</a></div>
+      </article>
+      <div class="reponses">
+        <h2>12 commentaires</h2>
+        <div class="rep"><span class="av">TR</span><div><div class="meta"><span><b>Tojo R.</b> · hier</span></div><p>Matériel compris, compte au moins 45 000 Ar le m² pour de l'intérieur. 250 000 Ar, c'est bas si tu fournis la peinture.</p><div class="act"><a href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>8</a><a href="#saisie">Répondre</a><a href="5-Messagerie.html">Contacter par message</a></div></div></div>
+        <div class="rep"><span class="av">ML</span><div><div class="meta"><span><b>Miharintsoa Lucas</b> · hier</span></div><p>Donne deux prix : un avec ta peinture, un sans. Les restaurants aiment choisir.</p><div class="act"><a href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>5</a><a href="#saisie">Répondre</a><a href="5-Messagerie.html">Contacter par message</a></div></div></div>
+        <div class="rep"><span class="av" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><div><div class="meta"><span><b>Fanja Rakoto</b> · il y a 2 h</span></div><p>Merci à tous ! J'ai proposé 290 000 Ar matériel compris, ils ont accepté.</p><div class="act"><a href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>3</a><a href="#saisie">Répondre</a><a href="5-Messagerie.html">Contacter par message</a></div></div></div>
+      </div>
+      <div class="saisie" id="saisie">
+        <div class="z">Votre commentaire…</div>
+        <div class="b"><span><svg class="i"><use href="#i-image"/></svg>Ajouter une photo</span><a class="btn btn-accent" href="9-Discussion.html?toast=Commentaire+publié" style="height:46px">Commenter</a></div>
+      </div>
+    </div>
+    <aside class="cote">
+      <div class="encart"><h3>Une autre question ?</h3><p>Matériel, prix, collaboration : la communauté répond vite.</p><a class="btn btn-ligne" href="#discussion"><svg class="i"><use href="#i-bulle"/></svg>Lancer une discussion</a></div>
+      <div class="encart"><h3>Dans la même catégorie</h3>
+        <div class="liens">
+          <a href="9-Discussion.html">Tarif d'une caricature en direct ?<small>Tarifs · 6 réponses</small></a>
+          <a href="9-Discussion.html">Faut-il demander un acompte ?<small>Tarifs · 15 réponses</small></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

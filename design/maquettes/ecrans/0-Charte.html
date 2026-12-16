@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>0 · Design system</title>
+<style>
+body { padding: 64px 120px 80px; }
+.titre { display: flex; justify-content: space-between; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--trait); }
+.titre h1 { font: 500 64px/1 "Montserrat"; letter-spacing: -.02em; }
+.titre h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.titre p { max-width: 520px; color: var(--encre-2); font-size: 16px; }
+.bloc { display: grid; grid-template-columns: 220px 1fr; gap: 48px; padding: 40px 0; border-bottom: 1px solid var(--trait); }
+.bloc > h2 { font: 500 26px/1.2 "Montserrat"; }
+.bloc > h2 small { display: block; margin-top: 8px; font: 400 14px/1.45 "Montserrat"; color: var(--encre-3); }
+.mode { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+.mode svg.i { width: 18px; height: 18px; color: var(--accent); }
+.couleurs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.coul .pave { height: 120px; border-radius: 18px; border: 1px solid transparent; display: flex; align-items: end; padding: 14px; font-weight: 600; font-size: 14px; }
+.coul b { display: block; margin-top: 12px; font-size: 15px; }
+.coul span { display: block; font-size: 13px; color: var(--encre-3); font-family: ui-monospace, monospace; }
+.coul p { margin-top: 4px; font-size: 13px; color: var(--encre-2); }
+.typo { display: grid; gap: 22px; }
+.typo .l { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; gap: 24px; }
+.typo .l small { font-size: 13px; color: var(--encre-3); font-family: ui-monospace, monospace; }
+.compo { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ech { display: flex; gap: 14px; align-items: end; }
+.ech div { background: var(--accent); border-radius: 4px; }
+.ech span { display: block; margin-top: 8px; font-size: 12.5px; color: var(--encre-3); text-align: center; }
+.rayons { display: flex; gap: 22px; }
+.rayons div { width: 120px; height: 84px; background: var(--nuit-2); box-shadow: var(--ombre); }
+.rayons span { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.regles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.regle { border-radius: 18px; padding: 20px 22px; background: var(--nuit-2); box-shadow: var(--ombre); }
+.regle b { display: flex; align-items: center; gap: 8px; font-size: 15.5px; }
+.regle p { margin-top: 6px; font-size: 14.5px; color: var(--encre-2); }
+.regle.non b { color: #B3261E; }
+[data-theme="sombre"] .regle.non b { color: #F2A7A0; }
+.regle.oui b { color: var(--accent); }
+.carte-ex { width: 300px; height: 200px; border-radius: 20px; position: relative; overflow: hidden; background: url("../images/fondation-tete.jpg") center 30% / cover; }
+.carte-ex::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(18,18,17,.9)); }
+.carte-ex div { position: absolute; z-index: 1; left: 18px; bottom: 14px; }
+.carte-ex h3 { font: 500 22px/1.1 "Montserrat"; }
+.carte-ex span { font-size: 13px; color: var(--encre-2); }
+</style>
+</head>
+<body>
+<div class="titre">
+  <h1>Design system<br><em>Talentako</em></h1>
+  <p>L'accueil, la vitrine, est en sombre vert nuit. Toutes les pages de l'app (artistes, demandes, communauté, messagerie) sont en clair : les photos des œuvres y ressortent mieux. Pas de beige : boutons verts en clair, blancs sur l\'accueil. Ni contours, ni ombres, ni cartes vertes.</p>
+</div>
+
+<section class="bloc">
+  <h2>Couleurs<small>Un fond, une encre, un vert de marque, un seul accent.</small></h2>
+  <div style="display:grid;gap:30px">
+  <div><span class="mode"><svg class="i"><use href="#i-soleil"/></svg>Clair · toutes les pages de l'app</span>
+  <div class="couleurs">
+    <div class="coul"><div class="pave" style="background:#F3F5F1;color:#121815">Aa</div><b>Fond</b><span>#F3F5F1</span><p>Fond des pages</p></div>
+    <div class="coul"><div class="pave" style="background:#FFFFFF;color:#121815">Aa</div><b>Carte</b><span>#FFFFFF</span><p>Cartes, champs, puces</p></div>
+    <div class="coul"><div class="pave" style="background:#E9ECE7;color:#121815">Aa</div><b>Appuyé</b><span>#E9ECE7</span><p>Onglet actif, mes messages</p></div>
+    <div class="coul"><div class="pave" style="background:#034231;color:#fff">Aa</div><b>Accent</b><span>#034231</span><p>Prix, mots en script, filtres actifs, liens</p></div>
+    <div class="coul"><div class="pave" style="background:#034231;color:#fff">Aa</div><b>Bouton</b><span>#034231</span><p>Boutons principaux, texte blanc</p></div>
+    <div class="coul"><div class="pave" style="background:#121815;color:#F3F5F1">Aa</div><b>Encre</b><span>#121815</span><p>Titres et texte</p></div>
+  </div></div>
+  <div><span class="mode"><svg class="i"><use href="#i-lune"/></svg>Sombre vert nuit · l'accueil seulement</span>
+  <div class="couleurs">
+    <div class="coul"><div class="pave" style="background:#04130E;color:#F4F1EA">Aa</div><b>Fond</b><span>#04130E</span><p>Fond de l'accueil</p></div>
+    <div class="coul"><div class="pave" style="background:#0A221A;color:#F4F1EA">Aa</div><b>Carte</b><span>#0A221A</span><p>Cartes</p></div>
+    <div class="coul"><div class="pave" style="background:#034231;color:#fff">Aa</div><b>Panneau</b><span>#034231</span><p>Artiste à la une, plaques, carte de service mise en avant</p></div>
+    <div class="coul"><div class="pave" style="background:#FFFFFF;color:#04130E">Aa</div><b>Blanc</b><span>#FFFFFF</span><p>Boutons, « Madagascar », chiffres, liens, bande des disciplines</p></div>
+    <div class="coul"><div class="pave" style="background:#F4F1EA;color:#04130E">Aa</div><b>Encre</b><span>#F4F1EA</span><p>Titres et texte</p></div>
+    <div class="coul"><div class="pave" style="background:#04130E;color:#F4F1EA;border-color:rgba(255,255,255,.12)">Trait</div><b>Trait</b><span>blanc 12 %</span><p>Séparateurs</p></div>
+  </div></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Typographie<small>Montserrat partout. Great Vibes (script façon Sloop) seulement pour le logo et les mots mis en valeur.</small></h2>
+  <div class="typo">
+    <div class="l"><small>Titre héro · Montserrat 92 + Great Vibes</small><span style="font:500 80px/1 Montserrat;letter-spacing:-.025em;white-space:nowrap">Les talents <em style="font-family:'Great Vibes';font-style:normal;font-weight:400;font-size:1.3em;letter-spacing:0;color:var(--accent)">des arts</em></span></div>
+    <div class="l"><small>Logo · le T sur vert #034231, et « Talentako » en Riwaya Informal (Caveat en attendant)</small><span style="display:flex;align-items:center;gap:18px"><img src="../images/logo-t.jpg" alt="" style="width:64px;height:64px;border-radius:14px"><span style="font:600 48px/1 'Riwaya Informal'">Talentako</span></span></div>
+    <div class="l"><small>Titre de page · Montserrat 64</small><span style="font:500 64px/1 Montserrat;letter-spacing:-.02em">Repères tarifaires</span></div>
+    <div class="l"><small>Titre de section · Montserrat 58</small><span style="font:500 58px/1.04 Montserrat;letter-spacing:-.015em">Œuvres du moment</span></div>
+    <div class="l"><small>Titre de carte · Montserrat 24</small><span style="font:500 24px/1.15 Montserrat">Panier tressé main</span></div>
+    <div class="l"><small>Prix · Montserrat 38</small><span style="font:500 38px/1 Montserrat;color:var(--accent)">150 000 <small style="font-size:20px;font-family:Montserrat;color:inherit">Ar</small></span></div>
+    <div class="l"><small>Surtitre · Montserrat 13 maj.</small><span class="surtitre">Artiste à la une</span></div>
+    <div class="l"><small>Texte · Montserrat 16 à 18</small><span style="font-size:17px;color:var(--encre-2);max-width:620px">Dessin, peinture murale, portrait, raphia, poterie, caricature, BD. Voyez les prix en Ariary et commandez directement à l'artiste.</span></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Composants<small>Boutons ronds, puces de filtre, états de disponibilité.</small></h2>
+  <div style="display:grid;gap:26px">
+    <div class="compo"><a class="btn btn-accent">Voir les œuvres</a><a class="btn btn-accent"><svg class="i"><use href="#i-plus"/></svg>Publier une œuvre</a><a class="btn btn-ligne"><svg class="i"><use href="#i-devis"/></svg>Demander un devis</a><a class="btn btn-plein">Bouton sur panneau</a></div>
+    <div class="puces"><span class="puce on">Toutes</span><span class="puce">Portrait</span><span class="puce">Raphia</span><span class="puce">Poterie &amp; vase</span></div>
+    <div class="compo"><span class="dispo">Disponible</span><span class="dispo non">Complet</span><div class="champ" style="width:320px"><svg class="i"><use href="#i-loupe"/></svg>Nom, discipline, style…</div><span class="avatar">ML</span></div>
+    <div class="compo"><div class="carte-ex sombre"><div><h3>Tête couronnée</h3><span>Tojo R. · 650 000 Ar</span></div></div>
+      <div style="width:300px;height:200px;border-radius:24px;background:var(--vert);padding:24px"><span class="surtitre">Carte mise en avant</span><p style="margin-top:10px;font:500 24px/1.15 Montserrat">Même fond que les autres cartes</p></div></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Rayons et espaces<small>Arrondis généreux, boutons toujours ronds.</small></h2>
+  <div style="display:grid;gap:30px">
+    <div class="rayons"><div style="border-radius:14px"></div><div style="border-radius:20px"></div><div style="border-radius:24px"></div><div style="border-radius:999px;width:200px;height:50px;align-self:center"></div></div>
+    <div class="rayons" style="margin-top:-18px;gap:22px"><span style="width:120px">14 · champs</span><span style="width:120px">20 · cartes</span><span style="width:120px">24 · panneaux</span><span style="width:200px">999 · boutons, puces</span></div>
+    <div class="ech"><div><div style="width:4px;height:4px"></div><span>4</span></div><div><div style="width:8px;height:8px"></div><span>8</span></div><div><div style="width:14px;height:14px"></div><span>14</span></div><div><div style="width:22px;height:22px"></div><span>22</span></div><div><div style="width:32px;height:32px"></div><span>32</span></div><div><div style="width:48px;height:48px"></div><span>48</span></div><div><div style="width:64px;height:64px"></div><span>64</span></div><div><div style="width:120px;height:120px"></div><span>120 · marges de page</span></div></div>
+  </div>
+</section>
+
+
+<section class="bloc">
+  <h2>Catégories d'art<small>La liste complète, la même partout : recherche d'artistes, publier une œuvre, demande de devis, inscription.</small></h2>
+  <div class="puces"><x-partage nom="categories" c1="" c2=""></x-partage></div>
+</section>
+
+<section class="bloc">
+  <h2>Mouvement<small>Discret et rapide : il confirme une action, il ne décore pas. Planche interactive complète : écran 0b.</small></h2>
+  <div class="regles">
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Onglets</b><p>Au survol, le fond de l'onglet apparaît en douceur. En changeant de page, la pastille de l'onglet actif glisse vers le nouvel onglet et la page entre par un léger fondu.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Boutons</b><p>Au survol, ils montent d'un pixel. Au clic, ils s'enfoncent (97 %) et une onde part du doigt.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Fenêtres</b><p>« Publier une œuvre » s'ouvre au centre de la page en cours, sans la quitter : voile en fondu, fenêtre qui monte. Échap ou la croix la ferment.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Notifications</b><p>Chaque action (publier, confirmer une offre, commenter, enregistrer) affiche un message en bas de l'écran. La cloche garde l'historique.</p></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Confiance<small>Note et ventes, à côté de chaque artiste.</small></h2>
+  <div class="compo"><span class="note" style="font-size:16px"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>4,8 <span>(9 avis)</span></span><span class="ventes" style="font-size:15px">14 ventes</span></div>
+</section>
+<section class="bloc" style="border:0">
+  <h2>Règles<small>Ce qui garde le site reconnaissable.</small></h2>
+  <div class="regles">
+    <div class="regle non"><b><svg class="i"><use href="#i-croix"/></svg>Pas de cartes vertes</b><p>Un bloc mis en avant garde la couleur des autres cartes. Le vert reste au fond (sombre) et au texte d'accent.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Un seul accent</b><p>Vert Talentako sur les pages claires, blanc sur l'accueil. Pas de beige, pas de 2e couleur.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Les œuvres portent la couleur</b><p>Les photos des artistes sont la seule source de couleurs vives sur la page.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Prix toujours visibles</b><p>En Ariary, en Montserrat, avec « Ar » plus petit.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Le script avec parcimonie</b><p>Great Vibes : un ou deux mots par titre, jamais une phrase entière, jamais sous 24 px.</p></div>
+    <div class="regle oui"><b><svg class="i"><use href="#i-coche"/></svg>Vrais textes</b><p>Vrais noms d'artistes, vraies villes, vrais délais. Pas de slogans de remplissage.</p></div>
+    <div class="regle non"><b><svg class="i"><use href="#i-croix"/></svg>Pas d'Inter ni de Roboto</b><p>Le site actuel utilise Inter : il passe à Montserrat.</p></div>
+    <div class="regle non"><b><svg class="i"><use href="#i-croix"/></svg>Pas de dégradé coloré, de verre flouté, d'emoji</b><p>Seuls dégradés permis : le voile sombre sur les photos.</p></div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,53 @@
+import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
+import { Icone } from "@/components/Icone";
+import { ilYa } from "@/lib/format";
+import { contacter } from "@/app/(site)/demandes/actions";
+import { pluriel, sujetLabel } from "@/components/devis/outils";
+import { Jaime } from "./Jaime";
+import { BlocDevis } from "./BlocDevis";
+import type { Contexte, Publication } from "./donnees";
+
+type Role = "visiteur" | "artiste" | "client";
+
+// Une publication du fil de la Communauté (4-Communaute)
+export function CartePublication({ p, ctx, uid, role, retour }: { p: Publication; ctx: Contexte; uid: string | null; role: Role; retour: string }) {
+  const a = ctx.auteurs.get(p.user_id);
+  const s = ctx.stats.get(p.id);
+  const q = p.quote_id ? ctx.demandes.get(p.quote_id) : undefined;
+  const lien = `/communaute/${p.id}`;
+  return (
+    <article className={`sujet${p.topic === "devis" ? " devis" : ""}`}>
+      <Link href={a?.role === "artiste" ? `/artistes/${a.id}` : lien} className="av-lien" aria-label={a?.full_name ?? "Membre"}><Avatar nom={a?.full_name ?? null} url={a?.avatar_url} taille={48} className="av" /></Link>
+      <div>
+        <div className="meta"><b>{a?.full_name ?? "Membre"}</b>{a?.city ? ` · ${a.city}` : ""} · {ilYa(p.created_at)}</div>
+        <h3><Link href={lien}>{p.title || "Sans titre"}</Link></h3>
+        {p.body ? <p>{p.body}</p> : null}
+        {p.images?.length ? <div className="photos">{p.images.slice(0, 4).map((u) => <Link key={u} href={lien} style={{ backgroundImage: `url(${u})` }} aria-label="Photo" />)}</div> : null}
+        {q ? <BlocDevis q={q} role={role} uid={uid} offre={ctx.offres.get(q.id)} nbOffres={ctx.nbOffres.get(q.id) ?? 0} retour={retour} /> : null}
+        <div className="reactions">
+          <Jaime cible="post" id={p.id} aime={ctx.aimes.has(p.id)} nombre={s?.nb_jaime ?? 0} userId={uid} retour={retour} />
+          <Link className="r" href={`${lien}#commentaires`}><Icone nom="i-bulle" />{pluriel(s?.nb_commentaires ?? 0, "commentaire", "commentaires")}</Link>
+          <Contact auteur={p.user_id} uid={uid} demande={p.quote_id} retour={retour} texte="Contacter par message" />
+        </div>
+      </div>
+      <span className={`cat${p.topic === "devis" ? " devis" : p.topic === "collaboration" ? " collab" : ""}`}>{sujetLabel(p.topic)}</span>
+    </article>
+  );
+}
+
+// « Contacter par message » : ouvre la conversation avec l'auteur (connexion demandée aux visiteurs)
+export function Contact({ auteur, uid, demande, retour, texte, className = "r contact" }: {
+  auteur: string; uid: string | null; demande?: string | null; retour: string; texte: string; className?: string;
+}) {
+  if (uid === auteur) return null;
+  if (!uid) return <Link className={className} href={`/connexion?suite=${encodeURIComponent(retour)}`}><Icone nom="i-envoi" />{texte}</Link>;
+  return (
+    <form action={contacter} className="contact-f">
+      <input type="hidden" name="autre" value={auteur} />
+      {demande ? <input type="hidden" name="demande" value={demande} /> : null}
+      <input type="hidden" name="retour" value={retour} />
+      <button type="submit" className={className}><Icone nom="i-envoi" />{texte}</button>
+    </form>
+  );
+}

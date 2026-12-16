@@ -1,0 +1,182 @@
+/* Connexion, inscription par étapes et Mon profil.
+   Repris des maquettes 6-Connexion, 6b → 6e et 12-Mon-profil. Tout est scopé (.ecran.compte, .page-profil)
+   pour ne pas toucher les autres pages, ces fichiers CSS étant globaux. */
+
+/* ── Écran plein cadre : photo à gauche, formulaire à droite ── */
+.ecran.compte { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; }
+.ecran.compte .photo { position: sticky; top: 0; height: 100vh; height: 100dvh; background-size: cover; background-repeat: no-repeat; }
+.ecran.compte .photo .logo { position: absolute; left: 48px; top: 40px; }
+.ecran.compte .photo .logo b { color: #fff; }
+.ecran.compte .photo .logo small { color: rgba(255,255,255,.75); }
+.ecran.compte .photo .legende { position: absolute; left: 48px; right: 48px; bottom: 44px; color: #fff; font-size: 15px; background: rgba(4,19,14,.6); padding: 14px 18px; border-radius: 16px; }
+.ecran.compte .form { display: flex; flex-direction: column; justify-content: center; padding: 48px 110px; min-width: 0; }
+.ecran.compte .form h1 { font: 500 44px/1.08 "Montserrat"; letter-spacing: -.025em; }
+.ecran.compte .form h1.grand { font-size: 52px; line-height: 1.05; }
+.ecran.compte .form h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-size: 1.3em; color: var(--accent); }
+.ecran.compte .form .sous { margin-top: 10px; color: var(--encre-2); font-size: 16px; }
+.ecran.compte .form .btn { margin-top: 26px; justify-content: center; }
+.ecran.compte .form form { display: flex; flex-direction: column; }
+
+/* Barre d'étapes */
+.ecran.compte .etapes { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+.ecran.compte .etapes .barre { flex: 1; height: 6px; border-radius: 999px; background: var(--nuit-3); overflow: hidden; }
+.ecran.compte .etapes .barre i { display: block; height: 100%; width: var(--p); border-radius: 999px; background: var(--accent); animation: compte-remplit 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes compte-remplit { from { width: var(--avant); } }
+.ecran.compte .etapes span { font-size: 13.5px; font-weight: 600; color: var(--encre-2); white-space: nowrap; }
+.ecran.compte .etapes a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--encre-2); white-space: nowrap; }
+.ecran.compte .etapes a svg.i { width: 16px; height: 16px; }
+
+/* Google, séparateur, champs */
+.ecran.compte .btn-google { width: 100%; justify-content: center; gap: 12px; background: var(--nuit-2); color: var(--encre); font-weight: 600; margin-top: 30px !important; border: 0; cursor: pointer; font-family: inherit; }
+.ecran.compte .btn-google:hover { background: var(--nuit-3); filter: none; }
+.ecran.compte .btn-google .g { width: 20px; height: 20px; }
+.ecran.compte .ou { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 13.5px; color: var(--encre-3); }
+.ecran.compte .ou::before, .ecran.compte .ou::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+.ecran.compte .champs { display: grid; gap: 18px; margin-top: 22px; }
+.ecran.compte .champs .champ { height: 54px; }
+.ecran.compte .mdp { position: relative; }
+.ecran.compte .mdp input.champ { padding-right: 52px; }
+.ecran.compte .mdp button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: none; color: var(--encre-3); display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+.ecran.compte .mdp button.on { color: var(--accent); }
+.ecran.compte .aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.ecran.compte .erreur { margin-top: 16px; padding: 12px 16px; border-radius: 14px; background: rgba(179,38,30,.07); }
+.ecran.compte .bas { margin-top: 22px; text-align: center; font-size: 15px; color: var(--encre-2); }
+.ecran.compte .bas a, .ecran.compte .bas button { color: var(--accent); font-weight: 600; }
+.ecran.compte .bas button { border: 0; background: none; font: inherit; cursor: pointer; padding: 0; }
+.ecran.compte .inscr { text-align: center; font-size: 15px; color: var(--encre-2); margin-top: 22px; }
+.ecran.compte .inscr a { color: var(--accent); font-weight: 600; }
+
+/* Étape 2 : deux cartes, un toucher suffit */
+.ecran.compte .choix-role { display: grid; gap: 12px; margin-top: 30px; }
+.ecran.compte .choix-role button { width: 100%; border: 0; font: inherit; text-align: left; color: var(--encre); cursor: pointer; display: flex; align-items: center; gap: 18px; border-radius: 20px; background: var(--nuit-2); padding: 22px; transition: background-color .2s, color .2s, transform .2s; }
+.ecran.compte .choix-role button:hover, .ecran.compte .choix-role button:focus-visible { background: var(--accent); color: var(--accent-encre); transform: translateY(-2px); outline: 0; }
+.ecran.compte .choix-role button:active { transform: scale(.98); }
+.ecran.compte .choix-role button::after { content: ""; margin-left: auto; width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .5; transition: transform .25s, opacity .25s; }
+.ecran.compte .choix-role button:hover::after { transform: translateX(4px); opacity: 1; }
+.ecran.compte .choix-role .ic { width: 52px; height: 52px; border-radius: 50%; background: var(--nuit-3); display: grid; place-items: center; flex: none; transition: background-color .2s; }
+.ecran.compte .choix-role button:hover .ic, .ecran.compte .choix-role button:focus-visible .ic { background: rgba(255,255,255,.14); }
+.ecran.compte .choix-role .ic svg.i { width: 26px; height: 26px; }
+.ecran.compte .choix-role b { display: block; font-size: 18px; font-weight: 600; }
+.ecran.compte .choix-role small { display: block; margin-top: 3px; font-size: 14px; opacity: .78; }
+
+/* Étape 4 : catégories à cocher (sans JavaScript) */
+.ecran.compte .disc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.ecran.compte .disc .puce { height: 38px; font-size: 14px; }
+.ecran.compte .bas-lien { margin-top: 22px; text-align: center; }
+.ecran.compte .bas-lien button { border: 0; background: none; font: 600 15px/1.4 "Montserrat"; color: var(--accent); cursor: pointer; }
+
+/* Puces cochables (inscription et profil) */
+label.puce.cat { position: relative; user-select: none; white-space: nowrap; }
+label.puce.cat input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+label.puce.cat:has(input:checked) { background: var(--accent); color: var(--accent-encre); font-weight: 600; }
+label.puce.cat:has(input:checked) svg.i { color: var(--accent-encre); }
+label.puce.cat:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Écran « Vérifiez votre boîte mail » */
+.ecran.compte .envoye { width: 72px; height: 72px; border-radius: 50%; background: var(--nuit-2); color: var(--accent); display: grid; place-items: center; margin-bottom: 26px; }
+.ecran.compte .envoye svg.i { width: 32px; height: 32px; }
+.ecran.compte .connecte { margin-top: 26px; display: flex; align-items: center; gap: 14px; background: var(--nuit-2); border-radius: 20px; padding: 16px 18px; }
+.ecran.compte .connecte b { display: block; font-weight: 600; }
+.ecran.compte .connecte small { display: block; font-size: 13.5px; color: var(--encre-3); overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Mobile : comme l'app (maquette app-15) : photo en haut, feuille arrondie qui remonte dessus ── */
+@media (max-width: 700px) {
+  html .ecran.compte { display: block; min-height: 100dvh; background: var(--nuit); }
+  html .ecran.compte .photo { position: relative; height: 300px; }
+  html .ecran.compte .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,.25), rgba(4,19,14,.72)); }
+  html .ecran.compte .photo .logo { z-index: 1; left: 22px; top: auto; bottom: 52px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  html .ecran.compte .photo .logo .m { width: 52px; height: 52px; border-radius: 14px; }
+  html .ecran.compte .photo .logo b { font-size: 36px !important; }
+  html .ecran.compte .photo .logo small { display: block; color: rgba(255,255,255,.85); }
+  html .ecran.compte.etape .photo { height: 190px; }
+  html .ecran.compte.etape .photo .logo { bottom: 44px; flex-direction: row; align-items: center; }
+  html .ecran.compte.etape .photo .logo small { display: none; }
+  html .ecran.compte .form { position: relative; z-index: 2; margin-top: -28px; border-radius: 28px 28px 0 0; background: var(--nuit); padding: 26px 22px calc(32px + env(safe-area-inset-bottom)) !important; min-height: calc(100dvh - 272px); }
+  html .ecran.compte.etape .form { min-height: calc(100dvh - 162px); }
+  html .ecran.compte .form h1, html .ecran.compte .form h1.grand { font-size: 32px !important; line-height: 1.1; }
+  html .ecran.compte .form .sous { font-size: 15px; }
+  html .ecran.compte .btn-google { margin-top: 20px !important; }
+  html .ecran.compte .champs { gap: 12px; margin-top: 14px; }
+  html .ecran.compte .form .btn { margin-top: 18px; min-height: 54px; }
+  html .ecran.compte .etapes { margin-bottom: 20px; }
+  html .ecran.compte .choix-role { margin-top: 22px; }
+  html .ecran.compte .choix-role button { padding: 18px; gap: 14px; }
+  html .ecran.compte .choix-role b { font-size: 16.5px; }
+  html .ecran.compte .disc { margin-top: 18px; }
+}
+
+/* ── Mon profil (maquette 12) ── */
+.page-profil .page-tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.page-profil .corps { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; padding: 36px 0 56px; }
+.page-profil .menu { display: grid; gap: 4px; align-content: start; position: sticky; top: 24px; }
+.page-profil .menu a, .page-profil .menu button { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; font: 400 15px/1.3 "Montserrat"; color: var(--encre-2); transition: background-color .2s; border: 0; background: none; cursor: pointer; text-align: left; width: 100%; }
+.page-profil .menu svg.i { width: 18px; height: 18px; }
+.page-profil .menu a:hover, .page-profil .menu button:hover { background: var(--nuit-3); }
+.page-profil .menu a.on { background: var(--nuit-2); color: var(--encre); font-weight: 600; }
+.page-profil .menu .sortie { color: #B3261E; }
+.page-profil .bloc { background: var(--nuit-2); border-radius: 22px; padding: 28px; margin-bottom: 18px; }
+.page-profil .bloc h2 { font: 600 20px/1.2 "Montserrat"; }
+.page-profil .bloc > p { margin-top: 6px; font-size: 14.5px; color: var(--encre-3); }
+.page-profil .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.page-profil .grille .plein { grid-column: span 2; }
+.page-profil .bloc .champ, .page-profil .bloc input.champ, .page-profil .bloc textarea.champ, .page-profil .bloc select.champ { background: var(--nuit); }
+.page-profil .bloc .puce { background: var(--nuit); }
+.page-profil .bloc label.puce.cat:has(input:checked) { background: var(--accent); }
+.page-profil .photo-profil { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.page-profil .photo-profil .avatar { flex: none; }
+.page-profil .photo-profil .btn { height: 44px; font-size: 14px; padding: 0 22px; }
+.page-profil .photo-profil input[type=file] { display: none; }
+.page-profil .photo-profil small { font-size: 13px; color: var(--encre-3); }
+.page-profil .aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.page-profil .suffixe { position: relative; }
+.page-profil .suffixe input.champ { padding-right: 64px; }
+.page-profil .suffixe span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--encre-3); pointer-events: none; }
+
+/* Réseaux : icône, champ, interrupteur */
+.page-profil .reseaux { display: grid; gap: 12px; margin-top: 20px; }
+.page-profil .reseau { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.page-profil .reseau .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit); }
+.page-profil .reseau .ic svg.i { width: 22px; height: 22px; stroke-width: 1.7; }
+.page-profil .reseau input.champ { height: 48px; }
+.page-profil .reseau.lien .duo { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 8px; }
+.page-profil .retirer { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--nuit); color: var(--encre-2); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.page-profil .retirer:hover { background: rgba(179,38,30,.1); color: #B3261E; }
+.page-profil .retirer svg.i { width: 18px; height: 18px; }
+.page-profil .ajout-lien { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font: 600 14.5px/1.3 "Montserrat"; color: var(--accent); border: 0; background: none; cursor: pointer; padding: 6px 0; }
+.page-profil .ajout-lien svg.i { width: 17px; height: 17px; }
+
+/* Interrupteur animé (Visible / Masqué, Disponible) */
+.inter { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--encre-3); white-space: nowrap; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.inter input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.inter i { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--trait-fort); flex: none; transition: background-color .25s ease; }
+.inter i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .3s cubic-bezier(.3,1.5,.5,1), width .2s ease; }
+.inter:active i::after { width: 22px; }
+.inter input:checked + i { background: var(--accent); }
+.inter input:checked + i::after { transform: translateX(16px); background: var(--accent-encre); }
+.inter:active input:checked + i::after { transform: translateX(12px); }
+.inter input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.inter .oui, .inter .non { min-width: 52px; }
+.inter input:checked ~ .non, .inter input:not(:checked) ~ .oui { display: none; }
+.inter input:checked ~ .oui { color: var(--encre-2); }
+.page-profil .dispo { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 50px; padding: 0 16px; border-radius: 14px; background: var(--nuit); font-size: 15px; }
+
+.page-profil .actions { display: flex; justify-content: flex-end; gap: 10px; }
+.page-profil .actions .btn { border: 0; cursor: pointer; }
+
+@media (max-width: 700px) {
+  html .page-profil .page-tete { display: block; }
+  html .page-profil .corps { padding: 14px 0 24px; gap: 14px; }
+  html .page-profil .menu { position: static; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  html .page-profil .menu::-webkit-scrollbar { display: none; }
+  html .page-profil .menu a, html .page-profil .menu button { width: auto; flex: none; padding: 10px 14px; font-size: 14px; background: var(--nuit-2); border-radius: 999px; }
+  html .page-profil .menu a.on { background: var(--accent); color: var(--accent-encre); }
+  html .page-profil .bloc { padding: 20px 18px; border-radius: 20px; margin-bottom: 12px; }
+  html .page-profil .grille .plein { grid-column: auto; }
+  html .page-profil .reseau { grid-template-columns: 40px minmax(0, 1fr) auto !important; gap: 10px; }
+  html .page-profil .reseau .ic { width: 40px; height: 40px; }
+  html .page-profil .reseau .inter .oui, html .page-profil .reseau .inter .non { display: none; }
+  html .page-profil .reseau.lien .duo { grid-template-columns: 1fr; }
+  /* Enregistrer toujours à portée de pouce, au-dessus de la barre d'onglets */
+  html .page-profil .actions { position: sticky; bottom: 92px; z-index: 5; margin: 0 -20px; padding: 12px 20px; background: var(--nuit); }
+  html .page-profil .actions .btn { flex: 1; justify-content: center; height: 50px; padding: 0 16px; }
+}

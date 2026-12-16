@@ -1,0 +1,233 @@
+/* TALENTAKO, refonte (16 déc. 2026). L'accueil (site vitrine) est en sombre vert nuit ; toutes les autres pages sont en clair. Pas de bouton de thème.
+   Clair : fond #F3F5F1, cartes blanches, accent vert Talentako #034231.
+   Sombre (accueil seulement) : vert nuit #04130E, cartes #0A221A, panneaux #034231, accent blanc.
+   Pas de cartes vertes : les blocs mis en avant ont la couleur des autres cartes (--vert = couleur de carte).
+   Pas de beige (retiré le 16 déc.). Boutons : vert Talentako (texte blanc) en clair, blancs (texte vert nuit) sur l'accueil.
+   Ni contours ni ombres : les éléments se détachent par leur fond.
+   Polices : Montserrat partout ; Great Vibes pour les mots mis en valeur ; logo en Riwaya Informal (Caveat en attendant).
+   Rayons : 24 panneaux, 18-20 cartes, 14 champs, 999 boutons. Espacements : 4, 8, 14, 22, 32, 48, 64. */
+@font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-latin-wght.woff2") format("woff2"); font-weight: 100 900; }
+/* Logo : 29LT Riwaya Informal (police payante, 29Letters). Utilisée si elle est installée sur la machine ;
+   sinon Caveat, une manuscrite libre du même esprit, en attendant le fichier sous licence. */
+@font-face { font-family: "Riwaya Informal"; src: local("29LT Riwaya Informal"), local("29LTRiwaya-Informal"), local("Riwaya Informal"), url("../fonts/caveat-latin-600.woff2") format("woff2"); }
+@font-face { font-family: "Great Vibes"; src: url("../fonts/great-vibes-latin-400.woff2") format("woff2"); font-weight: 400; }
+:root, [data-theme="clair"] {
+  /* Mode clair (par défaut) */
+  --fond-page: #F3F5F1;
+  --nuit: #F3F5F1; --nuit-2: #FFFFFF; --nuit-3: #E9ECE7; --trait: rgba(18,24,21,.11); --trait-fort: rgba(18,24,21,.28);
+  --vert: #FFFFFF; --vert-encre: #121815; --vert-2: #ECEEEA;
+  --encre: #121815; --encre-2: rgba(18,24,21,.72); --encre-3: rgba(18,24,21,.56);
+  --accent: #034231; --accent-encre: #FFFFFF;
+  --accent-doux: rgba(3,66,49,.08); --accent-bord: rgba(3,66,49,.28);
+  --neutre-doux: rgba(18,24,21,.06); --hachure: rgba(18,24,21,.035);
+  --nav-fond: #FFFFFF; --pastille-fond: #FFFFFF;
+  --ombre-legere: none; --ombre: none; --ombre-forte: none;
+  --marque: #034231;
+  --bouton: #034231; --bouton-encre: #FFFFFF;
+  color-scheme: light;
+}
+
+[data-theme="sombre"], .sombre {
+  /* Sombre = l'accueil seulement, avec les couleurs du tout début (piste B, 16 déc.) :
+     vert nuit, cartes #0A221A, panneaux vert Talentako #034231, accent blanc.
+     .sombre force le sombre sur une zone posée sur une photo */
+  --nuit: #04130E; --nuit-2: #0A221A; --nuit-3: #10302A; --trait: rgba(255,255,255,.12); --trait-fort: rgba(255,255,255,.32);
+  --vert: #034231; --vert-encre: #FFFFFF; --vert-2: #0E5A43;
+  --encre: #F4F1EA; --encre-2: rgba(244,241,234,.74); --encre-3: rgba(244,241,234,.56);
+  --accent: #FFFFFF; --accent-encre: #04130E;
+  --bouton: #FFFFFF; --bouton-encre: #04130E;
+  --accent-doux: rgba(255,255,255,.12); --accent-bord: rgba(255,255,255,.38);
+  --neutre-doux: rgba(255,255,255,.07); --hachure: rgba(255,255,255,.025);
+  --nav-fond: rgba(4,19,14,.62); --pastille-fond: rgba(4,19,14,.82);
+  --ombre-legere: none; --ombre: none; --ombre-forte: none;
+  color-scheme: dark;
+}
+[data-theme="sombre"] { --fond-page: #04130E; }
+.sombre { color: var(--encre); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; }
+html { background: var(--nuit); }
+header, .hero header { color: var(--encre); }
+body { background: var(--nuit); color: var(--encre); font: 400 16px/1.55 "Montserrat", sans-serif; -webkit-font-smoothing: antialiased; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+a { color: inherit; text-decoration: none; }
+.serif { font-family: "Montserrat", sans-serif; font-optical-sizing: auto; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 30px; border-radius: 999px; font: 600 15.5px/1 "Montserrat"; white-space: nowrap; }
+.btn-accent { background: var(--bouton); color: var(--bouton-encre); }
+.btn-ligne { background: var(--nuit-3); color: var(--encre); box-shadow: var(--ombre-legere); }
+.cadre { width: 100%; padding: 0 120px; }
+header { position: relative; display: flex; align-items: center; height: 104px; padding: 0 120px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo .m { width: 44px; height: 44px; border-radius: 10px; background: var(--marque) url("../images/logo-t.jpg") center / cover; color: transparent; font-size: 0; display: block; flex: none; }
+.logo b { display: block; font: 600 21px/1 "Montserrat", sans-serif; letter-spacing: .02em; }
+.logo small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--encre-3); }
+nav { display: flex; gap: 8px; margin: 0 auto; background: var(--nav-fond); border-radius: 999px; padding: 6px; box-shadow: var(--ombre-legere); }
+nav a { padding: 10px 20px; border-radius: 999px; font-size: 15px; color: var(--encre-2); }
+header[data-actif="decouvrir"] nav a[data-p="decouvrir"], header[data-actif="artistes"] nav a[data-p="artistes"], header[data-actif="tarifs"] nav a[data-p="tarifs"], header[data-actif="communaute"] nav a[data-p="communaute"] { background: var(--nuit-3); color: var(--encre); font-weight: 600; }
+.connexion { font-size: 15px; font-weight: 600; margin-right: 18px; }
+footer { display: flex; justify-content: space-between; padding: 40px 120px 48px; font-size: 14.5px; color: var(--encre-3); }
+footer nav { all: unset; display: flex; gap: 28px; }
+h2.grand { font-size: 58px; line-height: 1.04; font-weight: 500; letter-spacing: -.015em; }
+.surtitre { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; font: 600 18px/1 "Montserrat"; }
+.btn-plein { background: var(--vert); color: var(--vert-encre); }
+.page-tete { padding: 48px 0 40px; border-bottom: 1px solid var(--trait); }
+.page-tete h1 { font: 500 64px/1.02 "Montserrat", sans-serif; letter-spacing: -.02em; }
+.page-tete h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.page-tete p { margin-top: 16px; font-size: 18px; color: var(--encre-2); max-width: 640px; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce { height: 40px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; color: var(--encre-2); background: var(--nuit-3); box-shadow: var(--ombre-legere); }
+.puce.on { background: var(--accent); color: var(--accent-encre); font-weight: 600; }
+.champ { height: 50px; border-radius: 14px; background: var(--nuit-2); display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; color: var(--encre-3); box-shadow: var(--ombre-legere); }
+.champ b { color: var(--encre); font-weight: 500; }
+.etiquette { display: block; font-size: 13.5px; font-weight: 600; color: var(--encre-2); margin-bottom: 8px; }
+.dispo { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--accent-doux); color: var(--accent); font-size: 12.5px; font-weight: 700; }
+.dispo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dispo.non { background: var(--neutre-doux); color: var(--encre-3); }
+/* En-tête connecté */
+.ic-entete { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; margin-right: 14px; background: var(--nuit-2); box-shadow: var(--ombre-legere); }
+header[data-actif="messages"] .ic-entete { background: var(--nuit-3); }
+.ic-entete i { position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--accent-encre); font: 700 11.5px/20px "Montserrat"; font-style: normal; text-align: center; border: 2px solid var(--nuit); box-sizing: content-box; }
+header .moi { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; }
+header .moi small { display: block; font-size: 12.5px; font-weight: 400; color: var(--encre-3); }
+header .moi .avatar { width: 42px; height: 42px; font-size: 15px; }
+
+
+/* Script (Great Vibes) : mots mis en valeur et logo */
+h1 em, h2 em, .hero h1 em, .page-tete h1 em, .titre h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400 !important; font-size: 1.3em; letter-spacing: 0 !important; line-height: .8; }
+.logo b { font-family: "Riwaya Informal", cursive !important; font-size: 30px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+h1, h2, h3, .serif { letter-spacing: -.025em; }
+/* Montserrat est plus large : menu et boutons un peu resserrés */
+nav a, .connexion, .logo small, header .moi { white-space: nowrap; }
+nav a { padding: 10px 16px; font-size: 14px; }
+.logo small { font-size: 11.5px; }
+.btn { font-size: 15.5px; }
+body { font-size: 15px; }
+
+
+/* ===== Mouvement (demande du 16 déc.) : onglets, boutons, cartes, changement de page ===== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 320ms ease-out both sortie; }
+::view-transition-new(root) { animation: 480ms cubic-bezier(.2,.8,.2,1) both entree; }
+@keyframes sortie { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes entree { from { opacity: 0; transform: translateY(10px); } }
+header { view-transition-name: entete; }
+nav a { transition: background-color .22s ease, color .22s ease; }
+header nav a:hover { background: var(--nuit-3); color: var(--encre); }
+.btn { position: relative; overflow: hidden; transition: transform .15s ease, filter .2s ease, background-color .2s ease; }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: scale(.96); }
+.btn .onde { position: absolute; border-radius: 50%; background: currentColor; opacity: .25; transform: scale(0); animation: onde .55s ease-out forwards; pointer-events: none; }
+@keyframes onde { to { transform: scale(4); opacity: 0; } }
+.puce { transition: background-color .2s ease, color .2s ease, transform .15s ease; cursor: pointer; }
+.puce:hover { transform: translateY(-1px); }
+.puce:active { transform: scale(.95); }
+.zoom { overflow: hidden; }
+.zoom > *, a .ph, .carte, .oeuvres span { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+a:hover .ph, a.carte:hover { transform: scale(1.02); }
+
+/* ===== Note en étoiles et nombre de ventes ===== */
+.note { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 600; color: var(--encre); white-space: nowrap; }
+.note svg { width: 15px; height: 15px; fill: #E3A51A; stroke: none; }
+.note span { font-weight: 400; color: var(--encre-3); }
+.ventes { font-size: 13.5px; color: var(--encre-3); white-space: nowrap; }
+
+/* ===== Fenêtre « Publier une œuvre » : s'ouvre au centre de la page en cours (#publier) ===== */
+.modale { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(8,14,11,.55); }
+.modale:target, .modale.ouverte { display: flex; animation: voile .25s ease-out; }
+.modale:target .boite, .modale.ouverte .boite { animation: monte .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes voile { from { opacity: 0; } }
+@keyframes monte { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.boite { width: 980px; max-height: 860px; overflow: hidden; border-radius: 28px; background: var(--nuit-2); color: var(--encre); display: grid; grid-template-columns: 400px 1fr; }
+[data-theme="sombre"] .boite { background: #0A221A; }
+.boite .photos { background: var(--nuit-3); padding: 24px; display: grid; grid-template-rows: 1fr 100px; gap: 10px; }
+.boite .photos .p1 { border-radius: 18px; background: url("../images/peintre-chevalet.jpg") 55% center / cover; }
+.boite .photos .rang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.boite .photos .rang span { border-radius: 14px; background: var(--nuit-2); display: grid; place-items: center; font-size: 12.5px; color: var(--encre-3); text-align: center; }
+.boite .photos .rang span:first-child { background: url("../images/peintre-nb.jpg") center 40% / cover; }
+.boite .form { padding: 30px 34px; display: grid; gap: 16px; align-content: start; }
+.boite .haut { display: flex; justify-content: space-between; align-items: center; }
+.boite h2 { font: 500 30px/1.1 "Montserrat"; letter-spacing: -.02em; }
+.boite .fermer { width: 42px; height: 42px; border-radius: 50%; background: var(--nuit-3); display: grid; place-items: center; }
+.boite .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.boite .champ { background: var(--nuit); height: 48px; }
+.boite .puces { gap: 6px; }
+.boite .puce { height: 32px; font-size: 12.5px; padding: 0 12px; background: var(--nuit); }
+.boite .puce.on { background: var(--accent); }
+.boite .actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; }
+
+/* ===== Notifications : cloche, panneau (#notifs) et messages flottants ===== */
+.cloche { position: relative; }
+.panneau-notifs { position: fixed; z-index: 40; top: 92px; right: 120px; width: 400px; border-radius: 22px; background: var(--nuit-2); display: none; padding: 8px 0; overflow: hidden; }
+.panneau-notifs:target, .panneau-notifs.ouverte { display: block; animation: monte .25s ease-out; }
+.panneau-notifs .t { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 10px; }
+.panneau-notifs .t b { font-size: 17px; }
+.panneau-notifs .t a { font-size: 13px; color: var(--accent); font-weight: 600; }
+.notif { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: start; padding: 14px 22px; border-radius: 0; font-size: 14px; color: var(--encre-2); }
+.notif b { color: var(--encre); font-weight: 600; }
+.notif.neuve { background: var(--nuit-3); }
+.notif .ic { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; }
+.notif .ic svg.i { width: 18px; height: 18px; }
+.notif small { font-size: 12px; color: var(--encre-3); white-space: nowrap; }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 14px 20px 14px 14px; border-radius: 999px; background: #121815; color: #fff; font-size: 15px; font-weight: 500; animation: toast .4s cubic-bezier(.2,.8,.2,1); }
+[data-theme="sombre"] .toast { background: #fff; color: #04130E; }
+.toast i { width: 30px; height: 30px; border-radius: 50%; background: #2E9E6B; color: #fff; display: grid; place-items: center; }
+.toast i svg.i { width: 16px; height: 16px; stroke-width: 2.4; }
+.toast a { margin-left: 8px; font-weight: 700; text-decoration: underline; }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 20px); } }
+
+/* Catégories d'art avec leur icône */
+.puce.cat svg.i { width: 18px; height: 18px; stroke-width: 1.6; color: var(--accent); flex: none; }
+.puce.cat.on svg.i { color: var(--accent-encre); }
+.rangee-cat { position: relative; display: flex; align-items: center; gap: 12px; }
+.rangee-cat .defile { position: relative; flex: 1; min-width: 0; }
+.tuiles-cat { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.tuiles-cat::-webkit-scrollbar { display: none; }
+.tuiles-cat a { flex: none; width: 104px; height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 8px 6px; border-radius: 16px; background: var(--nuit-2); text-align: center; font-size: 12px; font-weight: 600; line-height: 1.15; color: var(--encre-2); transition: background-color .2s, transform .15s, color .2s; }
+.tuiles-cat a:hover { transform: translateY(-2px); color: var(--encre); }
+.tuiles-cat a:active { transform: scale(.96); }
+.tuiles-cat a svg.i { width: 26px; height: 26px; stroke-width: 1.5; color: var(--accent); }
+.tuiles-cat a.on { background: var(--accent); color: var(--accent-encre); }
+.tuiles-cat a.on svg.i { color: var(--accent-encre); }
+.rangee-cat .defile::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 28px; background: linear-gradient(90deg, transparent, var(--nuit)); pointer-events: none; }
+.rangee-cat .suite-cat { flex: none; order: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; transition: transform .15s; }
+.rangee-cat .suite-cat:active { transform: scale(.92); }
+
+/* Fenêtre simple (une colonne) : « Lancer une discussion » (#discussion) */
+.boite-simple { width: 720px; grid-template-columns: 1fr; }
+.boite .sous { margin-top: -6px; font-size: 15px; color: var(--encre-2); }
+.boite .actions .vis-note { margin-right: auto; align-self: center; font-size: 13.5px; color: var(--encre-3); }
+
+/* Menu du compte (avatar) : liste déroulante #moi */
+header .moi { padding: 4px 10px 4px 4px; border-radius: 999px; transition: background-color .2s; }
+header .moi:hover { background: var(--nuit-3); }
+header .moi .fleche-bas { width: 16px; height: 16px; color: var(--encre-3); transition: transform .2s; }
+.menu-moi { position: fixed; z-index: 40; top: 92px; right: 120px; width: 280px; border-radius: 22px; background: var(--nuit-2); padding: 8px 0; display: none; overflow: hidden; }
+.menu-moi:target, .menu-moi.ouverte { display: block; animation: monte .22s ease-out; }
+.menu-moi .qui-moi { display: flex; align-items: center; gap: 12px; padding: 12px 20px 14px; border-bottom: 1px solid var(--trait); margin-bottom: 6px; }
+.menu-moi .qui-moi .avatar { width: 42px; height: 42px; font-size: 15px; }
+.menu-moi .qui-moi b { display: block; font-size: 15.5px; }
+.menu-moi .qui-moi small { font-size: 13px; color: var(--encre-3); }
+.menu-moi a { display: flex; align-items: center; gap: 12px; padding: 11px 20px; font-size: 15px; color: var(--encre); transition: background-color .15s; }
+.menu-moi a:hover { background: var(--nuit-3); }
+.menu-moi a svg.i { width: 19px; height: 19px; color: var(--encre-3); }
+.menu-moi a i { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-encre); font: 700 12px/22px "Montserrat"; font-style: normal; text-align: center; }
+.menu-moi .sortie { margin-top: 6px; border-top: 1px solid var(--trait); color: #B3261E; }
+.menu-moi .sortie svg.i { color: #B3261E; }
+/* Survol des boutons gris : léger assombrissement, jamais d'éclaircissement (sinon ils se fondent dans les cartes blanches) */
+.btn-ligne:hover { filter: none; background: color-mix(in srgb, var(--nuit-3), var(--encre) 7%); }
+.btn-accent:hover { filter: brightness(1.12); }
+/* Avis : fenêtre de notation (#avis) et avis sur les fiches */
+.avis-objet { display: flex; align-items: center; gap: 14px; background: var(--nuit); border-radius: 16px; padding: 12px; }
+.avis-objet .ph { width: 64px; height: 52px; border-radius: 10px; background: url("../images/peintre-chevalet.jpg") 55% center / cover; flex: none; }
+.avis-objet b { display: block; font-size: 15.5px; }
+.avis-objet small { font-size: 13px; color: var(--encre-3); }
+.etoiles-choix { display: flex; align-items: center; gap: 6px; }
+.etoiles-choix svg { width: 40px; height: 40px; fill: none; stroke: #C99417; stroke-width: 1.5; stroke-linejoin: round; transition: transform .15s; cursor: pointer; }
+.etoiles-choix svg.plein { fill: #E3A51A; stroke: #E3A51A; }
+.etoiles-choix svg:hover { transform: scale(1.12); }
+.etoiles-choix span { margin-left: 10px; font-size: 16px; font-weight: 600; }
+.verifie { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #2E7D57; }
+.verifie svg.i { width: 14px; height: 14px; stroke-width: 2.4; }
+/* Badges et pastilles : jamais sur deux lignes */
+.etat, .dispo, .cat, .tag, .verifie, .note, .prixp { white-space: nowrap; flex: none; }

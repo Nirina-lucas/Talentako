@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 4 · Œuvre</title>
+<style>.photo-o { height: 430px; background: url("../images/raphia-panier.jpg") center 30% / cover; position: relative; }
+.photo-o::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,.45), rgba(4,19,14,0) 35%); }
+.points { position: absolute; z-index: 2; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; gap: 6px; }
+.points i { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.55); }
+.points i.on { width: 20px; background: #fff; }
+.feuille-o { position: relative; z-index: 2; margin-top: -22px; border-radius: 26px 26px 0 0; background: var(--nuit); padding: 22px 20px 0; }
+.feuille-o h1 { margin-top: 12px; font: 600 26px/1.15 "Montserrat"; letter-spacing: -.02em; }
+.feuille-o > p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--encre-2); }
+.feuille-o .liste-app { margin: 0; }
+.carac { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.carac div { background: var(--nuit-2); border-radius: 16px; padding: 12px 14px; }
+.carac small { display: block; font-size: 12px; color: var(--encre-3); }
+.carac b { font-size: 14px; font-weight: 600; }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile" style="padding-bottom:110px">
+  <div class="photo-o"><x-partage nom="statut" ton=" clair"></x-partage><div class="barre-app"><a class="rond-app verre" href="app-01-Accueil.html"><svg class="i"><use href="#i-retour"/></svg></a><span style="flex:1"></span><a class="rond-app verre" href="app-04-Oeuvre.html"><svg class="i"><use href="#i-partage"/></svg></a><a class="rond-app verre" href="app-04-Oeuvre.html"><svg class="i"><use href="#i-coeur"/></svg></a></div><div class="points"><i class="on"></i><i></i><i></i></div></div>
+  <div class="feuille-o">
+    <span class="puce cat" style="height:30px;font-size:12.5px"><svg class="i"><use href="#c-raphia"/></svg>Raphia</span>
+    <h1>Panier tressé main</h1>
+    <p>Raphia naturel et teint, tressé à la main à Antsirabe. Solide, avec anses. Chaque pièce est unique.</p>
+    <div class="liste-app" style="margin:16px 0 0">
+      <a class="rangee" href="app-03-Fiche-artiste.html"><span class="av-m" style="background-image:url('../images/raphia-panier.jpg');background-position:55% 20%;background-size:260%"></span><span class="txt"><b>Voahangy R.</b><span class="mini-note"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>5,0 <span style="color:var(--encre-3);font-weight:400">(31)</span></span> <span style="display:inline;font-size:12.5px">· 58 ventes</span></span><svg class="i chev"><use href="#i-suite"/></svg></a>
+    </div>
+    <div class="carac"><div><small>Dimensions</small><b>35 × 25 cm</b></div><div><small>Délai</small><b>Prêt à partir</b></div><div><small>Remise</small><b>Main propre ou envoi</b></div><div><small>Déjà vendus</small><b>12</b></div></div>
+  </div>
+</div>
+<div class="action-bas"><div class="prix-a"><small>Prix</small><b>35 000 Ar</b></div><a class="btn btn-accent" href="app-05-Commande.html"><svg class="i"><use href="#i-panier"/></svg>Commander</a></div>
+
+</div>
+</body>
+</html>

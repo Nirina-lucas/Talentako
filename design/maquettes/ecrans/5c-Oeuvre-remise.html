@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>5c · Réception confirmée : la carte d'avis (dans le chat)</title>
+<style>
+html, body { height: 1000px; overflow: hidden; }
+header { border-bottom: 1px solid var(--trait); }
+.app { display: grid; grid-template-columns: 380px 1fr 340px; height: 896px; }
+/* Colonne conversations */
+.convs { border-right: 1px solid var(--trait); display: flex; flex-direction: column; }
+.convs .haut { padding: 24px 24px 16px; }
+.convs h1 { font: 500 30px/1.1 "Montserrat"; }
+.convs .onglets { display: flex; gap: 6px; margin-top: 16px; }
+.convs .onglets .puce { height: 34px; font-size: 13.5px; }
+.groupe-t { padding: 14px 24px 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-3); }
+.groupe-t b { display: block; margin-top: 4px; font: 500 16px/1.3 "Montserrat"; letter-spacing: 0; text-transform: none; color: var(--encre); }
+.conv { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; padding: 14px 24px; align-items: center; }
+.conv.on { background: var(--nuit-2); box-shadow: inset 3px 0 0 var(--accent); }
+.av { width: 46px; height: 46px; border-radius: 50%; background: var(--accent) center / cover; color: var(--accent-encre); display: grid; place-items: center; font: 600 16px/1 "Montserrat"; }
+.conv b { display: block; font-size: 15px; font-weight: 600; }
+.conv span { display: block; font-size: 13.5px; color: var(--encre-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+.conv .d { text-align: right; font-size: 12.5px; color: var(--encre-3); }
+.conv .prixp { display: inline-block; margin-top: 4px; font: 500 14px/1 "Montserrat"; color: var(--accent); }
+.conv .nonlu { display: inline-grid; place-items: center; margin-top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); font-size: 11.5px; font-weight: 700; }
+/* Fil */
+.fil { display: flex; flex-direction: column; min-width: 0; }
+.fil .tete { display: flex; align-items: center; gap: 12px; padding: 18px 28px; border-bottom: 1px solid var(--trait); }
+.fil .tete b { display: block; font: 500 19px/1.2 "Montserrat"; }
+.fil .tete span { font-size: 13px; color: var(--encre-3); }
+.fil .tete .dispo { margin-left: 8px; }
+.fil .tete .btn { margin-left: auto; height: 40px; font-size: 14px; }
+.epingle { margin: 16px 28px 0; display: flex; align-items: center; gap: 14px; border-radius: 16px; padding: 12px 16px; font-size: 14px; color: var(--encre-2); background: var(--nuit-2); box-shadow: var(--ombre-legere); }
+.epingle svg.i { color: var(--accent); }
+.epingle b { color: var(--encre); font-weight: 600; }
+.epingle .bud { margin-left: auto; font: 500 17px/1 "Montserrat"; color: var(--encre); white-space: nowrap; }
+.msgs { flex: 1; padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.jour { align-self: center; font-size: 12.5px; color: var(--encre-3); }
+.m { max-width: 520px; padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.5; }
+.m small { display: block; margin-top: 4px; font-size: 12px; color: var(--encre-3); }
+.m.eux { background: var(--nuit-2); border-bottom-left-radius: 6px; box-shadow: var(--ombre-legere); }
+.m.moi { align-self: flex-end; background: var(--nuit-3); border-bottom-right-radius: 6px; }
+.m.moi small { color: var(--encre-2); text-align: right; }
+.m .photo { width: 220px; height: 150px; border-radius: 12px; margin-top: 8px; background: center / cover; }
+.prop { max-width: 520px; border-radius: 20px; background: var(--nuit-2); overflow: hidden; box-shadow: var(--ombre-forte); }
+.prop .h { display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: var(--accent-doux); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.prop .h svg.i { width: 17px; height: 17px; }
+.prop .c { padding: 16px 18px 18px; }
+.prop .prix { font: 500 38px/1 "Montserrat"; color: var(--accent); }
+.prop .prix small { font-size: 20px; color: var(--accent); }
+.prop ul { list-style: none; margin-top: 14px; display: grid; gap: 8px; font-size: 14.5px; color: var(--encre-2); }
+.prop li { display: flex; gap: 8px; }
+.prop li svg.i { width: 17px; height: 17px; color: var(--accent); margin-top: 2px; }
+.prop .actions { display: flex; gap: 8px; margin-top: 18px; }
+.prop .actions .btn { height: 42px; font-size: 14px; }
+.prop .note { margin-top: 10px; font-size: 12.5px; color: var(--encre-3); }
+.saisie { margin: 0 28px 22px; display: flex; align-items: center; gap: 10px; border-radius: 18px; background: var(--nuit-2); padding: 8px 8px 8px 16px; box-shadow: var(--ombre); }
+.saisie span.t { flex: 1; font-size: 15px; color: var(--encre-3); }
+.saisie .rond { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--encre-2); }
+.saisie .rond.go { background: var(--accent); color: var(--accent-encre); }
+/* Panneau droit */
+.cote { border-left: 1px solid var(--trait); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.cote .profil { text-align: center; }
+.cote .profil .av { width: 72px; height: 72px; margin: 0 auto; font-size: 24px; }
+.cote .profil b { display: block; margin-top: 12px; font: 500 21px/1.2 "Montserrat"; }
+.cote .profil span { font-size: 13.5px; color: var(--encre-3); }
+.cote .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cote .chiffres div { border-radius: 14px; padding: 12px; background: var(--nuit-2); box-shadow: var(--ombre-legere); }
+.cote .chiffres small { display: block; font-size: 12px; color: var(--encre-3); }
+.cote .chiffres b { font: 500 17px/1.3 "Montserrat"; }
+.cote h3 { font: 500 17px/1.2 "Montserrat"; }
+.cote .vide { border-radius: 14px; border: 1px dashed var(--trait-fort); padding: 16px; font-size: 13.5px; color: var(--encre-3); text-align: center; }
+.cote .paie { border-radius: 16px; background: var(--vert); padding: 16px; font-size: 13.5px; color: var(--encre-2); }
+.cote .paie b { display: block; color: var(--encre); font-size: 14.5px; margin-bottom: 4px; }
+.cote .paie .p { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cote .paie .p span { white-space: nowrap; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--pastille-fond); display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--encre); }
+.cote .liens { margin-top: auto; display: grid; gap: 4px; font-size: 14px; }
+.cote .liens a { display: flex; align-items: center; gap: 8px; padding: 8px 0; color: var(--encre-2); }
+.cote .liens svg.i { width: 17px; height: 17px; }
+.convs .onglets .puce { white-space: nowrap; padding: 0 14px; }
+.convs .onglets .nb { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-encre); font-size: 11.5px; display: inline-grid; place-items: center; }
+.evenement { align-self: center; display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--encre-2); background: var(--nuit-2); padding: 9px 16px; border-radius: 999px; }
+.evenement svg.i { width: 17px; height: 17px; color: #2E9E6B; stroke-width: 2.2; }
+.carte-chat { max-width: 560px; border-radius: 20px; background: var(--nuit-2); padding: 20px 22px; }
+.carte-chat.centre { align-self: center; text-align: center; }
+.carte-chat .h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.carte-chat .h svg.i { width: 17px; height: 17px; }
+.carte-chat b.t { display: block; font-size: 17px; font-weight: 600; }
+.carte-chat p { margin-top: 5px; font-size: 14px; color: var(--encre-2); }
+.carte-chat .prix { margin-top: 10px; font: 600 34px/1 "Montserrat"; letter-spacing: -.02em; }
+.carte-chat .prix small { font-size: 17px; }
+.carte-chat .num { display: flex; gap: 8px; margin-top: 12px; }
+.carte-chat .num span { background: var(--nuit-3); border-radius: 12px; padding: 9px 13px; font-size: 14px; }
+.carte-chat .num span b { display: block; font-size: 11.5px; color: var(--encre-3); font-weight: 600; }
+.carte-chat .btns { display: flex; gap: 8px; margin-top: 16px; }
+.carte-chat.centre .btns { justify-content: center; }
+.carte-chat .btn { height: 44px; font-size: 14px; }
+.etoiles { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.etoiles a { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit-3); transition: transform .15s; }
+.etoiles a:hover { transform: scale(1.1); }
+.etoiles svg { width: 26px; height: 26px; fill: none; stroke: #C99417; stroke-width: 1.6; stroke-linejoin: round; }
+.plus-tard { display: inline-block; margin-top: 12px; font-size: 13.5px; color: var(--encre-3); }
+.etat { height: 30px; padding: 0 12px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; margin-left: 8px; }
+.etat svg.i { width: 15px; height: 15px; color: #2E9E6B; stroke-width: 2.3; }
+.m .photo.tableau { background: url("../images/peintre-chevalet.jpg") 55% center / cover; }
+span.av, .conv span.av, .cote .profil span.av, .fil .tete span.av { color: var(--accent-encre); font-weight: 600; white-space: nowrap; overflow: visible; display: grid; place-items: center; max-width: none; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="messages" init="RA" qui="Rina A." role="Client"></x-partage>
+<div class="app">
+  <aside class="convs">
+    <div class="haut">
+      <h1>Messages</h1>
+      <div class="onglets"><span class="puce on">Tous</span><span class="puce">Non lus <b class="nb">3</b></span><span class="puce">Confirmées</span></div>
+    </div>
+    <div class="groupe-t">Votre demande<b>Portrait de famille sur toile, 5 personnes</b></div>
+    <div class="conv on"><span class="av">ML</span><div><b>Miharintsoa Lucas</b><span>A confirmé votre offre à 250 000 Ar</span></div><div class="d">11:42<br><span class="prixp">Confirmé</span></div></div>
+    <div class="conv"><span class="av" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><div><b>Fanja Rakoto</b><span>Bonjour Rina, j'ai vu votre demande…</span></div><div class="d">10:15<br><span class="nonlu">2</span></div></div>
+    <div class="conv"><span class="av">TR</span><div><b>Tojo R.</b><span>A confirmé votre offre, livré en 10 jours</span></div><div class="d">Hier<br><span class="prixp">Confirmé</span></div></div>
+    <div class="conv"><span class="av">HN</span><div><b>Haja N.</b><span>Est-ce que l'huile est obligatoire ?</span></div><div class="d">Hier<br><span class="nonlu">1</span></div></div>
+    <div class="groupe-t" style="margin-top:8px">Autres échanges</div>
+    <div class="conv"><span class="av" style="background-image:url('../images/raphia-panier.jpg');background-position:55% 20%;background-size:260%"></span><div><b>Voahangy R.</b><span>Merci, le panier est bien arrivé !</span></div><div class="d">12 déc.</div></div>
+  </aside>
+
+  <section class="fil">
+    <div class="tete">
+      <span class="av">ML</span>
+      <div><b>Miharintsoa Lucas</b><span>Antananarivo · Portrait · répond en général en moins d'une heure</span></div>
+      <span class="etat"><svg class="i"><use href="#i-coche"/></svg>Terminée</span>
+      <a class="btn btn-ligne" href="7-Fiche-artiste.html">Voir la fiche</a>
+    </div>
+    <div class="epingle"><svg class="i"><use href="#i-devis"/></svg><span>À propos de <b>Portrait de famille sur toile, 5 personnes</b> · avant le 28 déc.</span><span class="bud">Payé 250 000 Ar</span></div>
+    <div class="msgs">
+      <span class="jour">Vendredi 26 décembre</span>
+      <span class="evenement"><svg class="i"><use href="#i-colis"/></svg>Miharintsoa a indiqué : œuvre remise, 16:40</span>
+      <span class="evenement"><svg class="i"><use href="#i-coche"/></svg>Vous avez confirmé la réception, 17:05</span>
+      <div class="m moi">Merci beaucoup, mes parents vont adorer !<small>17:06 · Lu</small></div>
+      <div class="carte-chat centre">
+        <b class="t">Comment s'est passée votre commande ?</b>
+        <p>Votre avis aide les autres clients, et Miharintsoa à se faire connaître.</p>
+        <div class="etoiles"><a href="#avis" title="1 étoile"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></a><a href="#avis" title="2 étoiles"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></a><a href="#avis" title="3 étoiles"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></a><a href="#avis" title="4 étoiles"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></a><a href="#avis" title="5 étoiles"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg></a></div>
+        <a class="plus-tard" href="5-Messagerie.html">Plus tard</a>
+      </div>
+    </div>
+    <div class="saisie" id="saisie">
+      <span class="rond"><svg class="i"><use href="#i-trombone"/></svg></span>
+      <span class="t">Écrire à Miharintsoa…</span>
+      <span class="rond go"><svg class="i"><use href="#i-envoi"/></svg></span>
+    </div>
+  </section>
+
+  <aside class="cote">
+    <div class="profil"><span class="av">ML</span><b>Miharintsoa Lucas</b><span>Antananarivo · ★ 4,9 (12 avis) · 23 ventes</span></div>
+    <div class="chiffres"><div><small>Tarif de base</small><b>150 000 Ar</b></div><div><small>Délai moyen</small><b>À convenir</b></div></div>
+    <h3>Ses œuvres</h3>
+    <div class="vide">Cet artiste n'a pas encore présenté son travail. Demandez-lui des exemples en message.</div>
+    <div class="paie"><b>Paiement</b>Vous payez directement l'artiste, au montant convenu.<div class="p"><span>MVola</span><span>Orange Money</span><span>Airtel Money</span></div></div>
+    <div class="liens"><a href="3-Demandes.html"><svg class="i"><use href="#i-croix"/></svg>Fermer ma demande</a><a href="4-Communaute.html"><svg class="i"><use href="#i-cadenas"/></svg>Signaler ou bloquer</a></div>
+  </aside>
+</div>
+<x-partage nom="modale-avis"></x-partage>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 13 · Publier une œuvre (feuille)</title>
+<style>.photos-f { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 8px; margin-top: 16px; height: 110px; }
+.photos-f span { border-radius: 16px; background: var(--nuit) center / cover; }
+.photos-f .aj { display: grid; place-items: center; align-content: center; gap: 4px; font-size: 12px; color: var(--encre-3); }
+.photos-f .aj svg.i { width: 20px; height: 20px; color: var(--accent); }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="grand-titre"><h1>Profil</h1></div>
+</div>
+<x-partage nom="nav-app" actif="profil" init="ML"></x-partage>
+<div class="voile-app"></div>
+<div class="feuille">
+  <div class="poignee"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Publier une œuvre</h2><a class="rond-app" href="app-12-Profil.html" style="background:var(--nuit-3)"><svg class="i"><use href="#i-croix"/></svg></a></div>
+  <div class="photos-f"><span style="background-image:url('../images/peintre-chevalet.jpg');background-position:55% center"></span><span class="aj"><svg class="i"><use href="#i-plus"/></svg>Photo</span><span class="aj"><svg class="i"><use href="#i-plus"/></svg>Photo</span></div>
+  <div class="champ-app"><label>Titre</label><div class="v" style="background:var(--nuit)"><b>Portrait de famille, acrylique</b></div></div>
+  <div class="champ-app"><label>Catégorie</label></div>
+  <div class="ruban" style="margin:0 -20px;padding-top:0"><span class="puce cat" style="background:var(--nuit)"><svg class="i"><use href="#c-portrait"/></svg>Portrait</span><span class="puce cat on" style="background:var(--accent)"><svg class="i"><use href="#c-toile"/></svg>Peinture</span><span class="puce cat" style="background:var(--nuit)"><svg class="i"><use href="#c-murale"/></svg>Fresque</span><span class="puce cat" style="background:var(--nuit)"><svg class="i"><use href="#c-raphia"/></svg>Raphia</span><span class="puce cat" style="background:var(--nuit)"><svg class="i"><use href="#c-poterie"/></svg>Poterie</span><span class="puce cat" style="background:var(--nuit)"><svg class="i"><use href="#c-sculpture"/></svg>Sculpture</span></div>
+  <div class="champ-app" style="margin-top:4px"><label>Prix</label><div class="v" style="background:var(--nuit)"><b style="font:700 20px/1 Montserrat;color:var(--accent)">150 000</b><small>Ar</small></div></div>
+  <a class="btn btn-accent" href="app-04-Oeuvre.html?toast=Votre+œuvre+est+publiée" style="width:100%;justify-content:center;height:54px;margin-top:18px">Publier l'œuvre</a>
+</div>
+
+</div>
+</body>
+</html>

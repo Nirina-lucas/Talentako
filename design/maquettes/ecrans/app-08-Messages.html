@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 8 · Messages</title>
+<style>.nb-c { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font: 700 11px/1 Montserrat; font-style: normal; margin-top: 4px; }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="grand-titre"><h1>Messages</h1></div>
+  <div class="recherche-app"><svg class="i"><use href="#i-loupe"/></svg>Rechercher une conversation</div>
+  <div class="ruban"><span class="puce on">Tous</span><span class="puce">Non lus · 3</span><span class="puce">Commandes</span><span class="puce">Devis</span></div>
+  <div class="liste-app"><a class="rangee" href="app-09-Conversation.html"><span class="av-m dispo-on" style="">ML</span><span class="txt"><b>Miharintsoa Lucas</b><span>A confirmé votre offre à 250 000 Ar</span></span><span class="droite-r"><small>11:42</small><b style=font-size:12px>Confirmé</b></span></a><a class="rangee" href="app-09-Conversation.html"><span class="av-m" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><span class="txt"><b>Fanja Rakoto</b><span>Bonjour Rina, j'ai vu votre demande…</span></span><span class="droite-r"><small>10:15</small><i class=nb-c>2</i></span></a><a class="rangee" href="app-09-Conversation.html"><span class="av-m" style="">TR</span><span class="txt"><b>Tojo R.</b><span>A confirmé votre offre</span></span><span class="droite-r"><small>Hier</small><b style=font-size:12px>Confirmé</b></span></a><a class="rangee" href="app-09-Conversation.html"><span class="av-m" style="background-image:url('../images/raphia-panier.jpg');background-position:55% 20%;background-size:260%"></span><span class="txt"><b>Voahangy R.</b><span>Merci, le panier est bien arrivé !</span></span><span class="droite-r"><small>12 déc.</small></span></a></div>
+</div>
+<x-partage nom="nav-app" actif="" init="RA"></x-partage>
+
+</div>
+</body>
+</html>

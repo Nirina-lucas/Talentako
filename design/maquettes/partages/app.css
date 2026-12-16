@@ -1,0 +1,149 @@
+/* Talentako, application mobile (écrans 390 × 844).
+   Mêmes jetons que le site (commun.css) : fond #F3F5F1, cartes blanches, accent vert #034231, Montserrat + Great Vibes,
+   ni contour ni ombre, pas de cartes vertes. Logique d'app : grand titre, écrans de détail avec retour et action collée en bas,
+   listes compactes, carrousels au doigt, feuilles qui montent du bas, bouton + flottant, barre d'onglets flottante. */
+html, body { width: 390px; height: 844px; overflow: hidden; }
+body { position: relative; background: var(--nuit); font-size: 15px; }
+.app-ecran { position: absolute; inset: 0; overflow: hidden; }
+.defile { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 120px; }
+.defile::-webkit-scrollbar { display: none; }
+
+/* Barre d'état du téléphone */
+.statut { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px 0 32px; font: 600 15px/1 "Montserrat"; position: relative; z-index: 5; }
+.statut .ic-st { display: flex; gap: 6px; align-items: center; }
+.statut .ic-st i { display: block; background: currentColor; border-radius: 2px; }
+.statut.clair { color: #fff; }
+
+/* Barre du haut */
+.barre-app { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 16px; position: relative; z-index: 4; }
+.barre-app .titre-court { flex: 1; text-align: center; font: 600 16px/1.2 "Montserrat"; }
+.rond-app { width: 42px; height: 42px; border-radius: 50%; background: var(--nuit-2); display: grid; place-items: center; flex: none; color: var(--encre); position: relative; }
+.rond-app svg.i { width: 20px; height: 20px; }
+.rond-app.verre { background: rgba(255, 255, 255, .88); color: #121815; }
+.rond-app .pastille-n { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font: 700 10.5px/18px "Montserrat"; text-align: center; }
+.grand-titre { padding: 6px 20px 14px; }
+.grand-titre h1 { font: 600 32px/1.1 "Montserrat"; letter-spacing: -.025em; }
+.grand-titre h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; font-size: 1.25em; color: var(--accent); }
+.grand-titre p { margin-top: 4px; font-size: 14px; color: var(--encre-3); }
+
+/* Recherche et puces qui défilent */
+.recherche-app { margin: 0 20px; height: 48px; border-radius: 16px; background: var(--nuit-2); display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; font-size: 14.5px; color: var(--encre-3); }
+.recherche-app .filtre { margin-left: auto; width: 34px; height: 34px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.recherche-app .filtre svg.i { width: 18px; height: 18px; }
+.ruban { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 20px; scroll-snap-type: x mandatory; }
+.ruban::-webkit-scrollbar { display: none; }
+.ruban > * { flex: none; scroll-snap-align: start; }
+.ruban .puce { height: 38px; font-size: 13.5px; padding: 0 14px; background: var(--nuit-2); }
+.ruban .puce.on { background: var(--accent); }
+.segment { display: flex; margin: 4px 20px 6px; padding: 4px; border-radius: 14px; background: var(--nuit-3); }
+.segment a { flex: 1; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; color: var(--encre-2); }
+.segment a.on { background: var(--nuit-2); color: var(--encre); }
+
+/* Sections */
+.sec-t { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px 10px; }
+.sec-t h2 { font: 600 19px/1.2 "Montserrat"; letter-spacing: -.01em; }
+.sec-t a { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+
+/* Carrousel de grandes cartes */
+.carrousel { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 0 20px 4px; scroll-snap-type: x mandatory; }
+.carrousel::-webkit-scrollbar { display: none; }
+.carrousel > * { flex: none; scroll-snap-align: start; }
+.grande-carte { width: 300px; height: 360px; border-radius: 26px; position: relative; overflow: hidden; background: #333 center / cover; color: #fff; }
+.grande-carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 19, 14, 0) 40%, rgba(4, 19, 14, .85)); }
+.grande-carte .haut-c { position: absolute; z-index: 1; left: 14px; right: 14px; top: 14px; display: flex; justify-content: space-between; }
+.grande-carte .bas-c { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; }
+.grande-carte .bas-c small { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.grande-carte .bas-c b { display: block; margin-top: 6px; font: 600 22px/1.2 "Montserrat"; }
+.grande-carte .bas-c span { display: block; margin-top: 4px; font-size: 13.5px; opacity: .85; }
+.etiq { height: 28px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #121815; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; }
+
+/* Grille d'œuvres en 2 colonnes */
+.grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px; }
+.oeuvre-m .ph { aspect-ratio: 4 / 5; border-radius: 18px; background: #ccc center / cover; position: relative; }
+.oeuvre-m .ph .coeur { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #121815; display: grid; place-items: center; }
+.oeuvre-m .ph .coeur svg.i { width: 16px; height: 16px; }
+.oeuvre-m b { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+.oeuvre-m span { display: block; font-size: 12.5px; color: var(--encre-3); }
+.oeuvre-m .px { color: var(--accent); font-weight: 700; font-size: 13.5px; }
+
+/* Listes compactes */
+.liste-app { margin: 0 20px; border-radius: 22px; background: var(--nuit-2); overflow: hidden; }
+.rangee { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--trait); }
+.rangee:last-child { border-bottom: 0; }
+.rangee .av-m { width: 48px; height: 48px; border-radius: 50%; background: var(--accent) center / cover; color: #fff; display: grid; place-items: center; font: 600 15px/1 "Montserrat"; flex: none; position: relative; }
+.rangee .av-m.dispo-on::after { content: ""; position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E6B; border: 2px solid var(--nuit-2); }
+.rangee .txt { flex: 1; min-width: 0; }
+.rangee .txt b { display: block; font-size: 15px; font-weight: 600; }
+.rangee .txt span { display: block; font-size: 13px; color: var(--encre-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rangee .droite-r { text-align: right; flex: none; }
+.rangee .droite-r b { display: block; font-size: 14px; color: var(--accent); }
+.rangee .droite-r small { font-size: 12px; color: var(--encre-3); }
+.rangee .chev { color: var(--encre-3); width: 18px; height: 18px; flex: none; }
+.rangee .ic-r { width: 38px; height: 38px; border-radius: 12px; background: var(--nuit-3); display: grid; place-items: center; flex: none; color: var(--accent); }
+.rangee .ic-r svg.i { width: 19px; height: 19px; }
+.mini-note { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--encre); }
+.mini-note svg { width: 13px; height: 13px; fill: #E3A51A; }
+
+/* Barre d'action collée en bas (écrans de détail) */
+.action-bas { position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; padding: 12px 16px 30px; background: var(--nuit-2); display: flex; gap: 10px; align-items: center; }
+.action-bas .prix-a small { display: block; font-size: 12px; color: var(--encre-3); }
+.action-bas .prix-a b { font: 700 21px/1.1 "Montserrat"; color: var(--accent); }
+.action-bas .btn { flex: 1; height: 54px; justify-content: center; font-size: 15.5px; }
+.action-bas .btn.carre { flex: none; width: 54px; padding: 0; }
+
+/* Bouton + flottant */
+.fab { position: absolute; z-index: 30; right: 18px; bottom: 104px; width: 60px; height: 60px; border-radius: 22px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.fab svg.i { width: 26px; height: 26px; stroke-width: 2.2; }
+.fab.long { width: auto; padding: 0 20px; gap: 8px; display: flex; align-items: center; font-weight: 700; font-size: 14.5px; border-radius: 999px; }
+.fab.long svg.i { width: 20px; height: 20px; }
+
+/* Feuille qui monte du bas */
+.voile-app { position: absolute; inset: 0; z-index: 40; background: rgba(8, 14, 11, .5); }
+.feuille { position: absolute; z-index: 41; left: 0; right: 0; bottom: 0; border-radius: 28px 28px 0 0; background: var(--nuit-2); padding: 10px 20px 34px; max-height: 90%; overflow-y: auto; animation: monte-f 420ms cubic-bezier(.2, .8, .2, 1); }
+.feuille .poignee { width: 40px; height: 5px; border-radius: 999px; background: var(--trait-fort); margin: 0 auto 14px; }
+.feuille h2 { font: 600 22px/1.2 "Montserrat"; }
+@keyframes monte-f { from { transform: translateY(100%); } }
+
+/* Barre d'onglets (même que le site mobile) */
+.app-ecran .onglets-mobile { display: grid !important; }
+.app-ecran .onglets-mobile { position: absolute !important; }
+
+/* Champs de l'app */
+.champ-app { margin-top: 14px; }
+.champ-app label { display: block; font-size: 13px; font-weight: 600; color: var(--encre-2); margin-bottom: 7px; }
+.champ-app .v { min-height: 52px; border-radius: 16px; background: var(--nuit-2); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 15px; }
+.champ-app .v.haut { min-height: 104px; align-items: flex-start; padding-top: 14px; line-height: 1.5; color: var(--encre-2); }
+.champ-app .v small { color: var(--encre-3); }
+
+/* Bulles de conversation */
+.bulles { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; }
+.bulle { max-width: 78%; padding: 10px 14px; border-radius: 20px; font-size: 14.5px; line-height: 1.45; background: var(--nuit-2); align-self: flex-start; border-bottom-left-radius: 6px; }
+.bulle.moi { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-left-radius: 20px; border-bottom-right-radius: 6px; }
+.bulle small { display: block; margin-top: 3px; font-size: 11px; opacity: .6; text-align: right; }
+.bulle .img-b { width: 200px; height: 140px; border-radius: 14px; margin-top: 6px; background: center / cover; }
+.jour-b { align-self: center; font-size: 12px; color: var(--encre-3); margin: 6px 0; }
+.saisie-app { position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; padding: 10px 12px 30px; background: var(--nuit-2); display: flex; align-items: center; gap: 8px; }
+.saisie-app .champ-s { flex: 1; height: 44px; border-radius: 999px; background: var(--nuit); display: flex; align-items: center; padding: 0 16px; font-size: 14.5px; color: var(--encre-3); }
+.saisie-app .envoi-s { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; }
+/* L'app passe devant les règles du site mobile (mobile.css) */
+html.app, html.app body { width: 390px !important; height: 844px !important; overflow: hidden !important; padding: 0 !important; }
+html.app .onglets-mobile { left: 12px; right: 12px; bottom: 14px; }
+/* La feuille passe au-dessus de la barre d'onglets */
+.voile-app { z-index: 60; }
+.feuille { z-index: 61; }
+.rangee .txt .mini-note { margin-top: 2px; }
+/* Fondu sous la barre flottante de l'app */
+.app-ecran:has(.onglets-mobile)::after { content: ""; position: absolute; z-index: 44; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(243, 245, 241, 0) 0%, #F3F5F1 62%); }
+.fab { z-index: 46; }
+html.app .onglets-mobile { display: flex !important; gap: 2px; }
+html.app .onglets-mobile > a { flex: 1 1 0; min-width: 0; font-size: 10.5px; letter-spacing: 0; transition: flex-grow 420ms cubic-bezier(.2, .8, .2, 1), color 300ms ease; }
+html.app .onglets-mobile[data-actif="decouvrir"] > a[data-p="decouvrir"], html.app .onglets-mobile[data-actif="artistes"] > a[data-p="artistes"],
+html.app .onglets-mobile[data-actif="tarifs"] > a[data-p="tarifs"], html.app .onglets-mobile[data-actif="communaute"] > a[data-p="communaute"],
+html.app .onglets-mobile[data-actif="profil"] > a[data-p="profil"], html.app .onglets-mobile > a.actif-m { flex-grow: 1.55; }
+html.app .onglets-mobile .profil-onglet .avatar { flex: none; width: 26px !important; height: 26px !important; border-radius: 50%; }
+/* Icônes seules, sans texte */
+html.app .onglets-mobile { height: 62px; }
+html.app .onglets-mobile > a { font-size: 0 !important; gap: 0; flex-grow: 1 !important; }
+html.app .onglets-mobile > a svg.i { width: 24px; height: 24px; }
+html.app .onglets-mobile .profil-onglet .avatar { font-size: 11px !important; width: 30px !important; height: 30px !important; }

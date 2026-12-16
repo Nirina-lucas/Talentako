@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>7 · Fiche artiste</title>
+<style>
+.retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+.retour svg.i { width: 17px; height: 17px; }
+.profil { display: grid; grid-template-columns: 1fr 380px; gap: 56px; padding: 28px 0 40px; }
+.qui { display: flex; gap: 24px; align-items: center; }
+.qui .av { width: 112px; height: 112px; border-radius: 50%; background: url("../images/peintre-chevalet.jpg") 75% 25% / 300%; flex: none; }
+.qui h1 { font: 500 50px/1.05 "Montserrat"; letter-spacing: -.025em; }
+.qui .meta { margin-top: 8px; display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--encre-2); }
+.bio { margin-top: 26px; font-size: 16.5px; line-height: 1.65; color: var(--encre-2); max-width: 680px; }
+.disc { display: flex; gap: 8px; margin-top: 20px; }
+.disc span { height: 34px; padding: 0 14px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; font-size: 14px; }
+.cote { background: var(--nuit-2); border-radius: 24px; padding: 26px; align-self: start; }
+.cote .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cote small { display: block; font-size: 13px; color: var(--encre-3); }
+.cote b { font: 600 22px/1.3 "Montserrat"; }
+.cote .btn { width: 100%; justify-content: center; margin-top: 12px; }
+.cote .btn:first-of-type { margin-top: 24px; }
+.cote .paie { margin-top: 18px; font-size: 13.5px; color: var(--encre-3); text-align: center; }
+h2.sec { font: 500 30px/1.1 "Montserrat"; letter-spacing: -.02em; margin: 24px 0 22px; display: flex; justify-content: space-between; align-items: baseline; }
+h2.sec span { font-size: 15px; color: var(--encre-3); font-weight: 500; letter-spacing: 0; }
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.oeuvre .ph { height: 380px; border-radius: 20px; background: #ccc center / cover; }
+.oeuvre h3 { margin-top: 14px; font: 600 19px/1.3 "Montserrat"; }
+.oeuvre .l { display: flex; justify-content: space-between; margin-top: 4px; font-size: 14.5px; color: var(--encre-2); }
+.oeuvre .l b { color: var(--accent); font-weight: 700; }
+.oeuvre .vendue { color: var(--encre-3); }
+.avis { margin-top: 56px; display: grid; grid-template-columns: 300px 1fr; gap: 56px; padding-bottom: 24px; }
+.avis h2 { font: 500 30px/1.1 "Montserrat"; letter-spacing: -.02em; }
+.avis h2 small { display: block; margin-top: 10px; font-size: 15px; color: var(--encre-3); font-weight: 500; }
+.av-l { display: grid; gap: 14px; }
+.av-l div { background: var(--nuit-2); border-radius: 18px; padding: 18px 22px; }
+.av-l b { font-size: 15px; }
+.av-l span { font-size: 13.5px; color: var(--encre-3); margin-left: 8px; }
+.av-l p { margin-top: 6px; font-size: 15px; color: var(--encre-2); }
+.contacts { display: flex; gap: 8px; margin-top: 18px; }
+.contacts a { width: 44px; height: 44px; border-radius: 50%; background: var(--nuit-2); display: grid; place-items: center; transition: transform .15s, background-color .2s; }
+.contacts a svg.i { width: 22px; height: 22px; stroke-width: 1.7; }
+.contacts a:hover { transform: translateY(-2px); background: var(--nuit-3); }
+.av-l span { color: var(--encre-3); }
+.tags-avis { display: flex; gap: 6px; margin-top: 10px; }
+.tags-avis span { height: 28px; padding: 0 11px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; font-size: 12.5px; color: var(--encre-2); margin: 0 !important; }
+.reponse { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--nuit-3); }
+.reponse b { font-size: 13.5px; }
+.reponse p { margin-top: 4px !important; font-size: 14px !important; }
+</style>
+</head>
+<body>
+<x-partage nom="entete" actif="artistes"></x-partage>
+<div class="cadre">
+  <a class="retour" href="2-Artistes.html"><svg class="i"><use href="#i-retour"/></svg>Tous les artistes</a>
+  <section class="profil">
+    <div>
+      <div class="qui">
+        <span class="av"></span>
+        <div>
+          <h1>Fanja Rakoto</h1>
+          <div class="meta"><span>Antananarivo · 3 ans d'expérience</span><span class="note"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>4,8 <span>(9 avis)</span></span><span class="ventes">14 ventes</span><span class="dispo">Disponible</span></div>
+        </div>
+      </div>
+      <p class="bio">Je peins des fresques pour les écoles, les restaurants et les maisons, et des toiles de paysages des hautes terres. Je travaille à l'acrylique. Je me déplace dans tout Antananarivo et ses environs.</p>
+      <div class="disc"><span>Peinture murale</span><span>Portrait</span><span>Dessin</span></div>
+      <div class="contacts">
+        <a href="5-Messagerie.html" title="WhatsApp" style="color:#25A35A"><svg class="i"><use href="#r-whatsapp"/></svg></a>
+        <a href="5-Messagerie.html" title="E-mail" style="color:#56605A"><svg class="i"><use href="#r-mail"/></svg></a>
+        <a href="7-Fiche-artiste.html" title="Facebook" style="color:#1877F2"><svg class="i"><use href="#r-facebook"/></svg></a>
+        <a href="7-Fiche-artiste.html" title="Instagram" style="color:#C13584"><svg class="i"><use href="#r-instagram"/></svg></a>
+        <a href="7-Fiche-artiste.html" title="Portfolio" style="color:#034231"><svg class="i"><use href="#r-lien"/></svg></a>
+      </div>
+    </div>
+    <aside class="cote">
+      <div class="chiffres">
+        <div><small>Tarif de base</small><b>120 000 Ar</b></div>
+        <div><small>Délai moyen</small><b>5 à 7 jours</b></div>
+        <div><small>Ventes</small><b>14</b></div>
+        <div><small>Répond en général</small><b>en 2 h</b></div>
+      </div>
+      <a class="btn btn-accent" href="5-Messagerie.html"><svg class="i"><use href="#i-bulle"/></svg>Contacter Fanja</a>
+      <a class="btn btn-ligne" href="3c-Publier-demande.html">Lui proposer un projet</a>
+      <p class="paie">Paiement direct par MVola, Orange Money ou Airtel Money</p>
+    </aside>
+  </section>
+
+  <h2 class="sec">Ses œuvres <span>6 œuvres</span></h2>
+  <div class="galerie">
+    <a class="oeuvre" href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/peintre-chevalet.jpg');background-position:55% center"></div><h3>Ravinala au matin</h3><div class="l"><span>Acrylique sur toile, 50 × 70 cm</span><b>180 000 Ar</b></div></a>
+    <a class="oeuvre" href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/fondation-textile.jpg')"></div><h3>Rizières, étude</h3><div class="l"><span>Technique mixte, 40 × 60 cm</span><b>95 000 Ar</b></div></a>
+    <a class="oeuvre" href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/peintre-nb.jpg');background-position:center 40%"></div><h3>Portrait de Haja</h3><div class="l"><span>Fusain, A3</span><span class="vendue">Vendue</span></div></a>
+  </div>
+
+  <section class="avis" id="avis-clients">
+    <h2>Ce qu'en disent ses clients<small><span class="note" style="font-size:16px"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>4,8 <span>(9 avis)</span></span> · 14 ventes</small></h2>
+    <div class="av-l">
+      <div><b>Rina A.</b><span>★★★★★ · portrait de famille, 26 déc.</span> <span class="verifie"><svg class="i"><use href="#i-coche"/></svg>Achat vérifié</span><p>Le tableau est magnifique, mes parents ont pleuré de joie. Fanja a envoyé le croquis avant de peindre, c'était rassurant.</p><div class="tags-avis"><span>Très ressemblant</span><span>Dans les délais</span></div></div>
+      <div><b>École Ambohipo</b><span>★★★★★ · fresque, novembre</span> <span class="verifie"><svg class="i"><use href="#i-coche"/></svg>Achat vérifié</span><p>Les enfants adorent le mur. Travail propre, fini dans les temps.</p>
+        <div class="reponse"><b>Réponse de Fanja</b><p>Merci à toute l'équipe, c'était un plaisir de peindre avec les enfants autour !</p></div></div>
+      <div><b>Hery R.</b><span>★★★★☆ · portrait, octobre</span> <span class="verifie"><svg class="i"><use href="#i-coche"/></svg>Achat vérifié</span><p>Très ressemblant, et Fanja a envoyé des photos à chaque étape.</p></div>
+    </div>
+  </section>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

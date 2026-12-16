@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// Rendu dynamique classique : presque toutes les pages dépendent de l'utilisateur connecté (session Supabase).
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: { remotePatterns: [{ protocol: "https", hostname: "zmqlwcvkybzjqkbcwvvp.supabase.co" }] },
 };
 
 export default nextConfig;

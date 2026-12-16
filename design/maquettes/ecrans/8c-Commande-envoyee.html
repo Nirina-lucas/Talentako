@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>8c · Commande envoyée</title>
+<style>
+html, body { height: 900px; overflow: hidden; }
+.conf { width: 620px; margin: 90px auto 0; text-align: center; }
+.conf .ok { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; }
+.conf .ok svg.i { width: 40px; height: 40px; stroke-width: 2.2; }
+.conf h1 { margin-top: 26px; font: 500 46px/1.08 "Montserrat"; letter-spacing: -.025em; }
+.conf p { margin-top: 14px; font-size: 17px; color: var(--encre-2); line-height: 1.6; }
+.carte { margin-top: 34px; display: flex; gap: 18px; align-items: center; text-align: left; background: var(--nuit-2); border-radius: 20px; padding: 16px; }
+.carte .ph { width: 110px; height: 86px; border-radius: 12px; background: url("../images/raphia-panier.jpg") center 30% / cover; flex: none; }
+.carte b { display: block; font-size: 16.5px; }
+.carte span { font-size: 14px; color: var(--encre-3); }
+.carte .st { margin-left: auto; font-size: 13.5px; font-weight: 600; background: var(--nuit-3); padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.suite { display: grid; gap: 10px; margin-top: 26px; text-align: left; }
+.suite div { display: flex; gap: 12px; font-size: 15px; color: var(--encre-2); }
+.suite i { width: 26px; height: 26px; border-radius: 50%; background: var(--nuit-3); display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; color: var(--encre); flex: none; }
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 34px; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="decouvrir" init="RA" qui="Rina A." role="Client"></x-partage>
+<div class="conf">
+  <span class="ok"><svg class="i"><use href="#i-coche"/></svg></span>
+  <h1>Commande envoyée</h1>
+  <p>Voahangy a reçu votre commande. Elle vous confirme les frais d'envoi dans votre messagerie, en général sous 24 h.</p>
+  <div class="carte"><span class="ph"></span><div><b>Panier tressé main</b><span>Voahangy R. · 35 000 Ar + envoi</span></div><span class="st">En attente de confirmation</span></div>
+  <div class="suite">
+    <div><i>1</i>Voahangy confirme la commande et les frais d'envoi</div>
+    <div><i>2</i>Vous payez par MVola, au montant confirmé</div>
+    <div><i>3</i>Elle envoie le panier et vous donne le suivi</div>
+  </div>
+  <div class="actions"><a class="btn btn-accent" href="5-Messagerie.html"><svg class="i"><use href="#i-bulle"/></svg>Voir la conversation</a><a class="btn btn-ligne" href="1-Accueil.html">Continuer à découvrir</a></div>
+</div>
+</body>
+</html>

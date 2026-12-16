@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 10 · Communauté</title>
+<style>.fil-c { display: grid; gap: 12px; padding: 4px 20px; }
+.post { background: var(--nuit-2); border-radius: 22px; padding: 16px; }
+.post .h { display: flex; align-items: center; gap: 10px; }
+.av-p { width: 40px; height: 40px; border-radius: 50%; background: var(--accent) center / cover; color: #fff; display: grid; place-items: center; font: 600 13px/1 Montserrat; flex: none; }
+.post .h b { display: block; font-size: 14.5px; } .post .h small { font-size: 12px; color: var(--encre-3); }
+.etq-d { margin-left: auto; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; }
+.post .t { display: block; margin-top: 12px; font: 600 17px/1.3 "Montserrat"; }
+.post p { margin-top: 6px; font-size: 14px; color: var(--encre-2); line-height: 1.5; }
+.px-p { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; background: var(--nuit); border-radius: 16px; padding: 10px 10px 10px 14px; }
+.px-p small { display: block; font-size: 11.5px; color: var(--encre-3); } .px-p b { font: 700 19px/1.1 Montserrat; color: var(--accent); }
+.px-p .btn { height: 42px; font-size: 14px; }
+.ph-p { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+.ph-p span { height: 120px; border-radius: 14px; background: center / cover; }
+.reac { display: flex; gap: 4px; margin-top: 10px; }
+.reac a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--encre-2); }
+.reac a svg.i { width: 18px; height: 18px; }
+.reac .aime { color: #C2413A; } .reac .aime svg.i { fill: #C2413A; stroke: #C2413A; }
+.reac .ct { margin-left: auto; color: var(--accent); }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="grand-titre" style="display:flex;align-items:end;justify-content:space-between"><h1>Communauté</h1><a class="rond-app" href="app-08-Messages.html"><svg class="i"><use href="#i-bulle"/></svg><span class="pastille-n">3</span></a></div>
+  <div class="ruban" style="padding-top:2px"><span class="puce on">Tout</span><span class="puce">Demandes de devis</span><span class="puce">Collaboration</span><span class="puce">Matériel</span><span class="puce">Tarifs</span></div>
+  <div class="fil-c">
+    <div class="post"><div class="h"><span class="av-p">RA</span><span><b>Rina A.</b><small>Antananarivo · 40 min</small></span><span class="etq-d">Devis</span></div><b class="t">Portrait de famille sur toile, 5 personnes</b><p>Pour l'anniversaire de mes parents. À partir de 2 photos, 60 × 80 cm.</p><div class="px-p"><span><small>Prix souhaité</small><b>250 000 Ar</b></span><a class="btn btn-accent" href="app-09-Conversation.html?toast=Offre+confirmée">Confirmer</a></div><div class="reac"><a class="aime" href="app-10-Communaute.html"><svg class="i"><use href="#i-coeur"/></svg>7</a><a href="app-11-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>3</a><a class="ct" href="app-09-Conversation.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter</a></div></div>
+    <div class="post"><div class="h"><span class="av-p" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><span><b>Fanja Rakoto</b><small>Tarifs · 3 j</small></span></div><b class="t">Combien pour une fresque de 6 m² ?</b><div class="ph-p"><span style="background-image:url('../images/fondation-textile.jpg')"></span><span style="background-image:url('../images/fondation-mosaique.jpg')"></span></div><div class="reac"><a href="app-10-Communaute.html"><svg class="i"><use href="#i-coeur"/></svg>21</a><a href="app-11-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>12</a><a class="ct" href="app-09-Conversation.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter</a></div></div>
+  </div>
+</div>
+<a class="fab" href="app-11-Discussion.html" title="Lancer une discussion"><svg class="i"><use href="#i-plus"/></svg></a>
+<x-partage nom="nav-app" actif="communaute" init="LV"></x-partage>
+
+</div>
+</body>
+</html>

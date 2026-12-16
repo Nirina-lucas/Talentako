@@ -1,0 +1,28 @@
+<meta charset="utf-8">
+<link rel="icon" href="../images/logo-t-64.png">
+<link rel="stylesheet" href="../partages/commun.css">
+<link rel="stylesheet" href="../partages/anim.css">
+<link rel="stylesheet" href="../partages/mobile.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../partages/vie.js" defer></script>
+<script>
+  /* Accueil : <html data-theme="sombre">. Toutes les autres pages : clair. ?theme= dans l'adresse force un mode (pour tester). */
+  (function () {
+    var h = document.documentElement;
+    var force = new URLSearchParams(location.search).get("theme");
+    h.dataset.theme = force || h.dataset.theme || "clair";
+    var vue = new URLSearchParams(location.search).get("vue"); if (vue) h.dataset.vue = vue;
+  })();
+  /* Messages flottants (?toast=…), onde au clic sur les boutons, Échap ferme les fenêtres */
+  document.addEventListener("DOMContentLoaded", function () {
+    var q = new URLSearchParams(location.search), t = q.get("toast");
+    if (t) {
+      var d = document.createElement("div"); d.className = "toast";
+      d.innerHTML = '<i><svg class="i"><use href="#i-coche"/></svg></i>' + t.replace(/</g, "&lt;");
+      document.body.appendChild(d);
+      if (!q.get("garder")) setTimeout(function () { d.classList.add("part"); }, 4500);
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && location.hash) location.hash = "ferme"; });
+  });
+</script>
+<x-partage nom="icones"></x-partage>

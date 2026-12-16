@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 1 · Découvrir</title>
+<style></style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="barre-app"><div style="flex:1"><small style="display:block;font-size:13px;color:var(--encre-3)">Bonjour Rina</small><b style="font:600 21px/1.2 Montserrat">Que cherchez-vous ?</b></div><a class="rond-app" href="app-08-Messages.html"><svg class="i"><use href="#i-bulle"/></svg><span class="pastille-n">3</span></a><a class="rond-app" href="app-14-Notifications.html"><svg class="i"><use href="#i-cloche"/></svg><span class="pastille-n">4</span></a></div>
+  <div class="recherche-app" style="margin-top:8px"><svg class="i"><use href="#i-loupe"/></svg>Portrait, raphia, sculpture…<a class="filtre" href="app-02-Artistes.html"><svg class="i"><use href="#i-filtre"/></svg></a></div>
+  <div class="ruban"><span class="puce cat on"><svg class="i"><use href="#c-toutes"/></svg>Tout</span><span class="puce cat"><svg class="i"><use href="#c-portrait"/></svg>Portrait</span><span class="puce cat"><svg class="i"><use href="#c-toile"/></svg>Peinture</span><span class="puce cat"><svg class="i"><use href="#c-murale"/></svg>Fresque</span><span class="puce cat"><svg class="i"><use href="#c-raphia"/></svg>Raphia</span><span class="puce cat"><svg class="i"><use href="#c-poterie"/></svg>Poterie</span><span class="puce cat"><svg class="i"><use href="#c-sculpture"/></svg>Sculpture</span><span class="puce cat"><svg class="i"><use href="#c-dessin"/></svg>Dessin</span><span class="puce cat"><svg class="i"><use href="#c-bd"/></svg>BD</span><span class="puce cat"><svg class="i"><use href="#c-photo"/></svg>Photo</span></div>
+  <div class="sec-t"><h2>À la une</h2><a href="app-02-Artistes.html">Tout voir</a></div>
+  <div class="carrousel">
+    <a class="grande-carte" href="app-03-Fiche-artiste.html" style="background-image:url('../images/peintre-chevalet.jpg');background-position:58% center"><div class="haut-c"><span class="etiq">Portrait</span><span class="etiq">Disponible</span></div><div class="bas-c"><small>Artiste à la une</small><b>Fanja Rakoto</b><span>★ 4,8 · 14 ventes · dès 120 000 Ar</span></div></a>
+    <a class="grande-carte" href="app-04-Oeuvre.html" style="background-image:url('../images/raphia-panier.jpg');background-position:center 30%"><div class="haut-c"><span class="etiq">Raphia</span></div><div class="bas-c"><small>Nouveauté</small><b>Panier tressé main</b><span>Voahangy R. · 35 000 Ar</span></div></a>
+  </div>
+  <div class="sec-t"><h2>Œuvres du moment</h2><a href="app-02-Artistes.html">Tout voir</a></div>
+  <div class="grille-2">
+    <a class="oeuvre-m" href="app-04-Oeuvre.html"><div class="ph" style="background-image:url('../images/fondation-tete.jpg');background-position:center 30%"><span class="coeur"><svg class="i"><use href="#i-coeur"/></svg></span></div><b>Tête couronnée</b><span>Tojo R.</span><span class="px">650 000 Ar</span></a>
+    <a class="oeuvre-m" href="app-04-Oeuvre.html"><div class="ph" style="background-image:url('../images/vases-rn7.jpg')"><span class="coeur"><svg class="i"><use href="#i-coeur"/></svg></span></div><b>Vases de la RN7</b><span>Rado F.</span><span class="px">60 000 Ar</span></a>
+  </div>
+</div>
+<x-partage nom="nav-app" actif="decouvrir" init="RA"></x-partage>
+
+</div>
+</body>
+</html>

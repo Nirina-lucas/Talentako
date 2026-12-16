@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>3c · Publier une demande de devis (client connecté)</title>
+<style>
+header { border-bottom: 1px solid var(--trait); }
+.retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 32px; }
+.retour svg.i { width: 17px; height: 17px; }
+.page-tete { padding-top: 18px; }
+.corps { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 36px; align-items: start; }
+.partie { grid-column: span 2; font: 600 19px/1.2 "Montserrat"; color: var(--encre); }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; align-content: start; }
+.form .plein { grid-column: span 2; }
+.form .champ { justify-content: space-between; }
+.aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.disc { display: flex; flex-wrap: wrap; gap: 8px; }
+.zone { min-height: 150px; border-radius: 14px; background: var(--nuit-2); padding: 16px; font-size: 15px; color: var(--encre); line-height: 1.55; box-shadow: var(--ombre-legere); }
+.zone .cur { display: inline-block; width: 2px; height: 18px; background: var(--accent); vertical-align: -3px; }
+.refs { display: flex; gap: 10px; }
+.refs span { width: 120px; height: 90px; border-radius: 12px; background: center / cover; }
+.refs .ajout { display: grid; place-items: center; border: 1.5px dashed var(--trait-fort); color: var(--encre-3); font-size: 13px; text-align: center; }
+.refs .ajout svg.i { display: block; margin: 0 auto 4px; color: var(--accent); }
+.budget2 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.budget2 .champ b { font: 500 18px/1 "Montserrat"; }
+.repere { grid-column: span 2; display: flex; gap: 12px; align-items: center; border-radius: 14px; background: var(--accent-doux); padding: 14px 16px; font-size: 14px; color: var(--encre-2); }
+.repere svg.i { color: var(--accent); }
+.repere b { color: var(--encre); }
+.choix2 { display: flex; gap: 10px; }
+.choix2 span { flex: 1; height: 50px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; color: var(--encre-2); background: var(--nuit-2); box-shadow: var(--ombre-legere); }
+.choix2 span.on { box-shadow: inset 0 0 0 2px var(--accent), var(--ombre-legere); color: var(--encre); }
+.choix2 i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--trait-fort); box-sizing: border-box; }
+.choix2 span.on i { border: 5px solid var(--accent); }
+.envoi { grid-column: span 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--trait); }
+.envoi p { font-size: 14px; color: var(--encre-3); max-width: 460px; }
+.apercu { margin-top: 6px; }
+.apercu > small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); margin-bottom: 12px; }
+.dem { border-radius: 20px; background: var(--nuit-2); padding: 24px; box-shadow: var(--ombre-forte); }
+.dem .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--encre-3); }
+.dem .cat { height: 26px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--encre-2); background: var(--nuit-3); }
+.dem h2 { margin-top: 10px; font: 500 23px/1.2 "Montserrat"; }
+.dem p { margin-top: 8px; color: var(--encre-2); font-size: 14.5px; }
+.dem .ligne { display: flex; justify-content: space-between; align-items: end; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--trait); }
+.dem .ligne small { display: block; font-size: 12.5px; color: var(--encre-3); }
+.dem .ligne b { font: 500 28px/1.1 "Montserrat"; color: var(--accent); }
+.dem .ligne span { font-size: 13.5px; color: var(--encre-2); }
+.qui-voit { margin-top: 16px; border-radius: 18px; padding: 18px 20px; display: grid; gap: 12px; background: var(--nuit-2); box-shadow: var(--ombre); }
+.qui-voit div { display: flex; gap: 10px; font-size: 14px; color: var(--encre-2); }
+.qui-voit svg.i { width: 18px; height: 18px; color: var(--accent); margin-top: 1px; }
+.qui-voit b { color: var(--encre); font-weight: 600; }
+.envoi { flex-direction: column; align-items: stretch; gap: 14px; }
+.envoi .btn { justify-content: center; }
+.envoi p { max-width: none; }
+.choix2 span { font-size: 14px; padding: 0 14px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="tarifs" init="RA" qui="Rina A." role="Client"></x-partage>
+<div class="cadre">
+  <a class="retour" href="3-Demandes.html"><svg class="i"><use href="#i-retour"/></svg>Demandes de devis</a>
+  <section class="page-tete">
+    <h1>Publier une <em>demande</em></h1>
+    <p>Décrivez votre projet et le prix que vous souhaitez. Votre demande paraît dans la Communauté : les artistes confirment l'offre ou vous contactent.</p>
+  </section>
+
+  <div class="corps">
+    <div class="form">
+      <h3 class="partie">1. Votre projet</h3>
+      <div class="plein"><span class="etiquette">Titre de la demande</span><div class="champ"><b>Portrait de famille sur toile, 5 personnes</b></div></div>
+      <div class="plein"><span class="etiquette">Discipline</span>
+        <div class="disc"><x-partage nom="categories" c1="" c2=" on"></x-partage></div>
+      </div>
+      <div class="plein"><span class="etiquette">Description</span><div class="zone">Pour l'anniversaire de mes parents. À partir de 2 photos, format 60 × 80 cm, peinture à l'huile ou acrylique.<span class="cur"></span></div><span class="aide">Format, usage, style que vous aimez. Plus c'est précis, plus les artistes répondent vite.</span></div>
+      <div class="plein"><span class="etiquette">Images de référence (facultatif)</span>
+        <div class="refs"><span style="background-image:url('../images/peintre-chevalet.jpg');background-position:55% center"></span><span class="ajout"><span><svg class="i"><use href="#i-plus"/></svg>Ajouter</span></span></div>
+      </div>
+    </div>
+    <div class="form">
+      <h3 class="partie">2. Prix et conditions</h3>
+      <div class="plein"><span class="etiquette">Prix souhaité</span><div class="champ" style="justify-content:space-between;"><b style="font:600 18px/1 Montserrat">250 000</b><span>Ar</span></div><span class="aide">Le prix que vous êtes prêt à payer. Les artistes le confirment, ou vous contactent pour en parler.</span></div>
+      <div class="repere"><svg class="i"><use href="#i-devis"/></svg><span>En ce moment, les demandes de <b>portrait</b> ont un prix souhaité moyen de <b>95 000 Ar</b>. Le vôtre est au-dessus : plusieurs artistes devraient confirmer.</span></div>
+      <div><span class="etiquette">Pour quand ?</span><div class="champ"><b>Avant le 28 décembre</b><svg class="i" style="width:16px"><use href="#i-suite"/></svg></div></div>
+      <div><span class="etiquette">Ville</span><div class="champ"><b>Antananarivo</b><svg class="i" style="width:16px"><use href="#i-suite"/></svg></div></div>
+      <div class="plein"><span class="etiquette">Remise de l'œuvre</span>
+        <div class="choix2"><span class="on"><i></i>En main propre</span><span><i></i>Envoi</span><span><i></i>Fichier numérique</span></div>
+      </div>
+    <div class="plein apercu">
+      <small>Ce que verront les artistes</small>
+      <article class="dem">
+        <div class="meta"><span class="cat">Portrait</span>À l'instant · Rina A., Antananarivo</div>
+        <h2>Portrait de famille sur toile, 5 personnes</h2>
+        <p>Pour l'anniversaire de mes parents. À partir de 2 photos, format 60 × 80 cm, peinture à l'huile ou acrylique.</p>
+        <div class="ligne"><div><small>Prix souhaité</small><b>250 000 Ar</b></div><span>Avant le 28 déc.</span></div>
+      </article>
+      <div class="qui-voit">
+        <div><svg class="i"><use href="#i-gens"/></svg><span><b>Tout le monde</b> voit le titre, la description et la discipline.</span></div>
+        <div><svg class="i"><use href="#i-cadenas"/></svg><span><b>Seuls les artistes connectés</b> voient votre prix.</span></div>
+        <div><svg class="i"><use href="#i-bulle"/></svg><span>Votre demande paraît <b>dans la Communauté</b>. Les artistes confirment l'offre ou vous écrivent <b>dans votre messagerie</b>.</span></div>
+      </div>
+    </div>
+      <div class="envoi"><p>Votre demande reste en ligne 30 jours. Vous pouvez la fermer dès que vous avez trouvé votre artiste.</p><a class="btn btn-accent" href="4-Communaute.html?toast=Votre+demande+est+publiée+dans+la+Communauté"><svg class="i"><use href="#i-envoi"/></svg>Publier la demande</a></div>
+    </div>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

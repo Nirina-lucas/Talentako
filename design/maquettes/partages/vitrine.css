@@ -1,0 +1,94 @@
+/* Vitrine (accueil seulement) : la page est vivante. Parallaxe, défilement doux, cartes inclinées en 3D qui suivent la souris,
+   apparitions au défilement, bande des disciplines qui défile, survol des boutons en cercle.
+   Toujours sans ombre ni contour : la profondeur vient de l'inclinaison et d'un reflet de lumière.
+   « Réduire les animations » du système coupe tout ; l'export PNG du canevas voit la page finie. */
+
+/* ── Titre : les mots montent un par un ── */
+.titre-mots .mot { display: inline-block; vertical-align: bottom; padding-bottom: .3em; margin-bottom: -.3em; clip-path: inset(-.6em -.6em 0 -.6em); }
+.titre-mots .mot > span { display: inline-block; transform: translateY(105%); animation: mot-monte 900ms cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes mot-monte { to { transform: none; } }
+.hero h1 em .mot > span { animation-duration: 1100ms; }
+.trait-pinceau path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: trace 1200ms cubic-bezier(.2, .8, .2, 1) 900ms forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+[data-defile] { will-change: transform, opacity; }
+
+/* ── Apparitions au défilement ──
+   Par une animation (propriétés opacity, translate, scale), indépendante de l'inclinaison 3D qui utilise transform :
+   les deux effets ne se gênent plus, toutes les cartes apparaissent sans avoir besoin du survol. */
+[data-revele], [data-cascade] > * { opacity: 0; }
+[data-revele].vu { opacity: 1; animation: arrive-section 900ms cubic-bezier(.2, .8, .2, 1) backwards; }
+[data-cascade].vu > * { opacity: 1; animation: arrive-carte 800ms cubic-bezier(.2, .8, .2, 1) backwards; }
+[data-cascade].vu > :nth-child(2) { animation-delay: 140ms; }
+[data-cascade].vu > :nth-child(3) { animation-delay: 280ms; }
+[data-cascade].vu > :nth-child(4) { animation-delay: 420ms; }
+@keyframes arrive-section { from { opacity: 0; translate: 0 48px; } }
+@keyframes arrive-carte { from { opacity: 0; translate: 0 40px; scale: .97; } }
+
+/* ── Inclinaison 3D qui suit la souris, avec reflet de lumière ── */
+[data-tilt] { transform-style: preserve-3d; will-change: transform; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+[data-tilt].suit { transition: transform 120ms linear; }
+.trio, .quatre, .cadre { perspective: 1200px; }
+.reflet { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms;
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); }
+[data-tilt]:hover .reflet { opacity: 1; }
+.carte .haut, .carte .bas, .carte .plaque, .service .ic, .service h3 { transform: translateZ(30px); }
+.une .txt h2, .une .qui { transform: translateZ(20px); }
+
+/* ── Parallaxe des images dans leur cadre ── */
+.rencontre .ph:has(.img-px) { background: none !important; }
+.rencontre .ph .cadre-px { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.rencontre .ph .img-px { position: absolute; inset: -14% 0; background: url("../images/papier-antemoro.jpg") 30% center / cover; border-radius: inherit; will-change: transform; }
+.rencontre .ph > :not(.cadre-px) { z-index: 1; }
+
+/* ── Survols vivants ── */
+.carte { overflow: hidden; }
+.carte:hover .fond { transform: scale(1.06); }
+.carte .fond { transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+.service .ic { transition: transform 500ms cubic-bezier(.2, .8, .2, 1); }
+.service:hover .ic { transform: translateZ(40px) translateY(-6px) rotate(-6deg); }
+.service a svg.i, .rencontre .btn svg.i, .lien-fleche svg.i { transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+.service a:hover svg.i { transform: translateX(6px); }
+.badge b { display: inline-block; }
+
+/* ── Bande des disciplines qui défile en continu (pause au survol) ── */
+.bande { overflow: hidden; height: 92px; display: flex; align-items: center; }
+.defilant { display: flex; width: max-content; animation: defile 46s linear infinite; }
+.bande:hover .defilant { animation-play-state: paused; }
+.piste { display: flex; flex: none; }
+.piste a { display: inline-flex; align-items: center; gap: 12px; padding: 0 30px; font: 500 21px/1 "Montserrat"; white-space: nowrap; color: var(--accent-encre); transition: opacity 300ms; }
+.piste a svg.i { width: 26px; height: 26px; transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+.piste a:hover svg.i { transform: rotate(-10deg) scale(1.15); }
+.bande:hover .piste a:not(:hover) { opacity: .55; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* ── Indicateur de défilement ── */
+.progression { position: fixed; z-index: 80; left: 0; top: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(0); background: #FFFFFF; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-revele], [data-cascade] > * { opacity: 1 !important; animation: none !important; }
+  .titre-mots .mot > span { transform: none; animation: none; }
+  .defilant { animation: none; }
+}
+html.fige [data-revele], html.fige [data-cascade] > * { opacity: 1 !important; animation: none !important; }
+html.fige .titre-mots .mot > span { transform: none; animation: none; }
+html.fige .trait-pinceau path { stroke-dashoffset: 0; animation: none; }
+/* Couches du héro : photo (0) < voile sombre (1) < en-tête et texte (2), enfermées dans le héro (isolation) */
+.hero { isolation: isolate; }
+.hero-fond { z-index: 0; inset: 0 !important; transform: none !important; }
+.hero::before { z-index: 1; }
+.hero > header, .hero > .hero-texte { position: relative; z-index: 2; }
+html.fige .hero-texte > *, html.fige .hero-texte { animation: none !important; }
+
+/* ── Survol des boutons de la vitrine : la couleur part du point d'entrée de la souris et s'étend en cercle ── */
+.btn { isolation: isolate; transition: color 380ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1); }
+.btn::before { content: ""; position: absolute; z-index: -1; left: var(--hx, 50%); top: var(--hy, 50%); width: var(--d, 400px); height: var(--d, 400px);
+  border-radius: 50%; background: var(--remplit); transform: translate(-50%, -50%) scale(0); transition: transform 560ms cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+.btn:hover { filter: none !important; }
+.btn-accent { --remplit: #0E6B4F; }
+.btn-accent:hover { color: #FFFFFF; }
+.btn-ligne { --remplit: #FFFFFF; }
+.btn-ligne:hover { color: #04130E; background: var(--nuit-3); }
+.btn-accent:hover { background: var(--bouton); }
+.btn svg.i { transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+.btn:hover svg.i { transform: translateX(2px); }

@@ -1,0 +1,166 @@
+/* Accueil (vitrine, sombre) : styles de la maquette 1-Accueil.html et de partages/vitrine.css.
+   Tout est rangé sous .vitrine ; « :where(.vitrine) » ne compte pas dans la priorité, pour que mobile.css (html .hero…) passe devant. */
+
+/* ── Héro plein cadre ── */
+:where(.vitrine) .hero { position: relative; height: 860px; overflow: hidden; }
+:where(.vitrine) .hero-fond { position: absolute; z-index: 0; inset: 0; background: url("/images/marche-raphia.jpg") center 35% / cover; }
+:where(.vitrine) .hero::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,.72) 0%, rgba(4,19,14,.55) 45%, var(--fond-page) 100%); }
+:where(.vitrine) .hero > header, :where(.vitrine) .hero > .hero-texte { position: relative; z-index: 2; }
+:where(.vitrine) .hero-texte { position: relative; text-align: center; margin-top: 104px; }
+:where(.vitrine) .hero h1 { font-size: 92px; line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+:where(.vitrine) .hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+:where(.vitrine) .trait-pinceau { color: var(--accent); display: block; margin: 18px auto 0; width: 230px; height: 18px; }
+:where(.vitrine) .hero p { margin: 22px auto 0; width: 620px; max-width: 100%; font-size: 18.5px; color: var(--encre-2); }
+:where(.vitrine) .hero .actions { display: flex; gap: 14px; justify-content: center; margin-top: 40px; }
+:where(.vitrine) .hero .actions .btn { height: 62px; padding: 0 36px; font-size: 17px; }
+:where(.vitrine) .hero .actions .btn svg.i { width: 22px; height: 22px; }
+
+/* ── Panneau artiste à la une ── */
+:where(.vitrine) .une { position: relative; margin-top: -200px; height: 340px; border-radius: 24px; background: var(--vert); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 560px; }
+:where(.vitrine) .une .txt { padding: 44px 48px; display: flex; flex-direction: column; min-width: 0; }
+:where(.vitrine) .une h2 { margin-top: 14px; font-size: 40px; line-height: 1.08; font-weight: 500; }
+:where(.vitrine) .une p { margin-top: 14px; color: var(--encre-2); max-width: 470px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:where(.vitrine) .une .qui { margin-top: auto; display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid var(--trait); }
+:where(.vitrine) .une .qui b { display: block; font: 600 19px/1.2 "Montserrat"; }
+:where(.vitrine) .une .qui > div > span { display: block; font-size: 14px; color: var(--encre-3); }
+:where(.vitrine) .une .qui .prix { margin-left: auto; text-align: right; white-space: nowrap; }
+:where(.vitrine) .une .qui .prix b { font-size: 24px; }
+:where(.vitrine) .une .ph { position: relative; background: #0A221A url("/images/peintre-chevalet.jpg") 58% center / cover; }
+:where(.vitrine) .une .ph::before { content: ""; position: absolute; left: -110px; bottom: -190px; width: 420px; height: 420px; border-radius: 50%; background: var(--accent); opacity: .2; }
+:where(.vitrine) .pastille { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--pastille-fond); border-radius: 999px; padding: 7px 14px 7px 9px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+:where(.vitrine) .pastille i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; }
+:where(.vitrine) .pastille i svg { width: 12px; height: 12px; stroke-width: 2.5; }
+
+/* ── Rencontre ── */
+:where(.vitrine) .rencontre { display: grid; grid-template-columns: 560px 1fr; gap: 88px; align-items: center; padding-top: 150px; }
+:where(.vitrine) .rencontre .ph { position: relative; height: 420px; border-radius: 24px; background: url("/images/papier-antemoro.jpg") 30% center / cover; }
+:where(.vitrine) .rencontre .lieu { position: absolute; left: 20px; top: 20px; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #111; border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 13.5px; font-weight: 600; }
+:where(.vitrine) .rencontre .badge { position: absolute; right: -36px; bottom: -36px; width: 168px; padding: 22px; border-radius: 20px; background: var(--vert); border: 6px solid var(--nuit); }
+:where(.vitrine) .rencontre .badge b { display: block; font: 500 50px/1 "Montserrat"; color: var(--accent); }
+:where(.vitrine) .rencontre .badge span { display: block; margin-top: 8px; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+:where(.vitrine) .rencontre p { margin-top: 22px; font-size: 17.5px; color: var(--encre-2); max-width: 520px; }
+:where(.vitrine) .rencontre .btn { margin-top: 32px; }
+
+/* ── Œuvres du moment ── */
+:where(.vitrine) .moment { padding-top: 170px; text-align: center; }
+:where(.vitrine) .moment > p { margin: 16px auto 0; width: 560px; max-width: 100%; color: var(--encre-2); font-size: 17px; }
+:where(.vitrine) .trio { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 22px; margin-top: 56px; align-items: start; text-align: left; }
+:where(.vitrine) .trio.n1 { grid-template-columns: minmax(0, 520px); justify-content: center; }
+:where(.vitrine) .trio.n2 { grid-template-columns: 1fr 1fr; }
+:where(.vitrine) .carte { position: relative; display: block; height: 420px; border-radius: 20px; overflow: hidden; background: #0A221A center / cover; }
+:where(.vitrine) .carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,0) 45%, rgba(4,19,14,.88) 100%); }
+:where(.vitrine) .carte .haut { position: absolute; z-index: 1; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; }
+:where(.vitrine) .carte .tag { background: #fff; color: #111; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; }
+:where(.vitrine) .carte .plus { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; }
+:where(.vitrine) .carte .bas { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 20px; }
+:where(.vitrine) .carte h3 { font: 500 25px/1.15 "Montserrat"; }
+:where(.vitrine) .carte .ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 6px; font-size: 14.5px; color: var(--encre-2); }
+:where(.vitrine) .carte .ligne b { font: 600 19px/1 "Montserrat"; color: #fff; white-space: nowrap; }
+:where(.vitrine) .carte.milieu { height: 500px; margin-top: 40px; overflow: visible; background: none; }
+:where(.vitrine) .carte.milieu .fond { position: absolute; inset: 0; border-radius: 20px; background: #0A221A center 30% / cover; transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+:where(.vitrine) .carte.milieu::after { display: none; }
+:where(.vitrine) .carte.milieu .plaque { position: absolute; z-index: 1; left: 36px; right: 36px; bottom: -40px; background: var(--vert); border-radius: 18px; padding: 22px 24px; text-align: center; }
+:where(.vitrine) .carte.milieu .plaque p { margin-top: 4px; font-size: 14.5px; color: var(--encre-2); }
+:where(.vitrine) .carte.milieu .plaque .btn { margin-top: 16px; height: 42px; font-size: 14.5px; }
+:where(.vitrine) .moment .vide-etat { margin-top: 48px; }
+:where(.vitrine) .moment .vide-etat .btn { margin-top: 18px; }
+
+/* ── Bande des catégories qui défile en continu (pause au survol) ── */
+:where(.vitrine) .bande { margin-top: 160px; background: var(--accent); color: var(--accent-encre); overflow: hidden; height: 92px; display: flex; align-items: center; }
+:where(.vitrine) .defilant { display: flex; width: max-content; animation: vitrine-defile 46s linear infinite; }
+:where(.vitrine) .bande:hover .defilant { animation-play-state: paused; }
+:where(.vitrine) .piste { display: flex; flex: none; }
+:where(.vitrine) .piste a { display: inline-flex; align-items: center; gap: 12px; padding: 0 30px; font: 500 21px/1 "Montserrat"; white-space: nowrap; color: var(--accent-encre); transition: opacity 300ms; }
+:where(.vitrine) .piste a svg.i { width: 26px; height: 26px; transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+:where(.vitrine) .piste a:hover svg.i { transform: rotate(-10deg) scale(1.15); }
+:where(.vitrine) .bande:hover .piste a:not(:hover) { opacity: .55; }
+@keyframes vitrine-defile { to { transform: translateX(-50%); } }
+
+/* ── Ce que vous pouvez faire ── */
+:where(.vitrine) .services { padding-top: 140px; text-align: center; }
+:where(.vitrine) .services > p { margin: 16px auto 0; width: 600px; max-width: 100%; color: var(--encre-2); font-size: 17px; }
+:where(.vitrine) .quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 52px; text-align: center; }
+:where(.vitrine) .service { position: relative; overflow: hidden; border-radius: 20px; background: var(--nuit-2); padding: 40px 26px 30px; }
+:where(.vitrine) .service.on { background: var(--vert); }
+:where(.vitrine) .service .ic { width: 64px; height: 64px; margin: 0 auto; color: var(--accent); transition: transform 500ms cubic-bezier(.2, .8, .2, 1); }
+:where(.vitrine) .service .ic svg.i { width: 64px; height: 64px; stroke-width: 1.1; }
+:where(.vitrine) .service h3 { margin-top: 20px; font: 500 24px/1.15 "Montserrat"; }
+:where(.vitrine) .service p { margin-top: 10px; font-size: 15px; color: var(--encre-2); }
+:where(.vitrine) .service a { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+:where(.vitrine) .service a svg.i { width: 18px; height: 18px; transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+:where(.vitrine) .service a:hover svg.i { transform: translateX(6px); }
+:where(.vitrine) .service:hover .ic { transform: translateZ(40px) translateY(-6px) rotate(-6deg); }
+
+/* ── Repères ── */
+:where(.vitrine) .reperes { display: grid; grid-template-columns: 340px repeat(4, 1fr); gap: 32px; align-items: center; margin-top: 150px; padding: 56px 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+:where(.vitrine) .reperes h2 { font-size: 40px; line-height: 1.1; font-weight: 500; }
+:where(.vitrine) .reperes b { display: block; white-space: nowrap; font: 500 38px/1 "Montserrat"; color: var(--accent); }
+:where(.vitrine) .reperes b small { font-size: 20px; }
+:where(.vitrine) .reperes span { display: block; margin-top: 10px; font-size: 14.5px; color: var(--encre-2); }
+.vitrine > footer { margin-top: 40px; }
+
+/* ── Titre : les mots montent un par un ── */
+:where(.vitrine) .titre-mots .mot { display: inline-block; vertical-align: bottom; padding-bottom: .3em; margin-bottom: -.3em; clip-path: inset(-.6em -.6em 0 -.6em); }
+:where(.vitrine) .titre-mots .mot > span { display: inline-block; transform: translateY(105%); animation: mot-monte 900ms cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes mot-monte { to { transform: none; } }
+:where(.vitrine) .hero h1 em .mot > span { animation-duration: 1100ms; }
+:where(.vitrine) .trait-pinceau path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: trace 1200ms cubic-bezier(.2, .8, .2, 1) 900ms forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+
+/* ── Apparitions au défilement (opacity, translate, scale : indépendant de l'inclinaison qui utilise transform) ── */
+:where(.vitrine) [data-revele], :where(.vitrine) [data-cascade] > * { opacity: 0; }
+:where(.vitrine) [data-revele].vu { opacity: 1; animation: arrive-section 900ms cubic-bezier(.2, .8, .2, 1) backwards; }
+:where(.vitrine) [data-cascade].vu > * { opacity: 1; animation: arrive-carte 800ms cubic-bezier(.2, .8, .2, 1) backwards; }
+:where(.vitrine) [data-cascade].vu > :nth-child(2) { animation-delay: 140ms; }
+:where(.vitrine) [data-cascade].vu > :nth-child(3) { animation-delay: 280ms; }
+:where(.vitrine) [data-cascade].vu > :nth-child(4) { animation-delay: 420ms; }
+@keyframes arrive-section { from { opacity: 0; translate: 0 48px; } }
+@keyframes arrive-carte { from { opacity: 0; translate: 0 40px; scale: .97; } }
+
+/* ── Inclinaison 3D qui suit la souris, avec reflet de lumière ── */
+:where(.vitrine) [data-tilt] { transform-style: preserve-3d; will-change: transform; transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
+:where(.vitrine) [data-tilt].suit { transition: transform 120ms linear; }
+:where(.vitrine) .trio, :where(.vitrine) .quatre { perspective: 1200px; }
+:where(.vitrine) .reflet { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 400ms;
+  background: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); }
+:where(.vitrine) [data-tilt]:hover .reflet { opacity: 1; }
+:where(.vitrine) .carte .haut, :where(.vitrine) .carte .bas, :where(.vitrine) .carte .plaque, :where(.vitrine) .service .ic, :where(.vitrine) .service h3 { transform: translateZ(30px); }
+:where(.vitrine) .une .txt h2, :where(.vitrine) .une .qui { transform: translateZ(20px); }
+:where(.vitrine) .carte:hover .fond { transform: scale(1.06); }
+
+/* ── Barre de progression du défilement ── */
+.vitrine .progression { position: fixed; z-index: 80; left: 0; top: 0; height: 3px; width: 100%; transform-origin: left; transform: scaleX(0); background: #FFFFFF; pointer-events: none; }
+
+/* ── Survol des boutons : la couleur part du point d'entrée de la souris et s'étend en cercle ── */
+.vitrine .btn { isolation: isolate; transition: color 380ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1); }
+.vitrine .btn::before { content: ""; position: absolute; z-index: -1; left: var(--hx, 50%); top: var(--hy, 50%); width: var(--d, 400px); height: var(--d, 400px);
+  border-radius: 50%; background: var(--remplit); transform: translate(-50%, -50%) scale(0); transition: transform 560ms cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.vitrine .btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+.vitrine .btn:hover { filter: none !important; }
+.vitrine .btn-accent { --remplit: #0E6B4F; }
+.vitrine .btn-accent:hover { color: #FFFFFF; background: var(--bouton); }
+.vitrine .btn-ligne { --remplit: #FFFFFF; }
+.vitrine .btn-ligne:hover { color: #04130E; background: var(--nuit-3); }
+.vitrine .btn svg.i { transition: transform 400ms cubic-bezier(.2, .8, .2, 1); }
+.vitrine .btn:hover svg.i { transform: translateX(2px); }
+
+/* ── Mobile : comme l'app (une colonne, cartes au doigt) ── */
+@media (max-width: 700px) {
+  html .vitrine .une .qui .prix { margin-left: 0; text-align: left; width: 100%; }
+  html .vitrine .une .pastille { font-size: 12.5px; }
+  html .vitrine .trio.n1, html .vitrine .trio.n2 { grid-template-columns: minmax(0, 1fr); }
+  html .vitrine .carte.milieu .plaque { left: 18px; right: 18px; }
+  html .vitrine .quatre { gap: 12px; }
+  html .vitrine .service { padding: 28px 22px 24px; }
+  html .vitrine .bande { height: 72px; }
+  html .vitrine .piste a { font-size: 17px; padding: 0 20px; }
+  html .vitrine .reperes span { font-size: 13.5px; }
+}
+
+/* ── « Réduire les animations » : tout est affiché tout de suite ── */
+@media (prefers-reduced-motion: reduce) {
+  :where(.vitrine) [data-revele], :where(.vitrine) [data-cascade] > * { opacity: 1 !important; animation: none !important; }
+  :where(.vitrine) .titre-mots .mot > span { transform: none; animation: none; }
+  :where(.vitrine) .trait-pinceau path { stroke-dashoffset: 0; animation: none; }
+  :where(.vitrine) .defilant { animation: none; }
+}

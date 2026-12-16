@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 11 · Discussion</title>
+<style>.h-d { display: flex; align-items: center; gap: 10px; } .h-d b { display: block; font-size: 14.5px; } .h-d small { font-size: 12px; color: var(--encre-3); }
+.av-p { width: 40px; height: 40px; border-radius: 50%; background: var(--accent) center / cover; color: #fff; display: grid; place-items: center; font: 600 13px/1 Montserrat; flex: none; }
+.t-d { margin-top: 14px; font: 600 23px/1.25 "Montserrat"; letter-spacing: -.02em; }
+.p-d { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: var(--encre-2); }
+.reac { display: flex; gap: 4px; } .reac a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--encre-2); }
+.reac svg.i { width: 18px; height: 18px; } .reac .aime { color: #C2413A; } .reac .aime svg.i { fill: #C2413A; stroke: #C2413A; }
+.c-t { margin: 18px 0 6px; font: 600 16px/1.2 "Montserrat"; }
+.com { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--trait); }
+.com b { font-size: 14px; } .com p { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--encre-2); }
+.a-c { display: flex; gap: 16px; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--encre-3); }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile" style="padding-bottom:110px">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="barre-app"><a class="rond-app" href="app-10-Communaute.html"><svg class="i"><use href="#i-retour"/></svg></a><span class="titre-court">Discussion</span><a class="rond-app" href="app-09-Conversation.html"><svg class="i"><use href="#i-envoi"/></svg></a></div>
+  <div style="padding:6px 20px 0">
+    <div class="h-d"><span class="av-p" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><span><b>Fanja Rakoto</b><small>Tarifs · il y a 3 jours</small></span></div>
+    <h1 class="t-d">Combien demandez-vous pour une fresque de 6 m² ?</h1>
+    <p class="p-d">Un restaurant me demande un devis. Mur intérieur, acrylique, je fournis le matériel. Je pensais à 250 000 Ar.</p>
+    <div class="reac" style="margin:10px -10px 0"><a class="aime" href="app-11-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>21 J'aime</a><a href="app-11-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>12</a></div>
+    <h3 class="c-t">12 commentaires</h3>
+    <div class="com"><span class="av-p">TR</span><div><b>Tojo R.</b><p>Matériel compris, compte au moins 45 000 Ar le m². 250 000 Ar, c'est bas.</p><span class="a-c"><a href="app-11-Discussion.html">♥ 8</a><a href="app-11-Discussion.html">Répondre</a></span></div></div>
+    <div class="com"><span class="av-p">ML</span><div><b>Miharintsoa Lucas</b><p>Donne deux prix : avec et sans peinture. Les restaurants aiment choisir.</p><span class="a-c"><a href="app-11-Discussion.html">♥ 5</a><a href="app-11-Discussion.html">Répondre</a></span></div></div>
+  </div>
+</div>
+<div class="saisie-app"><span class="champ-s">Votre commentaire…</span><a class="envoi-s" href="app-11-Discussion.html?toast=Commentaire+publié"><svg class="i"><use href="#i-envoi"/></svg></a></div>
+
+</div>
+</body>
+</html>
