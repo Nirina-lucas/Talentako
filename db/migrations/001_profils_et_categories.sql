@@ -82,14 +82,17 @@ drop policy if exists "chacun modifie son profil" on public.profiles;
 create policy "chacun modifie son profil" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 
 -- ── Création automatique du profil à l'inscription (e-mail ou Google) ──
-create or replace function public.creer_profil()
+-- La base a déjà un déclencheur « on_auth_user_created » qui appelle public.handle_new_user().
+-- On met cette fonction à jour (nom Google, avatar, pas d'erreur si le profil existe déjà) au lieu d'en ajouter une seconde.
+create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, full_name, avatar_url, role)
+  insert into public.profiles (id, full_name, city, avatar_url, role)
   values (
     new.id,
-    coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name', split_part(new.email, '@', 1)),
-    new.raw_user_meta_data ->> 'avatar_url',
+    coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name', ''),
+    new.raw_user_meta_data ->> 'city',
+    coalesce(new.raw_user_meta_data ->> 'avatar_url', new.raw_user_meta_data ->> 'picture'),
     coalesce(new.raw_user_meta_data ->> 'role', 'client')
   )
   on conflict (id) do nothing;
@@ -97,5 +100,9 @@ begin
 end $$;
 
 drop trigger if exists a_la_creation_utilisateur on auth.users;
-create trigger a_la_creation_utilisateur after insert on auth.users
-  for each row execute function public.creer_profil();
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- Les profils déjà inscrits ont fini leur inscription (l'ancien site ne connaissait pas les étapes)
+update public.profiles set onboarded = true where onboarded = false and created_at < now() - interval '1 minute';

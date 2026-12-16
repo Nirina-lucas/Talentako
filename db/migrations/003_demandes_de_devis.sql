@@ -27,6 +27,10 @@ alter table public.quotes add column if not exists chosen_artist_id uuid referen
 alter table public.quotes add column if not exists closed_at timestamptz;
 -- L'ancien site utilisait le statut « nouvelle » : il compte comme « ouverte ».
 alter table public.quotes alter column status set default 'ouverte';
+-- Statuts : ceux de l'ancien site (nouvelle, acceptee, refusee) restent permis, le site en ligne continue de fonctionner.
+alter table public.quotes drop constraint if exists quotes_status_check;
+alter table public.quotes add constraint quotes_status_check
+  check (status in ('nouvelle', 'acceptee', 'refusee', 'ouverte', 'artiste_trouve', 'fermee'));
 
 create index if not exists quotes_public_idx on public.quotes (is_public, status, created_at desc);
 create index if not exists quotes_client_idx on public.quotes (client_id);

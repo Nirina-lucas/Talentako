@@ -12,6 +12,14 @@ alter table public.posts add column if not exists body text;
 alter table public.posts add column if not exists images text[] not null default '{}';
 alter table public.posts add column if not exists quote_id uuid references public.quotes (id) on delete cascade;
 create index if not exists posts_created_idx on public.posts (created_at desc);
+-- Sujets : la nouvelle app utilise des identifiants en minuscules (et « devis »).
+-- Les valeurs de l'ancien site (Collaboration, Matériel, Tarifs, Autre) restent permises pour qu'il continue de fonctionner,
+-- et les publications existantes passent aux nouveaux identifiants.
+alter table public.posts drop constraint if exists posts_topic_check;
+update public.posts set topic = case topic when 'Collaboration' then 'collaboration' when 'Matériel' then 'materiel'
+                                          when 'Tarifs' then 'tarifs' when 'Autre' then 'autre' else topic end;
+alter table public.posts add constraint posts_topic_check
+  check (topic in ('devis', 'collaboration', 'materiel', 'tarifs', 'autre', 'Collaboration', 'Matériel', 'Tarifs', 'Autre'));
 
 create table if not exists public.replies (
   id uuid primary key default gen_random_uuid(),
