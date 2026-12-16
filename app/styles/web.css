@@ -1,0 +1,20 @@
+/* Compléments propres à l'app web (éléments de formulaire réels, états) */
+.page-sombre { background: var(--nuit); color: var(--encre); min-height: 100vh; }
+input.champ, select.champ, textarea.champ { width: 100%; border: 0; outline: 0; font: inherit; color: var(--encre); background: var(--nuit-2); }
+textarea.champ { height: auto; min-height: 96px; padding: 14px 16px; line-height: 1.5; resize: vertical; }
+select.champ { appearance: none; }
+input.champ:focus, select.champ:focus, textarea.champ:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+.boite .champ { background: var(--nuit); }
+button.puce { border: 0; font: inherit; }
+button.btn { border: 0; cursor: pointer; font-family: inherit; }
+button.btn:disabled { opacity: .7; cursor: default; }
+.erreur { color: #B3261E; font-size: 14px; }
+.photos .depot { cursor: pointer; display: grid; place-items: center; background-size: cover; background-position: center; color: var(--encre-3); font-size: 13.5px; }
+.photos .depot svg.i { display: block; margin: 0 auto 6px; width: 26px; height: 26px; color: var(--accent); }
+.photos .rang span { background-size: cover; background-position: center; }
+.menu-moi form { margin-top: 6px; border-top: 1px solid var(--trait); }
+.menu-moi form .sortie { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 20px; border: 0; background: none; font: inherit; font-size: 15px; color: #B3261E; cursor: pointer; }
+.menu-moi form .sortie svg.i { width: 19px; height: 19px; color: #B3261E; }
+.menu-moi form .sortie:hover { background: var(--nuit-3); }
+.vide-etat { padding: 48px 24px; text-align: center; color: var(--encre-3); background: var(--nuit-2); border-radius: 22px; }
+.vide-etat b { display: block; color: var(--encre); font-size: 17px; margin-bottom: 6px; }

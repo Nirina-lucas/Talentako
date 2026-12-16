@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 15 · Connexion</title>
+<style>.haut-c-x { position: absolute; left: 0; right: 0; top: 0; height: 340px; background: url("../images/raphia-atelier.jpg") 40% center / cover; }
+.haut-c-x::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,.3), rgba(4,19,14,.75)); }
+.logo-x { position: absolute; z-index: 1; left: 24px; bottom: 50px; color: #fff; }
+.m-x { display: block; width: 56px; height: 56px; border-radius: 14px; background: url("../images/logo-t.jpg") center / cover; }
+.logo-x b { display: block; margin-top: 12px; font: 600 38px/1 "Riwaya Informal", cursive; }
+.logo-x small { font-size: 13px; opacity: .85; }
+.bas-x { position: absolute; left: 0; right: 0; bottom: 0; top: 310px; border-radius: 28px 28px 0 0; background: var(--nuit); padding: 28px 22px; }
+.bas-x h1 { font: 500 32px/1.1 Montserrat; letter-spacing: -.02em; }
+.bas-x h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-size: 1.3em; color: var(--accent); }
+.ou-x { display: flex; align-items: center; gap: 12px; margin: 16px 0 10px; font-size: 13px; color: var(--encre-3); }
+.ou-x::before, .ou-x::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+.ins-x { margin-top: 16px; text-align: center; font-size: 14px; color: var(--encre-2); } .ins-x a { color: var(--accent); font-weight: 600; }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="haut-c-x"><x-partage nom="statut" ton=" clair"></x-partage><div class="logo-x"><span class="m-x"></span><b>Talentako</b><small>Réseau des arts à Madagascar</small></div></div>
+<div class="bas-x">
+  <h1>Bon <em>retour</em></h1>
+  <a class="btn" href="app-01-Accueil.html?toast=Connecté+avec+Google" style="background:var(--nuit-2);width:100%;justify-content:center;height:54px;margin-top:20px;gap:12px"><svg class="g" viewBox="0 0 48 48" style="width:20px;height:20px"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</a>
+  <div class="ou-x">ou avec votre e-mail</div>
+  <div class="champ-app" style="margin-top:4px"><div class="v"><span style="color:var(--encre-2)">miharintsoa.lucas@gmail.com</span></div></div>
+  <div class="champ-app" style="margin-top:10px"><div class="v"><b>••••••••••</b><svg class="i"><use href="#i-oeil"/></svg></div></div>
+  <a class="btn btn-accent" href="app-01-Accueil.html" style="width:100%;justify-content:center;height:54px;margin-top:18px">Se connecter</a>
+  <p class="ins-x">Pas encore de compte ? <a href="6b-Inscription.html">Créer un compte</a></p>
+</div>
+
+</div>
+</body>
+</html>

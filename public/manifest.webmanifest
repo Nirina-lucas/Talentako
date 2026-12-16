@@ -1,0 +1,16 @@
+{
+  "name": "TALENTAKO - Réseau des arts à Madagascar",
+  "short_name": "TALENTAKO",
+  "description": "Découvrez, publiez et vendez les arts de Madagascar.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#034231",
+  "theme_color": "#034231",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

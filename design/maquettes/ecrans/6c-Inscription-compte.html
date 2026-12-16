@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>6c · Créer un compte, étape 2 : artiste ou client</title>
+<style>
+html, body { height: 900px; overflow: hidden; }
+.ecran { display: grid; grid-template-columns: 1fr 1fr; height: 900px; }
+.photo { position: relative; background: url("../images/raphia-panier.jpg") center 30% / cover; }
+.photo .logo { position: absolute; left: 48px; top: 40px; }
+.photo .logo b { color: #fff; }
+.photo .logo small { color: rgba(255,255,255,.75); }
+.photo .legende { position: absolute; left: 48px; right: 48px; bottom: 44px; color: #fff; font-size: 15px; background: rgba(4,19,14,.6); padding: 14px 18px; border-radius: 16px; }
+.form { display: flex; flex-direction: column; justify-content: center; padding: 0 110px; }
+.etapes { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+.etapes .barre { flex: 1; height: 6px; border-radius: 999px; background: var(--nuit-3); overflow: hidden; }
+.etapes .barre i { display: block; height: 100%; width: var(--p); border-radius: 999px; background: var(--accent); animation: remplit 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes remplit { from { width: var(--avant); } }
+.etapes span { font-size: 13.5px; font-weight: 600; color: var(--encre-2); white-space: nowrap; }
+.etapes a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--encre-2); }
+.etapes a svg.i { width: 16px; height: 16px; }
+.form h1 { font: 500 44px/1.08 "Montserrat"; letter-spacing: -.025em; }
+.form h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-size: 1.3em; color: var(--accent); }
+.form .sous { margin-top: 10px; color: var(--encre-2); font-size: 16px; }
+.choix-role { display: grid; gap: 12px; margin-top: 30px; }
+.choix-role a { display: flex; align-items: center; gap: 18px; border-radius: 20px; background: var(--nuit-2); padding: 22px 22px; transition: background-color .2s, transform .2s; }
+.choix-role a:hover { transform: translateY(-2px); }
+.choix-role a:hover, .choix-role a.on { background: var(--accent); color: var(--accent-encre); }
+.choix-role a::after { content: ""; margin-left: auto; width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9.5 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .5; transition: transform .25s, opacity .25s; }
+.choix-role a:hover::after { transform: translateX(4px); opacity: 1; }
+.choix-role .ic { width: 52px; height: 52px; border-radius: 50%; background: var(--nuit-3); display: grid; place-items: center; flex: none; }
+.choix-role a:hover .ic, .choix-role a.on .ic { background: rgba(255,255,255,.14); }
+.choix-role .ic svg.i { width: 26px; height: 26px; }
+.choix-role b { display: block; font-size: 18px; font-weight: 600; }
+.choix-role small { display: block; margin-top: 3px; font-size: 14px; opacity: .78; }
+.champs { display: grid; gap: 18px; margin-top: 28px; }
+.champs .champ { height: 54px; }
+.form .btn { margin-top: 26px; justify-content: center; }
+.btn-google { width: 100%; justify-content: center; gap: 12px; background: var(--nuit-2); color: var(--encre); font-weight: 600; margin-top: 30px !important; }
+.btn-google:hover { background: var(--nuit-3); filter: none; }
+.btn-google .g { width: 20px; height: 20px; }
+.ou { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 13.5px; color: var(--encre-3); }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+.aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.disc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.disc .puce { height: 38px; font-size: 14px; }
+.bas { margin-top: 22px; text-align: center; font-size: 15px; color: var(--encre-2); }
+.bas a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="photo">
+    <a class="logo" href="1-Accueil.html"><span class="m">T</span><span><b>Talentako</b><small>Réseau des arts à Madagascar</small></span></a>
+    <p class="legende">Voahangy R. vend ses paniers en raphia dans toute l'île depuis Antsirabe.</p>
+  </div>
+  <div class="form">
+    <div class="etapes"><a href="6b-Inscription.html"><svg class="i"><use href="#i-retour"/></svg>Retour</a><div class="barre"><i style="--p:50%;--avant:25%"></i></div><span>Étape 2 sur 4</span></div>
+    <h1>Bienvenue sur <em>Talentako</em></h1>
+    <p class="sous">Votre compte est créé. Dites-nous ce que vous venez faire : touchez votre réponse.</p>
+    <div class="choix-role">
+      <a href="6d-Inscription-profil.html"><span class="ic"><svg class="i"><use href="#c-toile"/></svg></span><span><b>Je suis artiste</b><small>Je publie mes œuvres et je réponds aux demandes</small></span></a>
+      <a href="6d-Inscription-profil.html"><span class="ic"><svg class="i"><use href="#i-loupe"/></svg></span><span><b>Je cherche un artiste</b><small>Je commande une œuvre ou je publie une demande de devis</small></span></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

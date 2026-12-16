@@ -1,0 +1,156 @@
+/* Communauté : fil (4-Communaute) et discussion (9-Discussion), fenêtre « Lancer une discussion ».
+   Portée :where(.p-communaute) / :where(.p-discussion) : n'ajoute pas de spécificité, pour que mobile.css garde la main. */
+body:has(.p-communaute) header, body:has(.p-discussion) header { border-bottom: 1px solid var(--trait); }
+
+/* ── Commun aux deux pages ── */
+:where(.p-communaute, .p-discussion) .av { width: 48px; height: 48px; border-radius: 50%; background-color: var(--accent); color: var(--accent-encre); display: grid; place-items: center; font: 600 17px/1 "Montserrat"; flex: none; }
+:where(.p-communaute, .p-discussion) .av-lien { align-self: start; display: block; border-radius: 50%; }
+:where(.p-communaute, .p-discussion) .cat { align-self: start; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; color: var(--encre-2); background: var(--nuit-3); white-space: nowrap; }
+:where(.p-communaute, .p-discussion) .cat.collab { background: var(--accent-doux); color: var(--accent); }
+:where(.p-communaute, .p-discussion) .cat.devis { background: var(--accent); color: var(--accent-encre); }
+:where(.p-communaute, .p-discussion) .sujet.attente { height: 200px; opacity: .6; }
+:where(.p-communaute, .p-discussion) .vide-etat a { color: var(--accent); font-weight: 600; }
+
+/* Bloc prix souhaité des demandes de devis */
+:where(.p-communaute, .p-discussion) .offre { margin-top: 16px; display: grid; grid-template-columns: auto auto 1fr; gap: 14px 32px; align-items: center; background: var(--nuit); border-radius: 16px; padding: 14px 16px; }
+:where(.p-communaute, .p-discussion) .offre small { display: block; font-size: 12px; color: var(--encre-3); }
+:where(.p-communaute, .p-discussion) .offre b { font: 600 22px/1.2 "Montserrat"; color: var(--accent); white-space: nowrap; }
+:where(.p-communaute, .p-discussion) .offre span { font-size: 14.5px; }
+:where(.p-communaute, .p-discussion) .offre .verrou { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--encre-2); white-space: nowrap; }
+:where(.p-communaute, .p-discussion) .offre .verrou svg.i { width: 16px; height: 16px; color: var(--accent); }
+:where(.p-communaute, .p-discussion) .offre .boutons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+:where(.p-communaute, .p-discussion) .offre .btn { height: 42px; font-size: 14px; padding: 0 18px; }
+:where(.p-communaute, .p-discussion) .offre .note { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; font-size: 14px; color: var(--encre-2); }
+:where(.p-communaute, .p-discussion) .offre .note svg.i { width: 16px; height: 16px; color: var(--accent); }
+
+/* Réactions : j'aime, commentaires, contacter */
+:where(.p-communaute, .p-discussion) .contact-f { display: contents; }
+:where(.p-communaute, .p-discussion) .reactions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+:where(.p-communaute, .p-discussion) .reactions .r { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--encre-2); cursor: pointer; transition: background-color .2s, color .2s, transform .15s; }
+:where(.p-communaute, .p-discussion) .reactions .r:hover { background: var(--nuit-3); color: var(--encre); }
+:where(.p-communaute, .p-discussion) .reactions .r:active { transform: scale(.94); }
+:where(.p-communaute, .p-discussion) .reactions .r svg.i { width: 17px; height: 17px; transition: fill .2s, stroke .2s; }
+:where(.p-communaute, .p-discussion) .reactions .contact { margin-left: auto; color: var(--accent); }
+:where(.p-communaute, .p-discussion) .aime { color: #C2413A !important; }
+:where(.p-communaute, .p-discussion) .aime svg.i { fill: #C2413A; stroke: #C2413A; }
+:where(.p-communaute, .p-discussion) .pop svg.i { animation: coeur-pop .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes coeur-pop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+/* Fenêtre « Lancer une discussion » : aperçu des photos */
+.modale .photos-d { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.modale .photos-d > span { position: relative; width: 72px; height: 56px; border-radius: 10px; background: var(--nuit) center / cover; }
+.modale .photos-d > span button { position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(8, 14, 11, .6); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.modale .photos-d > span button svg.i { width: 12px; height: 12px; }
+.modale .photos-d label.puce { cursor: pointer; }
+.modale .photos-d label.puce svg.i { width: 16px; height: 16px; }
+.modale textarea.champ { background: var(--nuit); }
+
+/* ── Fil de la Communauté ── */
+:where(.p-communaute) .page-tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+:where(.p-communaute) .page-tete > .btn { flex: none; }
+:where(.p-communaute) .corps { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; padding-top: 32px; padding-bottom: 72px; }
+:where(.p-communaute) .barre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 16px; }
+:where(.p-communaute) .barre .puces { flex-wrap: wrap; gap: 6px; }
+:where(.p-communaute) .barre .puce { height: 36px; font-size: 13.5px; padding: 0 14px; white-space: nowrap; }
+:where(.p-communaute) .barre .tri { font-size: 14px; color: var(--encre-3); white-space: nowrap; display: flex; gap: 12px; }
+:where(.p-communaute) .barre .tri a { color: var(--encre-3); }
+:where(.p-communaute) .barre .tri a:hover, :where(.p-communaute) .barre .tri a.on { color: var(--encre); }
+:where(.p-communaute) .barre .tri a.on { font-weight: 700; }
+:where(.p-communaute) .fil { display: grid; gap: 14px; }
+:where(.p-communaute) .sujet { border-radius: 20px; background: var(--nuit-2); padding: 22px 24px; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; }
+:where(.p-communaute) .sujet .meta { font-size: 13.5px; color: var(--encre-3); }
+:where(.p-communaute) .sujet .meta b { color: var(--encre); font-weight: 600; }
+:where(.p-communaute) .sujet h3 { margin-top: 6px; font: 600 21px/1.3 "Montserrat"; overflow-wrap: anywhere; }
+:where(.p-communaute) .sujet h3 a:hover { color: var(--accent); }
+:where(.p-communaute) .sujet p { margin-top: 6px; color: var(--encre-2); font-size: 15px; max-width: 640px; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+:where(.p-communaute) .sujet .photos { display: flex; gap: 8px; margin-top: 14px; }
+:where(.p-communaute) .sujet .photos a { width: 120px; height: 84px; border-radius: 12px; background: var(--nuit-3) center / cover; }
+:where(.p-communaute) .plus { display: flex; justify-content: center; margin-top: 24px; }
+:where(.p-communaute) .cote { display: grid; gap: 16px; align-content: start; }
+:where(.p-communaute) .encart { border-radius: 20px; background: var(--nuit-2); padding: 22px; }
+:where(.p-communaute) .encart h3 { font: 500 21px/1.2 "Montserrat"; }
+:where(.p-communaute) .encart p { margin-top: 8px; font-size: 14.5px; color: var(--encre-2); }
+:where(.p-communaute) .encart .btn { margin-top: 18px; width: 100%; justify-content: center; }
+:where(.p-communaute) .encart .liste { margin-top: 14px; display: grid; gap: 4px; }
+:where(.p-communaute) .encart .liste a { display: flex; align-items: center; gap: 10px; font-size: 14.5px; padding: 6px 8px; margin: 0 -8px; }
+:where(.p-communaute) .encart .liste a:hover { background: var(--nuit-3); }
+:where(.p-communaute) .encart .liste .av { width: 34px; height: 34px; font-size: 13px; }
+:where(.p-communaute) .encart .liste small { display: block; font-size: 12.5px; color: var(--encre-3); }
+:where(.p-communaute) .encart .liste .n { margin-left: auto; font: 500 17px/1 "Montserrat"; color: var(--accent); }
+:where(.p-communaute) .regles { margin-top: 12px; display: grid; gap: 10px; }
+:where(.p-communaute) .regles div { display: flex; gap: 8px; font-size: 14px; color: var(--encre-2); }
+:where(.p-communaute) .regles svg.i { width: 17px; height: 17px; color: var(--accent); margin-top: 2px; flex: none; }
+
+/* ── Discussion ── */
+:where(.p-discussion) .retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+:where(.p-discussion) .retour svg.i { width: 17px; height: 17px; }
+:where(.p-discussion) .corps { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; padding-top: 24px; padding-bottom: 72px; }
+:where(.p-discussion) .sujet { background: var(--nuit-2); border-radius: 22px; padding: 28px 30px; }
+:where(.p-discussion) .meta { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--encre-3); }
+:where(.p-discussion) .meta b { color: var(--encre); font-weight: 600; }
+:where(.p-discussion) .av { width: 46px; height: 46px; font-size: 15px; font-weight: 700; }
+:where(.p-discussion) .sujet .cat { margin-left: auto; height: 30px; padding: 0 13px; font-size: 13px; font-weight: 600; color: var(--encre); align-self: center; }
+:where(.p-discussion) .sujet .cat.devis { color: var(--accent-encre); }
+:where(.p-discussion) .sujet h1 { margin-top: 18px; font: 500 38px/1.12 "Montserrat"; letter-spacing: -.02em; overflow-wrap: anywhere; }
+:where(.p-discussion) .sujet p { margin-top: 14px; font-size: 16.5px; line-height: 1.65; color: var(--encre-2); white-space: pre-line; }
+:where(.p-discussion) .sujet .photos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+:where(.p-discussion) .sujet .photos a { width: 200px; height: 140px; border-radius: 14px; background: var(--nuit-3) center / cover; }
+:where(.p-discussion) .sujet .offre { background: var(--nuit); }
+:where(.p-discussion) .reactions { margin-top: 18px; }
+:where(.p-discussion) .reactions .r { height: 38px; padding: 0 14px; font-size: 14px; background: var(--nuit); }
+:where(.p-discussion) .reponses h2 { margin: 34px 0 6px; font: 600 18px/1.2 "Montserrat"; }
+:where(.p-discussion) .rep { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--trait); scroll-margin-top: 90px; }
+:where(.p-discussion) .rep:target { background: var(--nuit-2); }
+:where(.p-discussion) .rep p { margin-top: 6px; font-size: 15.5px; color: var(--encre-2); line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+:where(.p-discussion) .rep .act { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-discussion) .rep .act a, :where(.p-discussion) .rep .act button { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--encre-3); cursor: pointer; transition: color .2s; }
+:where(.p-discussion) .rep .act a:hover, :where(.p-discussion) .rep .act button:hover { color: var(--encre); }
+:where(.p-discussion) .rep .act svg.i { width: 15px; height: 15px; }
+:where(.p-discussion) .rep .act .contact { color: var(--accent); }
+:where(.p-discussion) .saisie { margin-top: 24px; background: var(--nuit-2); border-radius: 20px; padding: 18px; scroll-margin-top: 90px; }
+:where(.p-discussion) .saisie .z { display: block; width: 100%; min-height: 90px; border: 0; outline: 0; resize: vertical; background: none; font: inherit; font-size: 15px; line-height: 1.55; color: var(--encre); }
+:where(.p-discussion) .saisie .z::placeholder { color: var(--encre-3); }
+:where(.p-discussion) .saisie .b { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+:where(.p-discussion) .saisie .b > span { font-size: 13.5px; color: var(--encre-3); }
+:where(.p-discussion) .saisie .btn { height: 46px; }
+:where(.p-discussion) .saisie.invite-c p { font-size: 15px; color: var(--encre-2); }
+:where(.p-discussion) .saisie.invite-c .b { justify-content: flex-end; }
+:where(.p-discussion) .cote { display: grid; gap: 16px; align-content: start; }
+:where(.p-discussion) .encart { background: var(--nuit-2); border-radius: 20px; padding: 22px; }
+:where(.p-discussion) .encart h3 { font: 600 17px/1.25 "Montserrat"; }
+:where(.p-discussion) .encart p { margin-top: 6px; font-size: 14px; color: var(--encre-2); }
+:where(.p-discussion) .encart .btn { width: 100%; justify-content: center; margin-top: 14px; }
+:where(.p-discussion) .liens { margin-top: 10px; display: grid; gap: 10px; }
+:where(.p-discussion) .liens a { font-size: 14.5px; line-height: 1.35; }
+:where(.p-discussion) .liens a:hover { color: var(--accent); }
+:where(.p-discussion) .liens a small { display: block; color: var(--encre-3); font-size: 12.5px; }
+
+.fab-m { display: none; }
+
+@media (max-width: 700px) {
+  /* Fil : comme l'app, puces qui défilent et bouton flottant « Lancer une discussion » */
+  html .p-communaute .page-tete { padding-bottom: 18px; }
+  html .p-communaute .page-tete > .btn { display: none; }
+  html .p-communaute .barre { flex-direction: column; align-items: stretch; }
+  html .p-communaute .barre .puces { margin: 0 -20px; padding: 0 20px; }
+  html .p-communaute .barre .puces::-webkit-scrollbar { display: none; }
+  html .p-communaute .barre .puce { flex: none; }
+  html .p-communaute .sujet h3 { font-size: 18px; }
+  html .p-communaute .sujet .av-lien { grid-row: 1; }
+  html .p-communaute .offre .verrou { white-space: normal; }
+  html .p-communaute .offre .boutons, html .p-discussion .offre .boutons { grid-column: 1 / -1; }
+  html .p-communaute .offre .boutons .btn, html .p-discussion .offre .boutons .btn { flex: 1; justify-content: center; }
+  html .p-communaute .offre .note, html .p-discussion .offre .note { flex: 1 1 100%; }
+  html .p-communaute aside.cote { display: none; }
+  html .fab-m { display: flex; position: fixed; z-index: 46; right: 18px; bottom: 96px; height: 54px; padding: 0 20px; gap: 8px; align-items: center; border-radius: 999px; background: var(--accent); color: var(--accent-encre); font-weight: 700; font-size: 14.5px; }
+  html .fab-m svg.i { width: 20px; height: 20px; stroke-width: 2.2; }
+
+  /* Discussion */
+  html .p-discussion .sujet { padding: 20px; }
+  html .p-discussion .meta { flex-wrap: wrap; }
+  html .p-discussion .rep { grid-template-columns: 38px minmax(0, 1fr); }
+  html .p-discussion .rep .av { width: 38px !important; height: 38px !important; font-size: 13px !important; }
+  html .p-discussion .saisie { position: static; margin: 20px 0 0; }
+  html .p-discussion .saisie .b { flex-wrap: wrap; }
+  html .p-discussion .saisie.invite-c .b .btn { flex: 1; justify-content: center; }
+}

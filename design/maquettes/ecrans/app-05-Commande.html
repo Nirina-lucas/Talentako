@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 5 · Commander</title>
+<style>.et { margin: 22px 0 10px; font: 600 17px/1.2 "Montserrat"; }
+.opts { border-radius: 20px; background: var(--nuit-2); overflow: hidden; }
+.opts a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--trait); }
+.opts a:last-child { border-bottom: 0; }
+.opts a > svg.i { width: 22px; height: 22px; color: var(--accent); }
+.opts span { flex: 1; } .opts b { display: block; font-size: 15px; font-weight: 600; } .opts small { font-size: 12.5px; color: var(--encre-3); }
+.opts i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--trait-fort); box-sizing: border-box; }
+.opts a.on i { border: 7px solid var(--accent); }
+.note-a { margin-top: 14px; font-size: 13px; color: var(--encre-3); }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile" style="padding-bottom:120px">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="barre-app"><a class="rond-app" href="app-04-Oeuvre.html"><svg class="i"><use href="#i-retour"/></svg></a><span class="titre-court">Commander</span><span style="width:42px"></span></div>
+  <div style="padding:0 20px">
+    <div class="liste-app" style="margin:6px 0 0"><div class="rangee"><span class="av-m" style="border-radius:14px;background-image:url('../images/raphia-panier.jpg');background-position:center 30%"></span><span class="txt"><b>Panier tressé main</b><span>Voahangy R. · Antsirabe</span></span><span class="droite-r"><b>35 000 Ar</b></span></div></div>
+    <h3 class="et">Remise</h3>
+    <div class="opts"><a href="app-05-Commande.html"><svg class="i"><use href="#i-gens"/></svg><span><b>En main propre</b><small>À Antsirabe</small></span><i></i></a><a class="on" href="app-05-Commande.html"><svg class="i"><use href="#i-colis"/></svg><span><b>Envoi</b><small>Taxi-brousse ou colis, frais en plus</small></span><i></i></a></div>
+    <div class="champ-app"><label>Ville de livraison</label><div class="v"><b>Antananarivo</b><svg class="i"><use href="#i-suite"/></svg></div></div>
+    <h3 class="et">Paiement</h3>
+    <div class="opts"><a class="on" href="app-05-Commande.html"><svg class="i"><use href="#i-mobile"/></svg><span><b>MVola</b><small>034 •• ••• 67</small></span><i></i></a><a href="app-05-Commande.html"><svg class="i"><use href="#i-mobile"/></svg><span><b>Orange Money</b></span><i></i></a><a href="app-05-Commande.html"><svg class="i"><use href="#i-mobile"/></svg><span><b>Airtel Money</b></span><i></i></a></div>
+    <p class="note-a">Rien n'est prélevé maintenant : Voahangy confirme d'abord les frais d'envoi.</p>
+  </div>
+</div>
+<div class="action-bas"><div class="prix-a"><small>Total estimé</small><b>35 000 Ar</b></div><a class="btn btn-accent" href="app-09-Conversation.html?toast=Commande+envoyée+à+Voahangy">Envoyer la commande</a></div>
+
+</div>
+</body>
+</html>

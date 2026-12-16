@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>8b · Commander une œuvre</title>
+<style>
+.retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+.retour svg.i { width: 17px; height: 17px; }
+.page-tete { padding-top: 16px; border: 0; padding-bottom: 8px; }
+.corps { display: grid; grid-template-columns: 1fr 420px; gap: 56px; padding-top: 24px; }
+.etape { margin-bottom: 34px; }
+.etape h2 { display: flex; align-items: center; gap: 12px; font: 600 20px/1.2 "Montserrat"; margin-bottom: 16px; }
+.etape h2 i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; font-style: normal; font-size: 14px; }
+.choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choix div { border-radius: 16px; background: var(--nuit-2); padding: 16px 18px; }
+.choix div.on { background: var(--accent); color: var(--accent-encre); }
+.choix b { display: block; font-size: 15.5px; }
+.choix span { display: block; margin-top: 4px; font-size: 13.5px; opacity: .75; }
+.choix.trois { grid-template-columns: repeat(3, 1fr); }
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.champs .plein { grid-column: span 2; }
+.note { margin-top: 12px; font-size: 13.5px; color: var(--encre-3); }
+.recap { background: var(--nuit-2); border-radius: 24px; padding: 24px; align-self: start; }
+.recap .ph { height: 220px; border-radius: 16px; background: url("../images/raphia-panier.jpg") center 30% / cover; }
+.recap h3 { margin-top: 16px; font: 600 20px/1.3 "Montserrat"; }
+.recap .par { font-size: 14px; color: var(--encre-3); }
+.lignes { margin-top: 18px; }
+.lignes div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--trait); font-size: 15px; }
+.lignes div span { color: var(--encre-2); }
+.lignes .total { font-weight: 700; font-size: 17px; }
+.lignes .total b { color: var(--accent); font-size: 22px; }
+.recap .btn { width: 100%; justify-content: center; margin-top: 20px; }
+.recap .ap { margin-top: 14px; font-size: 13.5px; color: var(--encre-3); line-height: 1.5; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="decouvrir" init="RA" qui="Rina A." role="Client"></x-partage>
+<div class="cadre">
+  <a class="retour" href="8-Oeuvre.html"><svg class="i"><use href="#i-retour"/></svg>Panier tressé main</a>
+  <section class="page-tete"><h1>Commander</h1></section>
+  <div class="corps">
+    <div>
+      <div class="etape">
+        <h2><i>1</i>Comment recevoir l'œuvre ?</h2>
+        <div class="choix">
+          <div><b>En main propre</b><span>À Antsirabe, avec l'artiste</span></div>
+          <div class="on"><b>Envoi</b><span>Par taxi-brousse ou colis, frais en plus</span></div>
+        </div>
+        <div class="champs">
+          <div><span class="etiquette">Ville de livraison</span><div class="champ" style="justify-content:space-between"><b>Antananarivo</b><svg class="i" style="width:16px"><use href="#i-suite"/></svg></div></div>
+          <div><span class="etiquette">Téléphone</span><div class="champ"><b>034 12 345 67</b></div></div>
+          <div class="plein"><span class="etiquette">Un mot pour l'artiste (facultatif)</span><div class="champ">C'est pour un cadeau, merci de bien l'emballer.</div></div>
+        </div>
+      </div>
+      <div class="etape">
+        <h2><i>2</i>Comment payer ?</h2>
+        <div class="choix trois">
+          <div class="on"><b>MVola</b><span>Telma</span></div>
+          <div><b>Orange Money</b><span>Orange</span></div>
+          <div><b>Airtel Money</b><span>Airtel</span></div>
+        </div>
+        <p class="note">Vous payez l'artiste directement, une fois qu'il a confirmé la commande et les frais d'envoi. Rien n'est prélevé maintenant.</p>
+      </div>
+    </div>
+    <aside class="recap">
+      <div class="ph"></div>
+      <h3>Panier tressé main</h3>
+      <span class="par">par Voahangy R., Antsirabe</span>
+      <div class="lignes">
+        <div><span>Prix de l'œuvre</span>35 000 Ar</div>
+        <div><span>Envoi vers Antananarivo</span>à confirmer</div>
+        <div class="total"><span>Total estimé</span><b>35 000 Ar</b></div>
+      </div>
+      <a class="btn btn-accent" href="8c-Commande-envoyee.html">Envoyer la commande à Voahangy</a>
+      <p class="ap">Voahangy confirme sous 24 h, avec les frais d'envoi. Vous échangez ensuite dans votre messagerie.</p>
+    </aside>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

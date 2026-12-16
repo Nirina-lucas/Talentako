@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>3 · Demandes de devis (artiste connecté)</title>
+<style>
+header { border-bottom: 1px solid var(--trait); }
+.page-tete { display: flex; justify-content: space-between; align-items: end; }
+.corps { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding-top: 32px; }
+/* Filtres : les catégories de prix */
+.filtres { display: grid; gap: 28px; align-content: start; }
+.groupe h3 { font: 500 19px/1.2 "Montserrat"; margin-bottom: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-radius: 0; font-size: 15px; color: var(--encre-2); }
+.opt .case { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--trait-fort); flex: none; }
+.opt .n { margin-left: auto; font-size: 13.5px; color: var(--encre-3); }
+.opt.on { background: var(--nuit-2); color: var(--encre); }
+.opt.on .case { background: var(--accent); border-color: var(--accent); position: relative; }
+.opt.on .case::after { content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px; border: solid var(--accent-encre); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.opt .moy { display: block; font-size: 12.5px; color: var(--encre-3); }
+.opt .lbl { line-height: 1.25; }
+.alerte { border-radius: 18px; background: var(--vert); padding: 20px; }
+.alerte b { display: block; font: 500 18px/1.25 "Montserrat"; }
+.alerte p { margin-top: 6px; font-size: 14px; color: var(--encre-2); }
+.alerte .btn { margin-top: 14px; height: 42px; font-size: 14px; }
+
+/* Liste */
+.barre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.barre .actifs { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--encre-3); }
+.barre .actifs .puce { height: 34px; font-size: 13.5px; }
+.barre .actifs .puce svg.i { width: 14px; height: 14px; }
+.liste { display: grid; gap: 14px; }
+.dem { border-radius: 20px; background: var(--nuit-2); padding: 24px 26px; display: grid; grid-template-columns: 1fr 230px; gap: 28px; box-shadow: var(--ombre); }
+.dem .meta { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--encre-3); }
+.dem .meta .cat { height: 26px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--encre-2); background: var(--nuit-3); }
+.dem .meta .neuf { background: var(--accent-doux); color: var(--accent); border-color: transparent; }
+.dem h2 { margin-top: 10px; font: 500 25px/1.2 "Montserrat"; }
+.dem p { margin-top: 8px; color: var(--encre-2); font-size: 15px; max-width: 620px; }
+.dem .infos { display: flex; gap: 22px; margin-top: 16px; font-size: 14px; color: var(--encre-2); }
+.dem .infos span { display: inline-flex; align-items: center; gap: 7px; }
+.dem .infos svg.i { width: 17px; height: 17px; color: var(--encre-3); }
+.dem .refs { display: flex; gap: 8px; margin-top: 14px; }
+.dem .refs span { width: 92px; height: 64px; border-radius: 10px; background: center / cover; }
+.dem .droite { border-left: 1px solid var(--trait); padding-left: 26px; display: flex; flex-direction: column; }
+.dem .droite small { font-size: 13px; color: var(--encre-3); }
+.dem .budget { font: 500 34px/1.1 "Montserrat"; color: var(--accent); white-space: nowrap; }
+.dem .budget small { font-size: 18px; color: var(--accent); }
+.dem .fourchette { font-size: 13.5px; color: var(--encre-3); margin-top: 2px; }
+.dem .prop { margin-top: 14px; font-size: 13.5px; color: var(--encre-2); display: flex; align-items: center; gap: 7px; }
+.dem .prop svg.i { width: 16px; height: 16px; }
+.dem .droite .btn { margin-top: auto; justify-content: center; height: 44px; font-size: 14.5px; }
+.dem .deja { margin-top: auto; border-radius: 14px; background: var(--vert); padding: 12px 14px; font-size: 13.5px; color: var(--encre-2); }
+.dem .deja b { display: block; color: var(--encre); font-size: 14.5px; }
+.dem .deja a { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--accent); font-weight: 600; }
+.dem .deja a svg.i { width: 15px; height: 15px; }
+.pages { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+.pages span { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 14.5px; background: var(--nuit-2); box-shadow: var(--ombre-legere); }
+.pages span.on { background: var(--accent); color: var(--accent-encre); border-color: var(--accent); font-weight: 700; }
+.boutons-d { margin-top: auto; display: grid; gap: 8px; }
+.boutons-d .btn { height: 44px; font-size: 14px; justify-content: center; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="tarifs" init="ML" qui="Miharintsoa" role="Artiste"></x-partage>
+<div class="cadre">
+  <section class="page-tete">
+    <div>
+      <span class="surtitre">Demandes de devis</span>
+      <h1 style="margin-top:12px">Des projets qui cherchent<br><em>leur artiste</em></h1>
+      <p>Les clients publient leur projet et le prix qu'ils souhaitent. Confirmez l'offre si le prix vous va, ou contactez-les pour en parler.</p>
+    </div>
+    <a class="btn btn-ligne" href="3c-Publier-demande.html"><svg class="i"><use href="#i-plus"/></svg>Publier une demande</a>
+  </section>
+
+  <div class="corps">
+    <aside class="filtres">
+      <div class="groupe">
+        <h3>Prix souhaité</h3>
+        <div class="opt"><span class="case"></span><span class="lbl">Moins de 50 000 Ar</span><span class="n">7</span></div>
+        <div class="opt on"><span class="case"></span><span class="lbl">50 000 à 150 000 Ar</span><span class="n">12</span></div>
+        <div class="opt on"><span class="case"></span><span class="lbl">150 000 à 300 000 Ar</span><span class="n">8</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Plus de 300 000 Ar</span><span class="n">3</span></div>
+      </div>
+      <div class="groupe">
+        <h3>Discipline</h3>
+        <div class="opt on"><span class="case"></span><span class="lbl">Portrait<span class="moy">prix moyen 95 000 Ar</span></span><span class="n">9</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Bande dessinée<span class="moy">prix moyen 160 000 Ar</span></span><span class="n">4</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Peinture murale<span class="moy">prix moyen 240 000 Ar</span></span><span class="n">5</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Dessin<span class="moy">prix moyen 60 000 Ar</span></span><span class="n">6</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Caricature<span class="moy">prix moyen 40 000 Ar</span></span><span class="n">3</span></div>
+        <div class="opt"><span class="case"></span><span class="lbl">Raphia, poterie, autre<span class="moy">prix moyen 70 000 Ar</span></span><span class="n">3</span></div>
+      </div>
+      <div class="groupe">
+        <h3>Ville</h3>
+        <div class="champ" style="justify-content:space-between"><span>Toute l'île</span><svg class="i" style="width:16px"><use href="#i-suite"/></svg></div>
+      </div>
+      <div class="alerte">
+        <b>Être prévenu des nouvelles demandes</b>
+        <p>Portrait, entre 50 000 et 300 000 Ar. Un message dès qu'une demande correspond.</p>
+        <a class="btn btn-accent" href="3-Demandes.html">Activer l'alerte</a>
+      </div>
+    </aside>
+
+    <div>
+      <div class="barre">
+        <div class="actifs"><b style="color:var(--encre);font-size:15px">9 demandes</b>&nbsp;correspondent
+          <span class="puce">Portrait <svg class="i"><use href="#i-croix"/></svg></span>
+          <span class="puce">50 000 à 300 000 Ar <svg class="i"><use href="#i-croix"/></svg></span>
+        </div>
+        <span style="font-size:14px;color:var(--encre-3)">Trier par : <b style="color:var(--encre)">Plus récentes</b></span>
+      </div>
+      <div class="liste">
+        <article class="dem">
+          <div>
+            <div class="meta"><span class="cat neuf">Nouveau</span><span class="cat">Portrait</span>Publié il y a 40 min · Rina A., Antananarivo</div>
+            <h2>Portrait de famille sur toile, 5 personnes</h2>
+            <p>Pour l'anniversaire de mes parents. À partir de 2 photos, format 60 × 80 cm, peinture à l'huile ou acrylique.</p>
+            <div class="infos"><span><svg class="i"><use href="#i-colis"/></svg>Avant le 28 déc.</span><span><svg class="i"><use href="#i-lieu"/></svg>Remise en main propre, Tana</span></div>
+          </div>
+          <div class="droite">
+            <small>Prix souhaité</small>
+            <span class="budget">250 000 <small>Ar</small></span>
+            <div class="boutons-d"><a class="btn btn-accent" href="5-Messagerie.html?toast=Offre+confirmée+:+le+client+est+prévenu">Confirmer l'offre</a><a class="btn btn-ligne" href="5-Messagerie.html">Contacter</a></div>
+          </div>
+        </article>
+        <article class="dem repondu">
+          <div>
+            <div class="meta"><span class="cat">Portrait</span>Publié hier · Hery R., Toamasina</div>
+            <h2>Portrait au crayon pour un cadeau de mariage</h2>
+            <p>Le couple sur une photo de fiançailles. Format A3, noir et blanc. Je peux envoyer la photo en haute qualité.</p>
+            <div class="refs"><span style="background-image:url('../images/peintre-nb.jpg');background-position:center 40%"></span></div>
+            <div class="infos"><span><svg class="i"><use href="#i-colis"/></svg>Sous 2 semaines</span><span><svg class="i"><use href="#i-lieu"/></svg>Envoi possible</span></div>
+          </div>
+          <div class="droite">
+            <small>Prix souhaité</small>
+            <span class="budget">80 000 <small>Ar</small></span>
+            <div class="deja"><b>Vous avez confirmé l'offre</b>Hery a été prévenu.<br><a href="5e-Remise-artiste.html">Voir la conversation</a></div>
+          </div>
+        </article>
+        <article class="dem">
+          <div>
+            <div class="meta"><span class="cat">Portrait</span><span class="cat">Packaging</span>Publié il y a 2 jours · Café Ravinala, Antsirabe</div>
+            <h2>Portrait illustré du fondateur pour nos sachets de café</h2>
+            <p>Illustration en couleur, utilisée sur l'emballage et l'enseigne. Fichiers sources demandés, droits commerciaux inclus.</p>
+            <div class="infos"><span><svg class="i"><use href="#i-colis"/></svg>Sous 3 semaines</span><span><svg class="i"><use href="#i-devis"/></svg>Fichiers SVG et PSD</span></div>
+          </div>
+          <div class="droite">
+            <small>Prix souhaité</small>
+            <span class="budget">180 000 <small>Ar</small></span>
+            <span class="fourchette">à discuter, jusqu'à 220 000 Ar</span>
+            <div class="boutons-d"><a class="btn btn-accent" href="5-Messagerie.html?toast=Offre+confirmée+:+le+client+est+prévenu">Confirmer l'offre</a><a class="btn btn-ligne" href="5-Messagerie.html">Contacter</a></div>
+          </div>
+        </article>
+        <article class="dem">
+          <div>
+            <div class="meta"><span class="cat">Portrait</span>Publié il y a 3 jours · Mamy T., Mahajanga</div>
+            <h2>Portrait de mon chien, style aquarelle</h2>
+            <p>Petit format (30 × 40 cm), fond simple. J'ai plusieurs photos.</p>
+            <div class="infos"><span><svg class="i"><use href="#i-colis"/></svg>Pas pressé</span><span><svg class="i"><use href="#i-lieu"/></svg>Envoi à Mahajanga</span></div>
+          </div>
+          <div class="droite">
+            <small>Prix souhaité</small>
+            <span class="budget">60 000 <small>Ar</small></span>
+            <div class="boutons-d"><a class="btn btn-accent" href="5-Messagerie.html?toast=Offre+confirmée+:+le+client+est+prévenu">Confirmer l'offre</a><a class="btn btn-ligne" href="5-Messagerie.html">Contacter</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="pages"><span class="on">1</span><span>2</span><span>3</span><span><svg class="i" style="width:16px"><use href="#i-suite"/></svg></span></div>
+    </div>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>6b · Créer un compte, étape 1 : Google ou e-mail</title>
+<style>
+html, body { height: 900px; overflow: hidden; }
+.ecran { display: grid; grid-template-columns: 1fr 1fr; height: 900px; }
+.photo { position: relative; background: url("../images/potiere.jpg") 60% center / cover; }
+.photo .logo { position: absolute; left: 48px; top: 40px; }
+.photo .logo b { color: #fff; }
+.photo .logo small { color: rgba(255,255,255,.75); }
+.photo .legende { position: absolute; left: 48px; right: 48px; bottom: 44px; color: #fff; font-size: 15px; background: rgba(4,19,14,.6); padding: 14px 18px; border-radius: 16px; }
+.form { display: flex; flex-direction: column; justify-content: center; padding: 0 110px; }
+.etapes { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+.etapes .barre { flex: 1; height: 6px; border-radius: 999px; background: var(--nuit-3); overflow: hidden; }
+.etapes .barre i { display: block; height: 100%; width: var(--p); border-radius: 999px; background: var(--accent); animation: remplit 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes remplit { from { width: var(--avant); } }
+.etapes span { font-size: 13.5px; font-weight: 600; color: var(--encre-2); white-space: nowrap; }
+.etapes a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--encre-2); }
+.etapes a svg.i { width: 16px; height: 16px; }
+.form h1 { font: 500 44px/1.08 "Montserrat"; letter-spacing: -.025em; }
+.form h1 em { font-family: "Great Vibes", cursive; font-style: normal; font-size: 1.3em; color: var(--accent); }
+.form .sous { margin-top: 10px; color: var(--encre-2); font-size: 16px; }
+.choix-role { display: grid; gap: 12px; margin-top: 30px; }
+.choix-role a { display: flex; align-items: center; gap: 18px; border-radius: 20px; background: var(--nuit-2); padding: 22px 22px; transition: background-color .2s, transform .2s; }
+.choix-role a:hover { transform: translateY(-2px); }
+.choix-role a.on { background: var(--accent); color: var(--accent-encre); }
+.choix-role .ic { width: 52px; height: 52px; border-radius: 50%; background: var(--nuit-3); display: grid; place-items: center; flex: none; }
+.choix-role a.on .ic { background: rgba(255,255,255,.14); }
+.choix-role .ic svg.i { width: 26px; height: 26px; }
+.choix-role b { display: block; font-size: 18px; font-weight: 600; }
+.choix-role small { display: block; margin-top: 3px; font-size: 14px; opacity: .78; }
+.champs { display: grid; gap: 18px; margin-top: 28px; }
+.champs .champ { height: 54px; }
+.form .btn { margin-top: 26px; justify-content: center; }
+.btn-google { width: 100%; justify-content: center; gap: 12px; background: var(--nuit-2); color: var(--encre); font-weight: 600; margin-top: 30px !important; }
+.btn-google:hover { background: var(--nuit-3); filter: none; }
+.btn-google .g { width: 20px; height: 20px; }
+.ou { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 13.5px; color: var(--encre-3); }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--trait); }
+.aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+.disc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.disc .puce { height: 38px; font-size: 14px; }
+.bas { margin-top: 22px; text-align: center; font-size: 15px; color: var(--encre-2); }
+.bas a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="photo">
+    <a class="logo" href="1-Accueil.html"><span class="m">T</span><span><b>Talentako</b><small>Réseau des arts à Madagascar</small></span></a>
+    <p class="legende">Lalao V., potière à Ambalavao, a publié ses premiers vases en 5 minutes.</p>
+  </div>
+  <div class="form">
+    <div class="etapes"><div class="barre"><i style="--p:25%;--avant:0%"></i></div><span>Étape 1 sur 4</span></div>
+    <h1>Créer un <em>compte</em></h1>
+    <p class="sous">Le plus rapide : avec Google. Sinon, votre e-mail et un mot de passe.</p>
+    <a class="btn btn-google" href="6c-Inscription-compte.html?toast=Compte+Google+relié"><svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.9l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Continuer avec Google</a>
+    <div class="ou">ou avec votre e-mail</div>
+    <div class="champs">
+      <div><span class="etiquette">Adresse e-mail</span><div class="champ"><b>miharintsoa.lucas@gmail.com</b></div></div>
+      <div><span class="etiquette">Mot de passe</span><div class="champ" style="justify-content:space-between"><b>••••••••••</b><svg class="i"><use href="#i-oeil"/></svg></div><span class="aide">8 caractères minimum</span></div>
+    </div>
+    <a class="btn btn-accent" href="6c-Inscription-compte.html">Continuer</a>
+    <p class="bas">Déjà inscrit ? <a href="6-Connexion.html">Se connecter</a></p>
+  </div>
+</div>
+</body>
+</html>

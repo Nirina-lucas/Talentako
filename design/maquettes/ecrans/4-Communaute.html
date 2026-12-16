@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>4 · Communauté</title>
+<style>
+header { border-bottom: 1px solid var(--trait); }
+.page-tete { display: flex; justify-content: space-between; align-items: end; }
+.corps { display: grid; grid-template-columns: 1fr 360px; gap: 40px; padding-top: 32px; }
+.barre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; gap: 16px; }
+.barre .puces { flex-wrap: nowrap; gap: 6px; }
+.barre .puce { height: 36px; font-size: 13.5px; padding: 0 14px; white-space: nowrap; }
+.barre > span { white-space: nowrap; }
+.fil { display: grid; gap: 14px; }
+.sujet { border-radius: 20px; background: var(--nuit-2); padding: 22px 24px; display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; box-shadow: var(--ombre); }
+.av { width: 48px; height: 48px; border-radius: 50%; background: var(--accent) center / cover; color: var(--accent-encre); display: grid; place-items: center; font: 600 17px/1 "Montserrat"; }
+.sujet .meta { font-size: 13.5px; color: var(--encre-3); }
+.sujet .meta b { color: var(--encre); font-weight: 600; }
+.sujet h3 { margin-top: 6px; font: 500 23px/1.2 "Montserrat"; }
+.sujet p { margin-top: 6px; color: var(--encre-2); font-size: 15px; max-width: 640px; }
+.sujet .bas { display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13.5px; color: var(--encre-3); }
+.sujet .bas span { display: inline-flex; align-items: center; gap: 6px; }
+.sujet .bas svg.i { width: 16px; height: 16px; }
+.sujet .bas a { margin-left: auto; color: var(--accent); font-weight: 600; font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+.cat { align-self: start; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; color: var(--encre-2); background: var(--nuit-3); }
+.cat.collab { background: var(--accent-doux); color: var(--accent); border-color: transparent; }
+.sujet .photos { display: flex; gap: 8px; margin-top: 14px; }
+.sujet .photos span { width: 120px; height: 84px; border-radius: 12px; background: center / cover; }
+.cote { display: grid; gap: 16px; align-content: start; }
+.encart { border-radius: 20px; background: var(--nuit-2); padding: 22px; box-shadow: var(--ombre); }
+.encart h3 { font: 500 21px/1.2 "Montserrat"; }
+.encart p { margin-top: 8px; font-size: 14.5px; color: var(--encre-2); }
+.encart.vert { background: var(--vert); border-color: transparent; }
+.encart.vert .btn { margin-top: 18px; width: 100%; justify-content: center; }
+.liste { margin-top: 14px; display: grid; gap: 12px; }
+.liste div { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+.liste .av { width: 34px; height: 34px; font-size: 13px; }
+.liste small { display: block; font-size: 12.5px; color: var(--encre-3); }
+.liste .n { margin-left: auto; font: 500 17px/1 "Montserrat"; color: var(--accent); }
+.regles { margin-top: 12px; display: grid; gap: 10px; }
+.regles div { display: flex; gap: 8px; font-size: 14px; color: var(--encre-2); }
+.regles svg.i { width: 17px; height: 17px; color: var(--accent); margin-top: 2px; }
+.sujet h3 { margin-top: 6px; font: 600 21px/1.3 "Montserrat"; }
+.sujet .meta b { color: var(--encre); font-weight: 600; }
+.sujet .photos { display: flex; gap: 8px; margin-top: 14px; }
+.sujet .photos a { width: 120px; height: 84px; border-radius: 12px; background: center / cover; }
+.cat.devis { background: var(--accent); color: var(--accent-encre); }
+.offre { margin-top: 16px; display: grid; grid-template-columns: auto auto 1fr; gap: 14px 32px; align-items: center; background: var(--nuit); border-radius: 16px; padding: 14px 16px; }
+.offre small { display: block; font-size: 12px; color: var(--encre-3); }
+.offre b { font: 600 22px/1.2 "Montserrat"; color: var(--accent); }
+.offre span { font-size: 14.5px; }
+.offre .boutons { grid-column: 1 / -1; display: flex; gap: 8px; }
+.offre b { white-space: nowrap; }
+.cat { white-space: nowrap; }
+.offre .btn { height: 42px; font-size: 14px; padding: 0 18px; }
+.reactions { display: flex; gap: 6px; margin-top: 14px; }
+.reactions .r { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--encre-2); transition: background-color .2s, color .2s, transform .15s; }
+.reactions .r:hover { background: var(--nuit-3); color: var(--encre); }
+.reactions .r:active { transform: scale(.94); }
+.reactions .r svg.i { width: 17px; height: 17px; }
+.reactions .aime { color: #C2413A; }
+.reactions .aime svg.i { fill: #C2413A; stroke: #C2413A; }
+.reactions .contact { margin-left: auto; color: var(--accent); }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="communaute" init="LV" qui="Lalao V." role="Artiste"></x-partage>
+<div class="cadre">
+  <section class="page-tete">
+    <div>
+      <span class="surtitre">Communauté</span>
+      <h1 style="margin-top:12px">Communauté<br><em>&amp; entraide</em></h1>
+      <p>Les demandes de devis des clients, et les échanges entre artistes : collaborations, bons plans matériel, conseils de prix.</p>
+    </div>
+    <a class="btn btn-accent" href="#discussion"><svg class="i"><use href="#i-bulle"/></svg>Lancer une discussion</a>
+  </section>
+
+  <div class="corps">
+    <div>
+      <div class="barre">
+        <div class="puces"><span class="puce on">Tous</span><span class="puce">Demandes de devis</span><span class="puce">Collaboration</span><span class="puce">Matériel</span><span class="puce">Tarifs</span><span class="puce">Autre</span></div>
+        <span style="font-size:14px;color:var(--encre-3)">Trier par : <b style="color:var(--encre)">Plus récents</b></span>
+      </div>
+      <div class="fil">
+        <article class="sujet devis">
+          <span class="av">RA</span>
+          <div>
+            <div class="meta"><b>Rina A.</b> · Antananarivo · il y a 40 min</div>
+            <h3>Portrait de famille sur toile, 5 personnes</h3>
+            <p>Pour l'anniversaire de mes parents. À partir de 2 photos, format 60 × 80 cm, peinture à l'huile ou acrylique. Avant le 28 décembre.</p>
+            <div class="offre"><div><small>Prix souhaité</small><b>250 000 Ar</b></div><div><small>Catégorie</small><span>Portrait</span></div><div><small>Remise</small><span>Main propre, Tana</span></div>
+              <div class="boutons"><a class="btn btn-accent" href="5-Messagerie.html?toast=Offre+confirmée+:+Rina+est+prévenue">Confirmer l'offre</a><a class="btn btn-ligne" href="5-Messagerie.html">Contacter</a></div></div>
+            <div class="reactions"><a class="r aime" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>7</a><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>3 commentaires</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter par message</a></div>
+          </div>
+          <span class="cat devis">Demande de devis</span>
+        </article>
+        <article class="sujet">
+          <span class="av">ML</span>
+          <div>
+            <div class="meta"><b>Miharintsoa Lucas</b> · Antananarivo · il y a 2 h</div>
+            <h3>Tableaux en toile</h3>
+            <p>Je cherche 2 personnes pour une commande de tableaux en toile.</p>
+            <div class="reactions"><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>12</a><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>5 commentaires</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter par message</a></div>
+          </div>
+          <span class="cat">Collaboration</span>
+        </article>
+        <article class="sujet devis">
+          <span class="av">EA</span>
+          <div>
+            <div class="meta"><b>EPP Ambohipo</b> · Antananarivo · il y a 3 h</div>
+            <h3>Fresque pour la cour d'une école primaire</h3>
+            <p>Mur de 12 m², thème : les animaux de Madagascar. Peinture fournie par l'école. Travail possible le samedi seulement.</p>
+            <div class="offre"><div><small>Prix souhaité</small><b>400 000 Ar</b></div><div><small>Catégorie</small><span>Peinture murale</span></div><div><small>Quand</small><span>En janvier</span></div>
+              <div class="boutons"><a class="btn btn-accent" href="5-Messagerie.html?toast=Offre+confirmée+:+l'école+est+prévenue">Confirmer l'offre</a><a class="btn btn-ligne" href="5-Messagerie.html">Contacter</a></div></div>
+            <div class="reactions"><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>15</a><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>6 commentaires</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter par message</a></div>
+          </div>
+          <span class="cat devis">Demande de devis</span>
+        </article>
+        <article class="sujet">
+          <span class="av" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span>
+          <div>
+            <div class="meta"><b>Fanja Rakoto</b> · Antananarivo · il y a 3 jours</div>
+            <h3>Combien demandez-vous pour une fresque de 6 m² ?</h3>
+            <p>Un restaurant me demande un devis. Mur intérieur, peinture acrylique, je fournis le matériel. Je ne sais pas où me placer.</p>
+            <div class="photos"><a href="9-Discussion.html" style="background-image:url('../images/fondation-textile.jpg')"></a><a href="9-Discussion.html" style="background-image:url('../images/fondation-mosaique.jpg')"></a></div>
+            <div class="reactions"><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>21</a><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>12 commentaires</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter par message</a></div>
+          </div>
+          <span class="cat">Tarifs</span>
+        </article>
+        <article class="sujet">
+          <span class="av" style="background-image:url('../images/potiere.jpg');background-position:60% 25%;background-size:280%"></span>
+          <div>
+            <div class="meta"><b>Lalao V.</b> · Ambalavao · hier</div>
+            <h3>Argile de bonne qualité près de Fianarantsoa ?</h3>
+            <p>Mon fournisseur habituel a arrêté. Quelqu'un connaît un bon endroit, avec des prix corrects pour 50 kg ?</p>
+            <div class="reactions"><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-coeur"/></svg>4</a><a class="r" href="9-Discussion.html"><svg class="i"><use href="#i-bulle"/></svg>8 commentaires</a><a class="r contact" href="5-Messagerie.html"><svg class="i"><use href="#i-envoi"/></svg>Contacter par message</a></div>
+          </div>
+          <span class="cat">Matériel</span>
+        </article>
+      </div>
+    </div>
+
+    <aside class="cote">
+      <div class="encart vert">
+        <h3>Une question, une idée ?</h3>
+        <p>Demandez conseil sur vos prix, cherchez un partenaire pour une grosse commande, partagez un bon fournisseur.</p>
+        <a class="btn btn-accent" href="#discussion"><svg class="i"><use href="#i-bulle"/></svg>Lancer une discussion</a>
+      </div>
+      <div class="encart">
+        <h3>Les plus actifs ce mois-ci</h3>
+        <div class="liste">
+          <div><span class="av" style="background-image:url('../images/peintre-chevalet.jpg');background-position:75% 25%;background-size:300%"></span><span>Fanja Rakoto<small>Peinture murale</small></span><span class="n">14</span></div>
+          <div><span class="av">ML</span><span>Miharintsoa Lucas<small>Portrait</small></span><span class="n">9</span></div>
+          <div><span class="av" style="background-image:url('../images/potiere.jpg');background-position:60% 25%;background-size:280%"></span><span>Lalao V.<small>Poterie &amp; vase</small></span><span class="n">6</span></div>
+        </div>
+      </div>
+      <div class="encart">
+        <h3>Règles de la communauté</h3>
+        <div class="regles">
+          <div><svg class="i"><use href="#i-coche"/></svg>Restez bienveillant, même en désaccord.</div>
+          <div><svg class="i"><use href="#i-coche"/></svg>Pas de vente ici : les œuvres se publient dans Découvrir.</div>
+          <div><svg class="i"><use href="#i-coche"/></svg>Partagez vos prix réels, ça aide tout le monde.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" class="app">
+<head>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/app.css">
+<title>App · 7 · Publier une demande</title>
+<style>.prog { margin: 4px 20px 4px; height: 5px; border-radius: 999px; background: var(--nuit-3); }
+.prog i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.q { margin-top: 16px; font: 600 24px/1.2 "Montserrat"; letter-spacing: -.02em; }</style>
+</head>
+<body>
+<div class="app-ecran">
+
+<div class="defile" style="padding-bottom:120px">
+  <x-partage nom="statut" ton=""></x-partage>
+  <div class="barre-app"><a class="rond-app" href="app-06-Demandes.html"><svg class="i"><use href="#i-croix"/></svg></a><span class="titre-court">Nouvelle demande</span><span style="width:42px"></span></div>
+  <div class="prog"><i style="width:50%"></i></div>
+  <div style="padding:0 20px">
+    <h2 class="q">Quel est votre projet ?</h2>
+    <div class="champ-app"><label>Titre</label><div class="v"><b>Portrait de famille sur toile</b></div></div>
+    <div class="champ-app"><label>Catégorie</label></div>
+  </div>
+  <div class="ruban"><span class="puce cat"><svg class="i"><use href="#c-toutes"/></svg>Tout</span><span class="puce cat on"><svg class="i"><use href="#c-portrait"/></svg>Portrait</span><span class="puce cat"><svg class="i"><use href="#c-toile"/></svg>Peinture</span><span class="puce cat"><svg class="i"><use href="#c-murale"/></svg>Fresque</span><span class="puce cat"><svg class="i"><use href="#c-raphia"/></svg>Raphia</span><span class="puce cat"><svg class="i"><use href="#c-poterie"/></svg>Poterie</span><span class="puce cat"><svg class="i"><use href="#c-sculpture"/></svg>Sculpture</span><span class="puce cat"><svg class="i"><use href="#c-dessin"/></svg>Dessin</span><span class="puce cat"><svg class="i"><use href="#c-bd"/></svg>BD</span><span class="puce cat"><svg class="i"><use href="#c-photo"/></svg>Photo</span></div>
+  <div style="padding:0 20px">
+    <div class="champ-app" style="margin-top:4px"><label>Description</label><div class="v haut">5 personnes, à partir de 2 photos, format 60 × 80 cm, acrylique.</div></div>
+    <div class="champ-app"><label>Prix souhaité</label><div class="v"><b style="font:700 20px/1 Montserrat;color:var(--accent)">250 000</b><small>Ar</small></div></div>
+    <div class="champ-app"><label>Pour quand ?</label><div class="v"><b>Avant le 28 décembre</b><svg class="i"><use href="#i-suite"/></svg></div></div>
+  </div>
+</div>
+<div class="action-bas"><a class="btn btn-accent" href="app-10-Communaute.html?toast=Demande+publiée+dans+la+Communauté"><svg class="i"><use href="#i-envoi"/></svg>Publier la demande</a></div>
+
+</div>
+</body>
+</html>

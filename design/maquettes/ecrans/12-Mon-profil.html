@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>12 · Mon profil (informations et réseaux)</title>
+<style>
+.page-tete { display: flex; justify-content: space-between; align-items: end; }
+.corps { display: grid; grid-template-columns: 300px 1fr; gap: 56px; padding: 36px 0 24px; }
+.menu { display: grid; gap: 4px; align-content: start; }
+.menu a { padding: 12px 16px; border-radius: 14px; font-size: 15px; color: var(--encre-2); transition: background-color .2s; }
+.menu a:hover { background: var(--nuit-3); }
+.menu a.on { background: var(--nuit-2); color: var(--encre); font-weight: 600; }
+.bloc { background: var(--nuit-2); border-radius: 22px; padding: 28px; margin-bottom: 18px; }
+.bloc h2 { font: 600 20px/1.2 "Montserrat"; }
+.bloc > p { margin-top: 6px; font-size: 14.5px; color: var(--encre-3); }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.grille .plein { grid-column: span 2; }
+.bloc .champ { background: var(--nuit); }
+.photo { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.photo .av { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; font: 600 28px/1 "Montserrat"; }
+.zone { min-height: 96px; border-radius: 14px; background: var(--nuit); padding: 14px 16px; font-size: 15px; line-height: 1.55; }
+.reseau { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; }
+.reseau .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit); }
+.reseau .ic svg.i { width: 22px; height: 22px; stroke-width: 1.7; }
+.reseau .champ { height: 48px; }
+.vis { font-size: 13px; color: var(--encre-3); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.vis i { width: 34px; height: 20px; border-radius: 999px; background: var(--accent); position: relative; }
+.vis i::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-encre); }
+.vis.off i { background: var(--trait-fort); }
+.vis.off i::after { right: auto; left: 2px; background: #fff; }
+.ajout-lien { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+.ajout-lien svg.i { width: 17px; height: 17px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; }
+</style>
+</head>
+<body>
+<x-partage nom="entete-connecte" actif="" init="ML" qui="Miharintsoa" role="Artiste"></x-partage>
+<div class="cadre">
+  <section class="page-tete">
+    <div><h1>Mon <em>profil</em></h1><p>Ce que les clients voient sur votre fiche, et comment ils peuvent vous joindre.</p></div>
+    <a class="btn btn-ligne" href="7-Fiche-artiste.html"><svg class="i"><use href="#i-oeil"/></svg>Voir ma fiche publique</a>
+  </section>
+  <div class="corps">
+    <nav class="menu" style="all:unset;display:grid;gap:4px;align-content:start">
+      <a class="on" href="12-Mon-profil.html">Informations et contacts</a>
+      <a href="7-Fiche-artiste.html">Mes œuvres</a>
+      <a href="3-Demandes.html">Demandes de devis</a>
+      <a href="5-Messagerie.html">Messages</a>
+      <a href="1-Accueil.html?toast=Vous+êtes+déconnecté">Se déconnecter</a>
+    </nav>
+    <div>
+      <section class="bloc">
+        <h2>Informations personnelles</h2>
+        <div class="photo"><span class="av">ML</span><a class="btn btn-ligne" href="12-Mon-profil.html" style="height:44px;font-size:14px">Changer la photo</a></div>
+        <div class="grille">
+          <div><span class="etiquette">Prénom et nom</span><div class="champ"><b>Miharintsoa Lucas</b></div></div>
+          <div><span class="etiquette">Ville</span><div class="champ"><b>Antananarivo</b></div></div>
+          <div class="plein"><span class="etiquette">Présentation</span><div class="zone">Peintre portraitiste depuis 5 ans. Je peins vos proches à partir de photos, sur toile, à l'acrylique ou à l'huile.</div></div>
+          <div class="plein"><span class="etiquette">Mes catégories d'art</span><div class="puces"><x-partage nom="categories" c1="" c2=" on"></x-partage></div></div>
+        </div>
+      </section>
+      <section class="bloc">
+        <h2>Contacts et réseaux</h2>
+        <p>Affichés sur votre fiche si vous les rendez visibles. La messagerie Talentako reste toujours disponible.</p>
+        <div class="grille" style="grid-template-columns:1fr">
+          <div class="reseau"><span class="ic" style="color:#25A35A"><svg class="i"><use href="#r-whatsapp"/></svg></span><div class="champ"><b>+261 34 12 345 67</b></div><span class="vis"><i></i>Visible</span></div>
+          <div class="reseau"><span class="ic" style="color:#56605A"><svg class="i"><use href="#r-mail"/></svg></span><div class="champ"><b>miharintsoa.lucas@gmail.com</b></div><span class="vis"><i></i>Visible</span></div>
+          <div class="reseau"><span class="ic" style="color:#1877F2"><svg class="i"><use href="#r-facebook"/></svg></span><div class="champ"><b>facebook.com/miharintsoa.art</b></div><span class="vis"><i></i>Visible</span></div>
+          <div class="reseau"><span class="ic" style="color:#C13584"><svg class="i"><use href="#r-instagram"/></svg></span><div class="champ"><b>@miharintsoa.portraits</b></div><span class="vis"><i></i>Visible</span></div>
+          <div class="reseau"><span class="ic" style="color:#121815"><svg class="i"><use href="#r-tiktok"/></svg></span><div class="champ">Lien TikTok (facultatif)</div><span class="vis off"><i></i>Masqué</span></div>
+          <div class="reseau"><span class="ic" style="color:#034231"><svg class="i"><use href="#r-lien"/></svg></span><div class="champ"><b>behance.net/miharintsoa</b></div><span class="vis"><i></i>Visible</span></div>
+        </div>
+        <a class="ajout-lien" href="12-Mon-profil.html"><svg class="i"><use href="#i-plus"/></svg>Insérer un autre lien (portfolio, site, YouTube…)</a>
+      </section>
+      <div class="actions"><a class="btn btn-ligne" href="7-Fiche-artiste.html">Annuler</a><a class="btn btn-accent" href="7-Fiche-artiste.html?toast=Profil+enregistré">Enregistrer</a></div>
+    </div>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

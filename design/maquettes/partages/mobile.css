@@ -1,0 +1,280 @@
+/* Talentako sur mobile (≤ 700 px, maquettes à 390 px de large).
+   Mêmes fichiers que l'ordinateur : ces règles réorganisent la page. Préfixe « html » pour passer devant les styles des écrans.
+   En haut : logo, cloche, avatar. En bas : barre d'onglets (Découvrir, Artistes, Devis, Communauté, Messages ou Connexion).
+   Marges de 20 px, une colonne, cibles tactiles de 44 px minimum, texte de base 15 px. */
+.onglets-mobile { display: none; }
+
+@media (max-width: 700px) {
+  html body { padding-bottom: 96px; }
+  html .cadre { padding: 0 20px; }
+
+  /* ── En-tête ── */
+  html header { height: 64px; padding: 0 16px; gap: 10px; }
+  html header > nav { display: none; }
+  html .logo small { display: none; }
+  html .logo .m { width: 36px; height: 36px; }
+  html .logo b { font-size: 26px !important; }
+  html header .connexion { margin-left: auto; margin-right: 0; font-size: 14px; }
+  html header .btn { height: 40px; padding: 0 14px; font-size: 13.5px; }
+  html header .btn svg.i { width: 16px; height: 16px; }
+  html header > .btn-accent[href="#publier"] { display: none; }
+  html header .ic-entete { width: 40px; height: 40px; margin-right: 0; }
+  html header .ic-entete:first-of-type { margin-left: auto; }
+  html header .ic-entete[data-p="messages"] { display: grid; }
+  html header .moi { display: none !important; }
+  html header .moi > span:not(.avatar), html header .moi .fleche-bas { display: none; }
+  html header .moi { padding: 0; }
+  html header .moi .avatar { width: 38px; height: 38px; font-size: 14px; }
+
+  /* ── Barre d'onglets du bas ── */
+  html .onglets-mobile { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; z-index: 45; left: 12px; right: 12px; bottom: 14px; height: 68px; padding: 7px; border-radius: 26px; background: var(--nuit-2); }
+  html .onglets-mobile a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; white-space: nowrap; font-size: 10.5px; letter-spacing: -.01em; font-weight: 600; color: var(--encre-3); border-radius: 14px; transition: color .2s, background-color .2s; }
+  html .onglets-mobile a svg.i { width: 23px; height: 23px; }
+  html .onglets-mobile[data-actif="decouvrir"] a[data-p="decouvrir"], html .onglets-mobile[data-actif="artistes"] a[data-p="artistes"],
+  html .onglets-mobile[data-actif="tarifs"] a[data-p="tarifs"], html .onglets-mobile[data-actif="communaute"] a[data-p="communaute"],
+  html .onglets-mobile[data-actif="messages"] a[data-p="messages"] { color: var(--accent); background: var(--nuit-3); }
+  [data-theme="sombre"] .onglets-mobile { background: #0A221A; }
+
+  /* ── Titres de page ── */
+  html .page-tete { padding: 26px 0 22px; display: block; }
+  html .page-tete h1 { font-size: 36px !important; line-height: 1.08; }
+  html .page-tete p { font-size: 15.5px; }
+  html .page-tete > .btn, html .page-tete > a.btn { margin-top: 18px; width: 100%; justify-content: center; }
+  html h2.grand { font-size: 34px; }
+  html .retour { margin-top: 18px; }
+
+  /* ── Grilles : une colonne ── */
+  html .corps, html .profil, html .oeuvre, html .avis, html .devis, html .faq, html .invite, html .entete-page, html .reperes, html .rencontre, html section.une, html .trio, html .quatre, html .galerie, html .grille, html .mos, html .rang, html .dem, html .chiffres-2 { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
+  html .autres { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+  html .corps { padding-top: 18px; }
+
+  /* ── Formulaires ── */
+  html .form { grid-template-columns: 1fr !important; padding: 0; }
+  html .form .plein, html .form .envoi, html .form .repere, html .form .partie { grid-column: auto; }
+  html .champ { height: 50px; }
+  html .choix2 { flex-direction: column; }
+  html .choix2 span { height: 46px; flex: none; }
+  html .budget2 { grid-template-columns: 1fr; }
+
+  /* ── Pied de page ── */
+  html footer { flex-direction: column; gap: 14px; padding: 28px 20px 24px; text-align: left; }
+  html footer nav { flex-wrap: wrap; gap: 14px 20px; }
+
+  /* ── Fenêtres au centre : en feuille qui monte du bas ── */
+  html .modale { align-items: flex-end; }
+  html .boite { width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 26px 26px 0 0; grid-template-columns: 1fr; }
+  html .boite .photos { display: none; }
+  html .boite .form { padding: 22px 20px 30px; }
+  html .boite .deux { grid-template-columns: 1fr; }
+  html .boite .actions { flex-wrap: wrap; }
+  html .boite .actions .vis-note { width: 100%; }
+  html .boite .actions .btn { flex: 1; justify-content: center; }
+  html .panneau-notifs, html .menu-moi { left: 12px; right: 12px; width: auto; top: 72px; }
+
+  /* ── Pages à hauteur fixe sur ordinateur (messagerie, connexion…) : elles s'allongent ── */
+  html, html body { height: auto !important; min-height: 100%; overflow-x: hidden !important; overflow-y: visible !important; }
+  html p, html .bio, html .sujet p, html .dem p, html .une p, html .rencontre p, html .hero p, html .invite p, html .envoi p { max-width: 100% !important; width: auto !important; }
+
+  /* ── Accueil (vitrine) ── */
+  html .hero { height: 680px; }
+  html .hero-texte { margin-top: 56px; padding: 0 20px; }
+  html .hero h1 { font-size: 44px !important; line-height: 1.04; }
+  html .hero p { font-size: 15.5px; margin-top: 18px; }
+  html .hero .actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 26px; }
+  html .hero .actions .btn { height: 54px !important; justify-content: center; font-size: 15.5px !important; }
+  html section.une { margin-top: -40px; height: auto; display: flex; flex-direction: column-reverse; }
+  html section.une .ph { height: 230px; }
+  html section.une .txt { padding: 24px 22px; }
+  html section.une h2 { font-size: 27px !important; }
+  html section.une .qui { flex-wrap: wrap; }
+  html .rencontre { padding-top: 70px; gap: 34px; }
+  html .rencontre .ph { height: 300px; }
+  html .rencontre .badge { right: 14px; bottom: -24px; width: 140px; padding: 16px; }
+  html .rencontre .badge b { font-size: 38px; }
+  html .moment, html .services { padding-top: 80px; }
+  html .moment > p, html .services > p { width: auto; font-size: 15.5px; }
+  html .trio { margin-top: 30px; gap: 16px; }
+  html .carte, html .carte.milieu { height: 360px; margin-top: 0; }
+  html .carte.milieu { margin-bottom: 52px; }
+  html .bande { margin-top: 70px; }
+  html .reperes { margin-top: 70px; padding: 34px 0; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html .reperes h2 { grid-column: 1 / -1; font-size: 28px; }
+  html .reperes b { font-size: 30px; }
+
+  /* ── Artistes ── */
+  html .filtres { flex-wrap: wrap; gap: 8px; padding: 18px 0; }
+  html .filtres .champ.recherche { width: 100%; }
+  html .filtres .champ.sel { width: auto; flex: 1; }
+  html .bascule { margin-left: 0; width: 100%; justify-content: space-between; }
+  html .compte { font-size: 13.5px; }
+  html .fiche .qui { flex-wrap: wrap; }
+  html .fiche .qui .dispo { margin-left: 0; }
+  html .fiche .oeuvres { height: 200px; }
+  html .invite .ph { height: 200px; }
+  html .invite .txt { padding: 28px 22px; }
+  html .invite h2 { font-size: 28px; }
+  html .rangee-cat .suite-cat { display: none; }
+  html .tuiles-cat a { width: 92px; height: 82px; }
+
+  /* ── Fiche artiste, œuvre, commande ── */
+  html .qui { flex-wrap: wrap; gap: 16px; }
+  html .qui .av { width: 80px; height: 80px; }
+  html .qui h1 { font-size: 34px !important; }
+  html .qui .meta { flex-wrap: wrap; gap: 8px; }
+  html .contacts { flex-wrap: wrap; }
+  html .oeuvre .ph, html .galerie .ph { height: 300px; }
+  html .grande { height: 420px; }
+  html .infos h1 { font-size: 32px !important; }
+  html .infos .prix { font-size: 32px; }
+  html .autres .ph { height: 180px; }
+  html .recap { order: -1; }
+  html .recap .ph { height: 180px; }
+  html .choix.trois { grid-template-columns: 1fr !important; }
+  html .choix { grid-template-columns: 1fr !important; }
+  html .champs { grid-template-columns: 1fr !important; }
+  html .champs .plein { grid-column: auto; }
+  html .conf { width: auto; margin: 40px 20px 0; }
+  html .conf h1 { font-size: 34px; }
+  html .conf .carte { flex-wrap: wrap; }
+  html .conf .actions { flex-direction: column; }
+  html .conf .actions .btn { justify-content: center; }
+
+  /* ── Demandes de devis ── */
+  html .filtres-d, html aside.filtres { order: 2; }
+  html .dem { padding: 20px; }
+  html .dem .droite { border-left: 0; padding-left: 0; border-top: 1px solid var(--trait); padding-top: 16px; }
+  html .dem h2 { font-size: 21px; }
+  html .barre { flex-wrap: wrap; gap: 10px; }
+  html .barre .actifs { flex-wrap: wrap; }
+  html .bandeau { flex-wrap: wrap; }
+  html .bandeau .btn { flex: 1; justify-content: center; }
+  html .alerte, html .encart { margin-top: 0; }
+
+  /* ── Communauté, discussion ── */
+  html .barre .puces { overflow-x: auto; flex-wrap: nowrap; width: 100%; scrollbar-width: none; }
+  html .sujet { grid-template-columns: 40px minmax(0, 1fr) !important; padding: 18px; }
+  html .sujet > .cat { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+  html .sujet > div { grid-column: 1 / -1; grid-row: 2; }
+  html .sujet > .av { grid-row: 1; }
+  html .sujet .av { width: 40px; height: 40px; font-size: 14px; }
+  html .offre { grid-template-columns: 1fr 1fr !important; gap: 12px; }
+  html .offre .boutons .btn { flex: 1; justify-content: center; }
+  html .reactions { flex-wrap: wrap; }
+  html .reactions .contact { margin-left: 0; }
+  html .cote { order: 3; }
+  html .sujet h1 { font-size: 27px !important; }
+  html .sujet .photos span, html .sujet .photos a { width: 48%; height: 110px; }
+
+  /* ── Mon profil ── */
+  html .menu { display: flex !important; overflow-x: auto; gap: 6px !important; }
+  html .menu a { white-space: nowrap; }
+  html .bloc { padding: 20px; }
+  html .grille { grid-template-columns: 1fr !important; }
+  html .reseau { grid-template-columns: 40px minmax(0, 1fr) !important; }
+  html .reseau .vis { grid-column: 2; }
+
+  /* ── Messagerie : sur mobile, une colonne à la fois (liste, ou conversation) ── */
+  html .app { grid-template-columns: minmax(0, 1fr) !important; height: auto !important; }
+  html .app > .cote { display: none; }
+  html:not([data-vue="liste"]) .app > .convs { display: none; }
+  html[data-vue="liste"] .app > .fil { display: none; }
+  html .convs { border-right: 0; }
+  html .conv span { max-width: 210px; }
+  html .fil .tete { padding: 12px 16px; flex-wrap: wrap; }
+  html .fil .tete .btn { display: none; }
+  html .epingle { margin: 12px 16px 0; flex-wrap: wrap; }
+  html .epingle .bud { margin-left: 0; }
+  html .msgs { padding: 16px; }
+  html .m, html .prop, html .carte-chat { max-width: 92%; }
+  html .carte-chat .btns { flex-direction: column; }
+  html .carte-chat .btns .btn { justify-content: center; }
+  html .saisie { margin: 0 12px 12px; position: sticky; bottom: 84px; }
+  html .prop .actions { flex-direction: column; }
+  html .prop .actions .btn { justify-content: center; }
+
+  /* ── Connexion et inscription : la photo devient un bandeau ── */
+  html .ecran { grid-template-columns: 1fr !important; height: auto !important; min-height: 0 !important; }
+  html .ecran .photo { height: 200px; }
+  html .ecran .photo .legende, html .ecran .photo p { display: none; }
+  html .ecran .form { padding: 26px 20px 40px !important; justify-content: flex-start; }
+  html .ecran .form h1 { font-size: 34px !important; }
+  html .choix-role a { padding: 18px; }
+  html body:has(.ecran) { padding-bottom: 0; }
+
+  /* ── Messages flottants au-dessus de la barre d'onglets ── */
+  html .toast { bottom: 96px; width: calc(100% - 32px); border-radius: 18px; }
+}
+@media (max-width: 700px) {
+  html .corps > *, html .form > *, html .etape { min-width: 0; }
+  html p, html .note { overflow-wrap: break-word; }
+  html .etapes { gap: 10px; margin-bottom: 22px; }
+  html .etapes span { font-size: 12.5px; }
+  html .ecran .form .btn { width: 100%; white-space: normal; text-align: center; height: auto; min-height: 52px; padding: 12px 18px; line-height: 1.25; }
+  html .ecran .photo .logo { left: 20px; top: 20px; }
+}
+
+@media (max-width: 700px) {
+  html .onglets-mobile a { border-radius: 20px; }
+  html .onglets-mobile .profil-onglet .avatar { width: 26px; height: 26px; font-size: 10.5px; }
+  html .onglets-mobile[data-actif="profil"] a[data-p="profil"] { color: var(--accent); background: var(--nuit-3); }
+  html header .ic-entete[data-p="messages"] { margin-right: 0; }
+  html .saisie { bottom: 96px; }
+}
+@media (max-width: 700px) {
+  /* Icônes du haut calées à droite (la cloche pousse le reste) */
+  html header .cloche { margin-left: auto; }
+  html header .ic-entete:first-of-type { margin-left: 0; }
+  /* Barre flottante : foncée pour se détacher du contenu, sans ombre ni contour */
+  html .onglets-mobile { background: #121815; }
+  [data-theme="sombre"] .onglets-mobile { background: #034231; }
+  html .onglets-mobile a { color: rgba(255, 255, 255, .62); }
+  html .onglets-mobile[data-actif="decouvrir"] a[data-p="decouvrir"], html .onglets-mobile[data-actif="artistes"] a[data-p="artistes"],
+  html .onglets-mobile[data-actif="tarifs"] a[data-p="tarifs"], html .onglets-mobile[data-actif="communaute"] a[data-p="communaute"],
+  html .onglets-mobile[data-actif="profil"] a[data-p="profil"] { color: #FFFFFF; background: rgba(255, 255, 255, .13); }
+  html .onglets-mobile .profil-onglet .avatar { background: #FFFFFF; color: #121815; }
+}
+
+@media (max-width: 700px) {
+  /* Pastille qui glisse entre les onglets du bas */
+  html .onglets-mobile { padding: 6px; }
+  html .onglets-mobile.avec-glisse a { background: transparent !important; position: relative; z-index: 1; transition: color 300ms ease; }
+  html .onglets-mobile.avec-glisse a.actif-m { color: #FFFFFF; }
+  html .onglets-mobile.avec-glisse a:not(.actif-m) { color: rgba(255, 255, 255, .62) !important; }
+  html .onglets-mobile .glisse-m { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 20px; background: rgba(255, 255, 255, .14); pointer-events: none;
+    transition: transform 420ms cubic-bezier(.2, .8, .2, 1), width 420ms cubic-bezier(.2, .8, .2, 1); }
+  html .onglets-mobile .glisse-m.sans { transition: none; }
+  html .onglets-mobile a { font-size: 10px; letter-spacing: -.02em; }
+  html .onglets-mobile a svg.i { transition: transform 300ms cubic-bezier(.2, .8, .2, 1); }
+  html .onglets-mobile a.actif-m svg.i { transform: translateY(-1px) scale(1.08); }
+}
+@media (max-width: 700px) {
+  /* Bandeau « réservé aux connectés » : texte sur toute la largeur, boutons dessous */
+  html .bandeau { flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 18px; }
+  html .bandeau > svg.i { flex: none; margin-top: 2px; }
+  html .bandeau p { flex: 1 1 calc(100% - 44px); min-width: 0; }
+  html .bandeau .btn { flex: 1 1 calc(50% - 6px); justify-content: center; white-space: nowrap; }
+  /* Règle générale : un élément de texte dans une rangée flexible ne descend jamais sous 60 % de la largeur */
+  html .invite .actions, html .alerte, html .encart { flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  /* Fondu sous la barre flottante : le contenu s'efface avant d'arriver derrière elle */
+  html body:has(.onglets-mobile)::after { content: ""; position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--fond-page) 0%, transparent) 0%, var(--fond-page) 62%); }
+}
+@media (max-width: 700px) {
+  /* L'onglet actif s'élargit pour que son libellé respire */
+  html .onglets-mobile { display: flex !important; gap: 2px; }
+  html .onglets-mobile > a { flex: 1 1 0; min-width: 0; transition: flex-grow 420ms cubic-bezier(.2, .8, .2, 1), color 300ms ease; }
+  html .onglets-mobile[data-actif="decouvrir"] > a[data-p="decouvrir"], html .onglets-mobile[data-actif="artistes"] > a[data-p="artistes"],
+  html .onglets-mobile[data-actif="tarifs"] > a[data-p="tarifs"], html .onglets-mobile[data-actif="communaute"] > a[data-p="communaute"],
+  html .onglets-mobile[data-actif="profil"] > a[data-p="profil"], html .onglets-mobile > a.actif-m { flex-grow: 1.55; }
+  html .onglets-mobile > a { font-size: 10.5px; letter-spacing: 0; }
+}
+@media (max-width: 700px) { html .onglets-mobile .profil-onglet .avatar { flex: none; width: 26px !important; height: 26px !important; border-radius: 50%; } }
+@media (max-width: 700px) {
+  /* Icônes seules, sans texte */
+  html .onglets-mobile { height: 62px; }
+  html .onglets-mobile > a { font-size: 0 !important; gap: 0; flex-grow: 1 !important; }
+  html .onglets-mobile > a svg.i { width: 24px; height: 24px; }
+  html .onglets-mobile .profil-onglet .avatar { font-size: 11px !important; width: 30px !important; height: 30px !important; }
+}

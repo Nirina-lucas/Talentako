@@ -1,0 +1,291 @@
+/* Découvrir et commander : liste des artistes, fiche artiste, fiche œuvre, commande (maquettes 2, 7, 8, 8b et app-02 à app-05).
+   Chaque page est rangée sous sa classe (.p-artistes, .p-artiste, .p-oeuvre, .p-commande) dans « :where() », qui ne compte pas
+   dans la priorité : les règles de mobile.css (html .qui…) passent donc toujours devant. */
+
+/* ── Communs ── */
+:where(.p-artiste, .p-oeuvre, .p-commande) .retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+:where(.p-artiste, .p-oeuvre, .p-commande) .retour svg.i { width: 17px; height: 17px; }
+:where(.p-artistes, .p-artiste, .p-oeuvre, .p-commande) form.en-ligne { display: contents; }
+:where(.p-artistes, .p-artiste, .p-oeuvre, .p-commande) button.btn { justify-content: center; }
+.rangee-cat button.suite-cat { border: 0; cursor: pointer; font: inherit; }
+.mobile-seul { display: none !important; }
+
+/* Barre d'action collée en bas (mobile, comme l'app) */
+.action-bas { display: none; }
+
+/* ══ 2 · Artistes ══ */
+:where(.p-artistes) .filtres { display: flex; align-items: center; gap: 12px; padding: 28px 0; }
+:where(.p-artistes) .filtres .champ.recherche { width: 520px; }
+:where(.p-artistes) .filtres .champ.recherche input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; color: var(--encre); }
+:where(.p-artistes) .filtres .champ.recherche input::placeholder { color: var(--encre-3); }
+:where(.p-artistes) .filtres .champ.recherche:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+:where(.p-artistes) .filtres .champ.sel { width: 210px; position: relative; padding: 0; }
+:where(.p-artistes) .filtres .champ.sel select { appearance: none; width: 100%; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--encre); padding: 0 40px 0 16px; cursor: pointer; }
+:where(.p-artistes) .filtres .champ.sel svg.i { position: absolute; right: 14px; width: 16px; pointer-events: none; color: var(--encre-3); }
+:where(.p-artistes) .filtres .btn { height: 50px; padding: 0 22px; }
+:where(.p-artistes) .bascule { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--encre-2); white-space: nowrap; }
+:where(.p-artistes) .bascule i { width: 42px; height: 24px; border-radius: 999px; background: var(--accent); position: relative; flex: none; }
+:where(.p-artistes) .bascule i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-encre); }
+:where(.p-artistes) .compte { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 4px 0 22px; font-size: 14.5px; color: var(--encre-3); }
+:where(.p-artistes) .compte b { color: var(--encre); font-weight: 600; }
+:where(.p-artistes) .compte a { color: var(--accent); font-weight: 600; }
+:where(.p-artistes) .compte .tri label { display: inline-flex; align-items: center; white-space: nowrap; }
+:where(.p-artistes) .compte .tri select { appearance: none; border: 0; outline: 0; background: none; font: inherit; font-weight: 600; color: var(--encre); cursor: pointer; padding: 4px 2px; }
+:where(.p-artistes) .compte .tri select:focus-visible { outline: 3px solid var(--accent); border-radius: 8px; }
+:where(.p-artistes) .grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+:where(.p-artistes) .fiche { border-radius: 20px; background: var(--nuit-2); overflow: hidden; display: flex; flex-direction: column; }
+:where(.p-artistes) .fiche .oeuvres { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 110px 110px; gap: 4px; height: 224px; }
+:where(.p-artistes) .fiche .oeuvres a { display: block; background: #222 center / cover; }
+:where(.p-artistes) .fiche .oeuvres a:first-child { grid-row: span 2; }
+:where(.p-artistes) .fiche .oeuvres.n1 { grid-template-columns: 1fr; }
+:where(.p-artistes) .fiche .oeuvres.n2 a:first-child { grid-row: auto; }
+:where(.p-artistes) .fiche .oeuvres.n2 { grid-template-rows: 220px; }
+:where(.p-artistes) .fiche .vide { height: 224px; display: grid; place-items: center; text-align: center; background: repeating-linear-gradient(135deg, var(--hachure) 0 12px, transparent 12px 24px); border-bottom: 1px solid var(--trait); color: var(--encre-3); font-size: 14.5px; padding: 0 40px; }
+:where(.p-artistes) .fiche .vide svg.i { width: 30px; height: 30px; display: block; margin: 0 auto 10px; color: var(--accent); stroke-width: 1.3; }
+:where(.p-artistes) .fiche .corps { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+:where(.p-artistes) .fiche .qui { display: flex; align-items: center; gap: 12px; }
+:where(.p-artistes) .fiche .qui > div { min-width: 0; }
+:where(.p-artistes) .fiche .qui b { display: block; font: 500 21px/1.15 "Montserrat"; }
+:where(.p-artistes) .fiche .qui > div > span { display: block; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-artistes) .fiche .qui .dispo { margin-left: auto; align-self: flex-start; }
+:where(.p-artistes) .fiche .qui > div > .ligne-note { display: flex; gap: 6px; align-items: center; margin: 3px 0 2px; }
+:where(.p-artistes) .fiche .disc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+:where(.p-artistes) .fiche .disc span { height: 28px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 13px; color: var(--encre-2); background: var(--nuit-3); white-space: nowrap; }
+:where(.p-artistes) .fiche .chiffres { display: grid; grid-template-columns: 1fr 1fr; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--trait); }
+:where(.p-artistes) .fiche .disc + .chiffres, :where(.p-artistes) .fiche .qui + .chiffres { margin-top: 18px; }
+:where(.p-artistes) .fiche .chiffres small { display: block; font-size: 12.5px; color: var(--encre-3); }
+:where(.p-artistes) .fiche .chiffres b { font: 500 20px/1.3 "Montserrat"; }
+:where(.p-artistes) .fiche .actions { display: flex; gap: 8px; margin-top: 18px; }
+:where(.p-artistes) .fiche .actions .btn { height: 44px; font-size: 14.5px; flex: 1; justify-content: center; padding: 0 16px; }
+:where(.p-artistes) .fiche .actions form { flex: 1; display: flex; }
+:where(.p-artistes) .fiche .actions form .btn { width: 100%; }
+:where(.p-artistes) .plus { display: flex; justify-content: center; margin-top: 40px; }
+:where(.p-artistes) .invite { margin-top: 72px; border-radius: 24px; background: var(--vert); display: grid; grid-template-columns: 1fr 420px; overflow: hidden; }
+:where(.p-artistes) .invite .txt { padding: 48px; }
+:where(.p-artistes) .invite h2 { font: 500 40px/1.1 "Montserrat"; }
+:where(.p-artistes) .invite p { margin-top: 12px; color: var(--encre-2); max-width: 520px; }
+:where(.p-artistes) .invite .btn { margin-top: 26px; }
+:where(.p-artistes) .invite .ph { background: url("/images/raphia-atelier.jpg") 40% center / cover; min-height: 280px; }
+:where(.p-artistes) .vide-etat .btn { margin-top: 18px; }
+
+/* Liste compacte façon app (mobile) */
+:where(.p-artistes) .liste-app { border-radius: 22px; background: var(--nuit-2); overflow: hidden; }
+:where(.p-artistes) .rangee { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--trait); }
+:where(.p-artistes) .rangee:last-child { border-bottom: 0; }
+:where(.p-artistes) .rangee .av-m { position: relative; flex: none; }
+:where(.p-artistes) .rangee .av-m.dispo-on::after { content: ""; position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #2E9E6B; border: 2px solid var(--nuit-2); }
+:where(.p-artistes) .rangee .txt { flex: 1; min-width: 0; }
+:where(.p-artistes) .rangee .txt b { display: block; font-size: 15px; font-weight: 600; }
+:where(.p-artistes) .rangee .txt > span { display: block; font-size: 13px; color: var(--encre-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.p-artistes) .rangee .droite-r { text-align: right; flex: none; }
+:where(.p-artistes) .rangee .droite-r b { display: block; font-size: 14px; color: var(--accent); }
+:where(.p-artistes) .rangee .droite-r small { font-size: 12px; color: var(--encre-3); }
+:where(.p-artistes) .mini-note { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--encre); }
+:where(.p-artistes) .mini-note svg { width: 13px; height: 13px; fill: #E3A51A; }
+:where(.p-artistes) .mini-note span { color: var(--encre-3); font-weight: 400; }
+
+/* ══ 7 · Fiche artiste ══ */
+:where(.p-artiste) .profil { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding: 28px 0 40px; }
+:where(.p-artiste) .couv { display: none; }
+:where(.p-artiste) .qui { display: flex; gap: 24px; align-items: center; }
+:where(.p-artiste) .qui .av { width: 112px; height: 112px; font-size: 38px; flex: none; }
+:where(.p-artiste) .qui h1 { font: 500 50px/1.05 "Montserrat"; letter-spacing: -.025em; }
+:where(.p-artiste) .qui .meta { margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 15px; color: var(--encre-2); }
+:where(.p-artiste) .bio { margin-top: 26px; font-size: 16.5px; line-height: 1.65; color: var(--encre-2); max-width: 680px; white-space: pre-line; }
+:where(.p-artiste) .disc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+:where(.p-artiste) .disc a { height: 34px; padding: 0 14px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; gap: 7px; font-size: 14px; white-space: nowrap; }
+:where(.p-artiste) .disc a svg.i { width: 17px; height: 17px; color: var(--accent); }
+:where(.p-artiste) .contacts { display: flex; gap: 8px; margin-top: 18px; }
+:where(.p-artiste) .contacts a { width: 44px; height: 44px; border-radius: 50%; background: var(--nuit-2); display: grid; place-items: center; transition: transform .15s, background-color .2s; }
+:where(.p-artiste) .contacts a svg.i { width: 22px; height: 22px; stroke-width: 1.7; }
+:where(.p-artiste) .contacts a:hover { transform: translateY(-2px); background: var(--nuit-3); }
+:where(.p-artiste) .cote { background: var(--nuit-2); border-radius: 24px; padding: 26px; align-self: start; }
+:where(.p-artiste) .cote .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+:where(.p-artiste) .cote small { display: block; font-size: 13px; color: var(--encre-3); }
+:where(.p-artiste) .cote b { font: 600 22px/1.3 "Montserrat"; }
+:where(.p-artiste) .cote .btn { width: 100%; justify-content: center; margin-top: 12px; }
+:where(.p-artiste) .cote .boutons { margin-top: 12px; }
+:where(.p-artiste) .cote .paie { margin-top: 18px; font-size: 13.5px; color: var(--encre-3); text-align: center; }
+:where(.p-artiste) h2.sec { font: 500 30px/1.1 "Montserrat"; letter-spacing: -.02em; margin: 24px 0 22px; display: flex; justify-content: space-between; align-items: baseline; }
+:where(.p-artiste) h2.sec span { font-size: 15px; color: var(--encre-3); font-weight: 500; letter-spacing: 0; }
+:where(.p-artiste) .galerie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+:where(.p-artiste) .galerie > a { display: block; }
+:where(.p-artiste) .galerie .ph { height: 380px; border-radius: 20px; background: var(--nuit-3) center / cover; }
+:where(.p-artiste) .galerie h3 { margin-top: 14px; font: 600 19px/1.3 "Montserrat"; }
+:where(.p-artiste) .galerie .l { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: 14.5px; color: var(--encre-2); }
+:where(.p-artiste) .galerie .l b { color: var(--accent); font-weight: 700; white-space: nowrap; }
+:where(.p-artiste) .galerie .vendue { color: var(--encre-3); white-space: nowrap; }
+:where(.p-artiste) .avis { margin-top: 56px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; padding-bottom: 24px; scroll-margin-top: 24px; }
+:where(.p-artiste) .avis h2 { font: 500 30px/1.1 "Montserrat"; letter-spacing: -.02em; }
+:where(.p-artiste) .avis h2 small { display: block; margin-top: 10px; font-size: 15px; color: var(--encre-3); font-weight: 500; letter-spacing: 0; }
+:where(.p-artiste) .av-l { display: grid; gap: 14px; }
+:where(.p-artiste) .av-l > div { background: var(--nuit-2); border-radius: 18px; padding: 18px 22px; }
+:where(.p-artiste) .av-l .tete-avis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+:where(.p-artiste) .av-l .tete-avis b { font-size: 15px; }
+:where(.p-artiste) .av-l .tete-avis > span { font-size: 13.5px; color: var(--encre-3); }
+:where(.p-artiste) .av-l .etoiles-l { color: #E3A51A; letter-spacing: 1px; }
+:where(.p-artiste) .av-l p { margin-top: 6px; font-size: 15px; color: var(--encre-2); white-space: pre-line; }
+:where(.p-artiste) .av-l .photo-avis { display: block; width: 120px; height: 90px; margin-top: 10px; border-radius: 12px; background: center / cover; }
+:where(.p-artiste) .tags-avis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+:where(.p-artiste) .tags-avis span { height: 28px; padding: 0 11px; border-radius: 999px; background: var(--nuit-3); display: inline-flex; align-items: center; font-size: 12.5px; color: var(--encre-2); white-space: nowrap; }
+:where(.p-artiste) .reponse { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--nuit-3); }
+:where(.p-artiste) .reponse b { font-size: 13.5px; }
+:where(.p-artiste) .reponse p { margin-top: 4px; font-size: 14px; }
+:where(.p-artiste) .repondre { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--accent); }
+:where(.p-artiste) .repondre svg.i { width: 16px; height: 16px; }
+:where(.p-artiste) .vide-etat .btn { margin-top: 16px; }
+
+/* ══ 8 · Fiche œuvre ══ */
+:where(.p-oeuvre) .oeuvre { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 56px; padding-top: 24px; }
+:where(.p-oeuvre) .grande { position: relative; height: 720px; border-radius: 24px; background: var(--nuit-3) center / cover; transition: background-image .3s; }
+:where(.p-oeuvre) .grande.vide-photo { display: grid; place-items: center; color: var(--encre-3); background: repeating-linear-gradient(135deg, var(--hachure) 0 12px, transparent 12px 24px), var(--nuit-2); }
+:where(.p-oeuvre) .grande .points { display: none; }
+:where(.p-oeuvre) .vignettes { display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+:where(.p-oeuvre) .vignettes button { flex: none; width: 110px; height: 84px; border: 0; border-radius: 12px; background: var(--nuit-3) center / cover; opacity: .6; cursor: pointer; transition: opacity .2s, transform .15s; }
+:where(.p-oeuvre) .vignettes button:hover { opacity: .85; }
+:where(.p-oeuvre) .vignettes button.on { opacity: 1; }
+:where(.p-oeuvre) .infos .cat { display: inline-flex; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--nuit-3); align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+:where(.p-oeuvre) .infos .cat svg.i { width: 17px; height: 17px; color: var(--accent); }
+:where(.p-oeuvre) .infos .haut-o { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+:where(.p-oeuvre) .jaime { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--nuit-2); color: var(--encre-2); font: 600 14px/1 "Montserrat"; cursor: pointer; transition: background-color .2s, color .2s, transform .15s; }
+:where(.p-oeuvre) .jaime svg.i { width: 18px; height: 18px; }
+:where(.p-oeuvre) .jaime:hover { background: var(--nuit-3); }
+:where(.p-oeuvre) .jaime:active { transform: scale(.95); }
+:where(.p-oeuvre) .jaime.on { color: #C0392B; }
+:where(.p-oeuvre) .jaime.on svg.i { fill: #C0392B; stroke: #C0392B; animation: pop var(--lent, 520ms) var(--sortie, ease); }
+:where(.p-oeuvre) .infos h1 { margin-top: 16px; font: 500 46px/1.08 "Montserrat"; letter-spacing: -.025em; }
+:where(.p-oeuvre) .infos .prix { margin-top: 18px; font: 600 40px/1 "Montserrat"; color: var(--accent); letter-spacing: -.02em; }
+:where(.p-oeuvre) .infos .prix small { font-size: 20px; }
+:where(.p-oeuvre) .infos .vendue-o { display: inline-flex; margin-left: 12px; vertical-align: middle; }
+:where(.p-oeuvre) .infos .desc { margin-top: 22px; font-size: 16px; line-height: 1.65; color: var(--encre-2); white-space: pre-line; }
+:where(.p-oeuvre) .carac { margin-top: 24px; display: grid; }
+:where(.p-oeuvre) .carac div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--trait); font-size: 15px; text-align: right; }
+:where(.p-oeuvre) .carac div span { color: var(--encre-3); text-align: left; }
+:where(.p-oeuvre) .infos .boutons { margin-top: 28px; display: grid; gap: 12px; }
+:where(.p-oeuvre) .infos .boutons .btn { width: 100%; justify-content: center; }
+:where(.p-oeuvre) .artiste { margin-top: 26px; display: flex; align-items: center; gap: 14px; background: var(--nuit-2); border-radius: 18px; padding: 16px 18px; }
+:where(.p-oeuvre) .artiste b { display: block; font-size: 16px; }
+:where(.p-oeuvre) .artiste small { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 3px; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-oeuvre) .artiste > a { margin-left: auto; font-size: 14.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+:where(.p-oeuvre) h2.sec { font: 500 28px/1.1 "Montserrat"; letter-spacing: -.02em; margin: 64px 0 22px; }
+:where(.p-oeuvre) .autres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+:where(.p-oeuvre) .autres > a { display: block; }
+:where(.p-oeuvre) .autres .ph { height: 260px; border-radius: 18px; background: var(--nuit-3) center / cover; }
+:where(.p-oeuvre) .autres h3 { margin-top: 12px; font: 600 17px/1.3 "Montserrat"; }
+:where(.p-oeuvre) .autres p { font-size: 14px; color: var(--encre-2); }
+:where(.p-oeuvre) .autres p b { color: var(--accent); }
+
+/* ══ 8b · Commande ══ */
+:where(.p-commande) .page-tete { padding-top: 16px; border: 0; padding-bottom: 8px; }
+:where(.p-commande) .corps { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; padding-top: 24px; }
+:where(.p-commande) .etape { margin-bottom: 34px; }
+:where(.p-commande) .etape h2 { display: flex; align-items: center; gap: 12px; font: 600 20px/1.2 "Montserrat"; margin-bottom: 16px; }
+:where(.p-commande) .etape h2 i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; font-style: normal; font-size: 14px; flex: none; }
+:where(.p-commande) .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+:where(.p-commande) .choix label { position: relative; display: flex; align-items: center; gap: 12px; border-radius: 16px; background: var(--nuit-2); padding: 16px 18px; cursor: pointer; transition: background-color var(--moyen, 360ms) var(--sortie, ease), color var(--moyen, 360ms), transform .15s; }
+:where(.p-commande) .choix label:active { transform: scale(.98); }
+:where(.p-commande) .choix input { position: absolute; opacity: 0; pointer-events: none; }
+:where(.p-commande) .choix label > svg.i { width: 22px; height: 22px; color: var(--accent); flex: none; }
+:where(.p-commande) .choix label > span { flex: 1; min-width: 0; }
+:where(.p-commande) .choix b { display: block; font-size: 15.5px; }
+:where(.p-commande) .choix small { display: block; margin-top: 4px; font-size: 13.5px; opacity: .75; }
+:where(.p-commande) .choix label:has(input:checked) { background: var(--accent); color: var(--accent-encre); }
+:where(.p-commande) .choix label:has(input:checked) > svg.i { color: var(--accent-encre); }
+:where(.p-commande) .choix label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+:where(.p-commande) .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+:where(.p-commande) .champs .plein { grid-column: span 2; }
+:where(.p-commande) .champs .champ { padding: 0 16px; }
+:where(.p-commande) .champs textarea.champ { padding: 14px 16px; }
+:where(.p-commande) .mention { margin-top: 12px; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-commande) .erreur-bloc { margin-top: 8px; padding: 14px 18px; border-radius: 14px; background: rgba(179, 38, 30, .08); color: #B3261E; font-size: 14.5px; }
+:where(.p-commande) .recap { background: var(--nuit-2); border-radius: 24px; padding: 24px; align-self: start; }
+:where(.p-commande) .recap .ph { display: block; height: 220px; border-radius: 16px; background: var(--nuit-3) center / cover; }
+:where(.p-commande) .recap h3 { margin-top: 16px; font: 600 20px/1.3 "Montserrat"; }
+:where(.p-commande) .recap .par { font-size: 14px; color: var(--encre-3); }
+:where(.p-commande) .lignes { margin-top: 18px; }
+:where(.p-commande) .lignes div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--trait); font-size: 15px; }
+:where(.p-commande) .lignes div span { color: var(--encre-2); }
+:where(.p-commande) .lignes .total { font-weight: 700; font-size: 17px; }
+:where(.p-commande) .lignes .total b { color: var(--accent); font-size: 22px; white-space: nowrap; }
+:where(.p-commande) .lignes .ligne-envoi { display: none; }
+:where(.p-commande):has(input[name="mode"][value="envoi"]:checked) .lignes .ligne-envoi { display: flex; }
+:where(.p-commande) .recap .btn { width: 100%; justify-content: center; margin-top: 20px; white-space: normal; text-align: center; line-height: 1.25; }
+:where(.p-commande) .recap .ap { margin-top: 14px; font-size: 13.5px; color: var(--encre-3); line-height: 1.5; }
+
+/* ══ Mobile : logique d'app (listes compactes, écrans de détail avec action collée en bas) ══ */
+@media (max-width: 700px) {
+  .mobile-seul { display: block !important; }
+  .ordi-seul { display: none !important; }
+
+  /* Action collée en bas, posée au-dessus de la barre d'onglets */
+  html .action-bas { display: flex; position: fixed; z-index: 46; left: 12px; right: 12px; bottom: 90px; gap: 10px; align-items: center; padding: 10px 10px 10px 18px; border-radius: 24px; background: var(--nuit-2); }
+  html .action-bas form { display: flex; flex: 1; }
+  html .action-bas form:has(.carre) { flex: none; }
+  html .action-bas form .btn { width: 100%; }
+  html .action-bas .prix-a { flex: none; }
+  html .action-bas .prix-a small { display: block; font-size: 12px; color: var(--encre-3); }
+  html .action-bas .prix-a b { font: 700 19px/1.1 "Montserrat"; color: var(--accent); white-space: nowrap; }
+  html .action-bas .btn { flex: 1; height: 52px; padding: 0 18px; justify-content: center; font-size: 15px; }
+  html .action-bas .btn.carre { flex: none; width: 52px; padding: 0; }
+  html body:has(.action-bas) { padding-bottom: 180px; }
+  html .p-oeuvre .infos .boutons, html .p-artiste .cote .boutons, html .p-commande .recap .envoyer { display: none; }
+
+  /* Artistes : la grille de fiches devient une liste compacte */
+  html .p-artistes .grille { display: none; }
+  html .p-artistes .page-tete h1 br { display: none; }
+  html .p-artistes .filtres .btn { display: none; }
+  html .p-artistes .invite { margin-top: 40px; }
+  html .p-artistes .compte { flex-wrap: wrap; gap: 4px 12px; }
+
+  /* Fiche artiste : couverture, identité centrée, chiffres en bande */
+  html .p-artiste .couv { display: block; height: 170px; margin: 0 -20px; background: var(--nuit-3) center / cover; }
+  html .p-artiste .retour { margin-top: 16px; }
+  html .p-artiste .couv + .profil .qui .av { margin-top: -64px; border: 5px solid var(--nuit); }
+  html .p-artiste .profil { padding-top: 12px; }
+  html .p-artiste .cote { padding: 18px; }
+  html .p-artiste .cote .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  html .p-artiste .cote b { font-size: 18px; }
+  html .p-artiste .avis { margin-top: 36px; }
+  html .p-artiste h2.sec { font-size: 24px; }
+  html .p-artiste .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+  html .p-artiste .galerie .ph { height: auto; aspect-ratio: 4 / 5; border-radius: 18px; }
+  html .p-artiste .galerie h3 { font-size: 14px; margin-top: 8px; }
+  html .p-artiste .galerie .l { flex-direction: column; gap: 0; font-size: 12.5px; }
+
+  /* Fiche œuvre : photo plein écran au doigt, la fiche remonte par-dessus */
+  html .p-oeuvre .retour { margin-top: 14px; }
+  html .p-oeuvre .oeuvre { padding-top: 14px; gap: 0; }
+  html .p-oeuvre .grande { height: 420px; margin: 0 -20px; border-radius: 0; touch-action: pan-y; }
+  html .p-oeuvre .grande .points { display: flex; position: absolute; left: 0; right: 0; bottom: 34px; justify-content: center; gap: 6px; }
+  html .p-oeuvre .grande .points i { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,.55); transition: width .3s var(--sortie, ease); }
+  html .p-oeuvre .grande .points i.on { width: 20px; background: #fff; }
+  html .p-oeuvre .vignettes { display: none; }
+  html .p-oeuvre .infos { position: relative; z-index: 2; margin: -22px -20px 0; padding: 22px 20px 0; border-radius: 26px 26px 0 0; background: var(--nuit); }
+  html .p-oeuvre .carac { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html .p-oeuvre .carac div { flex-direction: column; justify-content: flex-start; gap: 2px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--nuit-2); font-size: 14px; font-weight: 600; text-align: left; }
+  html .p-oeuvre .carac div span { font-size: 12px; font-weight: 400; }
+  html .p-oeuvre h2.sec { margin-top: 40px; font-size: 22px; }
+  html .p-oeuvre .autres .ph { height: auto; aspect-ratio: 4 / 5; }
+
+  /* Commande : récapitulatif en ligne compacte, options en liste */
+  html .p-commande .page-tete h1 { font-size: 30px !important; }
+  html .p-commande .corps { gap: 22px; padding-top: 8px; }
+  html .p-commande .recap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 14px; border-radius: 22px; }
+  html .p-commande .recap .ph { width: 64px; height: 64px; border-radius: 14px; flex: none; }
+  html .p-commande .recap .titre-r { flex: 1; min-width: 0; }
+  html .p-commande .recap h3 { margin-top: 0; font-size: 16px; }
+  html .p-commande .recap .lignes { width: 100%; margin-top: 8px; }
+  html .p-commande .recap .ap { margin-top: 6px; }
+  html .p-commande .choix { gap: 0; border-radius: 20px; overflow: hidden; background: var(--nuit-2); }
+  html .p-commande .choix label { border-radius: 0; padding: 14px 16px; border-bottom: 1px solid var(--trait); }
+  html .p-commande .choix label:last-child { border-bottom: 0; }
+  html .p-commande .choix label::after { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--trait-fort); flex: none; transition: border-width .25s var(--sortie, ease), border-color .25s; }
+  html .p-commande .choix label:has(input:checked) { background: var(--nuit-2); color: var(--encre); }
+  html .p-commande .choix label:has(input:checked) > svg.i { color: var(--accent); }
+  html .p-commande .choix label:has(input:checked)::after { border: 7px solid var(--accent); }
+  html .p-commande .etape { margin-bottom: 24px; }
+  html .p-commande .etape h2 { font-size: 17px; }
+}
+@media (min-width: 701px) {
+  :where(.p-commande) .recap .titre-r { display: block; }
+}

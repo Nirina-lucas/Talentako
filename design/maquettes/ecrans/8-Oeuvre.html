@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<x-partage nom="tete"></x-partage>
+<title>8 · Fiche œuvre</title>
+<style>
+.retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 28px; }
+.retour svg.i { width: 17px; height: 17px; }
+.oeuvre { display: grid; grid-template-columns: 1fr 440px; gap: 56px; padding-top: 24px; }
+.grande { height: 720px; border-radius: 24px; background: url("../images/raphia-panier.jpg") center 30% / cover; }
+.vignettes { display: flex; gap: 10px; margin-top: 12px; }
+.vignettes span { width: 110px; height: 84px; border-radius: 12px; background: center / cover; opacity: .6; }
+.vignettes span.on { opacity: 1; }
+.infos .cat { display: inline-flex; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--nuit-3); align-items: center; font-size: 13.5px; font-weight: 600; }
+.infos h1 { margin-top: 16px; font: 500 46px/1.08 "Montserrat"; letter-spacing: -.025em; }
+.infos .prix { margin-top: 18px; font: 600 40px/1 "Montserrat"; color: var(--accent); letter-spacing: -.02em; }
+.infos .prix small { font-size: 20px; }
+.infos .desc { margin-top: 22px; font-size: 16px; line-height: 1.65; color: var(--encre-2); }
+.carac { margin-top: 24px; display: grid; gap: 0; }
+.carac div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--trait); font-size: 15px; }
+.carac div span { color: var(--encre-3); }
+.infos .btn { width: 100%; justify-content: center; margin-top: 12px; }
+.infos .btn:first-of-type { margin-top: 28px; }
+.artiste { margin-top: 26px; display: flex; align-items: center; gap: 14px; background: var(--nuit-2); border-radius: 18px; padding: 16px 18px; }
+.artiste .av { width: 52px; height: 52px; border-radius: 50%; background: url("../images/raphia-panier.jpg") 55% 20% / 260%; }
+.artiste b { display: block; font-size: 16px; }
+.artiste small { font-size: 13.5px; color: var(--encre-3); }
+.artiste a { margin-left: auto; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+h2.sec { font: 500 28px/1.1 "Montserrat"; letter-spacing: -.02em; margin: 64px 0 22px; }
+.autres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.autres .ph { height: 260px; border-radius: 18px; background: center / cover; }
+.autres h3 { margin-top: 12px; font: 600 17px/1.3 "Montserrat"; }
+.autres p { font-size: 14px; color: var(--encre-2); }
+.autres p b { color: var(--accent); }
+</style>
+</head>
+<body>
+<x-partage nom="entete" actif="decouvrir"></x-partage>
+<div class="cadre">
+  <a class="retour" href="1-Accueil.html"><svg class="i"><use href="#i-retour"/></svg>Retour aux œuvres</a>
+  <section class="oeuvre">
+    <div>
+      <div class="grande"></div>
+      <div class="vignettes"><span class="on" style="background-image:url('../images/raphia-panier.jpg');background-position:center 30%"></span><span style="background-image:url('../images/vannerie.jpg')"></span><span style="background-image:url('../images/raphia-metier.jpg')"></span></div>
+    </div>
+    <div class="infos">
+      <span class="cat">Raphia</span>
+      <h1>Panier tressé main</h1>
+      <div class="prix">35 000 <small>Ar</small></div>
+      <p class="desc">Panier en raphia naturel et teint, tressé à la main à Antsirabe. Solide, avec anses. Chaque pièce est unique : les motifs varient légèrement.</p>
+      <div class="carac">
+        <div><span>Dimensions</span>35 × 25 cm</div>
+        <div><span>Matière</span>Raphia naturel et teint</div>
+        <div><span>Délai</span>Prêt à partir</div>
+        <div><span>Déjà vendus</span>12 paniers de ce modèle</div>
+        <div><span>Remise</span>Main propre à Antsirabe, ou envoi</div>
+      </div>
+      <a class="btn btn-accent" href="8b-Commande.html"><svg class="i"><use href="#i-panier"/></svg>Commander cette œuvre</a>
+      <a class="btn btn-ligne" href="5-Messagerie.html"><svg class="i"><use href="#i-bulle"/></svg>Poser une question à l'artiste</a>
+      <div class="artiste"><span class="av"></span><div><b>Voahangy R.</b><small style="display:flex;gap:8px;align-items:center;margin-top:3px"><span class="note"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>5,0 <span>(31 avis)</span></span><span class="ventes">58 ventes</span></small></div><a href="7-Fiche-artiste.html">Voir sa fiche</a></div>
+    </div>
+  </section>
+
+  <h2 class="sec">Du même artiste</h2>
+  <div class="autres">
+    <a href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/vannerie.jpg')"></div><h3>Corbeilles à motifs, lot de 3</h3><p><b>60 000 Ar</b></p></a>
+    <a href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/marche-raphia.jpg')"></div><h3>Écharpe en raphia teint</h3><p><b>28 000 Ar</b></p></a>
+    <a href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/raphia-metier.jpg');background-position:center 40%"></div><h3>Lamba en raphia</h3><p><b>80 000 Ar</b></p></a>
+    <a href="8-Oeuvre.html"><div class="ph" style="background-image:url('../images/marche-sandales.jpg')"></div><h3>Sandales tressées</h3><p><b>22 000 Ar</b></p></a>
+  </div>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

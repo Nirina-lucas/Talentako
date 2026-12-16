@@ -1,0 +1,191 @@
+/* Demandes de devis : liste (3-Demandes, 3b-Demandes-visiteur) et formulaire (3c-Publier-demande).
+   Portée :where(.p-demandes) / :where(.p-publier) : n'ajoute pas de spécificité, pour que mobile.css garde la main. */
+body:has(.p-demandes) header, body:has(.p-publier) header { border-bottom: 1px solid var(--trait); }
+
+/* ── Liste des demandes ── */
+:where(.p-demandes) .page-tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+:where(.p-demandes) .page-tete > .btn { flex: none; }
+:where(.p-demandes) .corps { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; padding-top: 32px; padding-bottom: 72px; }
+:where(.p-demandes) .filtres { display: grid; gap: 28px; align-content: start; }
+:where(.p-demandes) .groupe h3 { font: 500 19px/1.2 "Montserrat"; margin-bottom: 10px; }
+:where(.p-demandes) .groupe .rien { font-size: 14px; color: var(--encre-3); }
+:where(.p-demandes) .opt { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px; border-radius: 0; font-size: 15px; color: var(--encre-2); }
+:where(.p-demandes) .opt:hover { background: var(--nuit-3); color: var(--encre); }
+:where(.p-demandes) .opt .case { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--trait-fort); flex: none; transition: background-color .2s, border-color .2s; }
+:where(.p-demandes) .opt .n { margin-left: auto; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-demandes) .opt.on { background: var(--nuit-2); color: var(--encre); }
+:where(.p-demandes) .opt.on .case { background: var(--accent); border-color: var(--accent); position: relative; }
+:where(.p-demandes) .opt.on .case::after { content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 9px; border: solid var(--accent-encre); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:where(.p-demandes) .opt .moy { display: block; font-size: 12.5px; color: var(--encre-3); }
+:where(.p-demandes) .opt .lbl { line-height: 1.25; }
+:where(.p-demandes) .alerte { border-radius: 18px; background: var(--vert); padding: 20px; }
+:where(.p-demandes) .alerte b { display: block; font: 500 18px/1.25 "Montserrat"; }
+:where(.p-demandes) .alerte p { margin-top: 6px; font-size: 14px; color: var(--encre-2); }
+:where(.p-demandes) .alerte .btn { margin-top: 14px; height: 42px; font-size: 14px; }
+
+:where(.p-demandes) .verrou { margin-top: 6px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--nuit-3); font-size: 13.5px; color: var(--encre-2); white-space: nowrap; }
+:where(.p-demandes) .verrou svg.i { width: 17px; height: 17px; color: var(--accent); flex: none; }
+:where(.p-demandes) .bandeau { margin-top: 28px; display: flex; align-items: center; gap: 16px; border-radius: 18px; background: var(--vert); padding: 16px 22px; }
+:where(.p-demandes) .bandeau svg.i { width: 24px; height: 24px; color: var(--accent); flex: none; }
+:where(.p-demandes) .bandeau p { flex: 1; font-size: 15px; color: var(--encre-2); }
+:where(.p-demandes) .bandeau p b { color: var(--encre); }
+:where(.p-demandes) .bandeau .btn { height: 42px; font-size: 14.5px; white-space: nowrap; }
+
+/* Onglets « Toutes / Mes demandes » */
+:where(.p-demandes) .segment { display: inline-flex; padding: 4px; border-radius: 14px; background: var(--nuit-3); }
+:where(.p-demandes) .segment a { height: 36px; padding: 0 18px; border-radius: 11px; display: grid; place-items: center; font-size: 13.5px; font-weight: 600; color: var(--encre-2); white-space: nowrap; transition: background-color .25s, color .25s; }
+:where(.p-demandes) .segment a.on { background: var(--nuit-2); color: var(--encre); }
+:where(.p-demandes) .seg-web { margin-bottom: 18px; }
+:where(.p-demandes) .seg-seul { padding-top: 28px; }
+:where(.p-demandes) .liste.seule { padding: 20px 0 72px; }
+:where(.p-demandes) .titre-bloc { font: 600 17px/1.2 "Montserrat"; margin: 4px 0 14px; }
+:where(.p-demandes) .miennes .liste { margin-bottom: 28px; }
+
+:where(.p-demandes) .barre { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
+:where(.p-demandes) .barre .actifs { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--encre-3); }
+:where(.p-demandes) .barre .actifs > b { color: var(--encre); font-size: 15px; }
+:where(.p-demandes) .barre .actifs .puce { height: 34px; font-size: 13.5px; padding: 0 14px; white-space: nowrap; }
+:where(.p-demandes) .barre .actifs .puce svg.i { width: 14px; height: 14px; }
+:where(.p-demandes) .barre .tri { font-size: 14px; color: var(--encre-3); display: flex; gap: 4px 12px; flex-wrap: wrap; justify-content: flex-end; }
+:where(.p-demandes) .barre .tri a { color: var(--encre-3); white-space: nowrap; }
+:where(.p-demandes) .barre .tri a:hover, :where(.p-demandes) .barre .tri a.on { color: var(--encre); }
+:where(.p-demandes) .barre .tri a.on { font-weight: 700; }
+
+:where(.p-demandes) .liste { display: grid; gap: 14px; }
+:where(.p-demandes) .dem { border-radius: 20px; background: var(--nuit-2); padding: 24px 26px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 28px; }
+:where(.p-demandes) .dem.attente { height: 220px; opacity: .6; }
+:where(.p-demandes) .dem .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-demandes) .dem .meta .cat { height: 26px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--encre-2); background: var(--nuit-3); white-space: nowrap; }
+:where(.p-demandes) .dem .meta .neuf { background: var(--accent-doux); color: var(--accent); }
+:where(.p-demandes) .dem h2 { margin-top: 10px; font: 500 25px/1.2 "Montserrat"; overflow-wrap: anywhere; }
+:where(.p-demandes) .dem p { margin-top: 8px; color: var(--encre-2); font-size: 15px; max-width: 620px; white-space: pre-line; }
+:where(.p-demandes) .dem .infos { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 14px; color: var(--encre-2); }
+:where(.p-demandes) .dem .infos span { display: inline-flex; align-items: center; gap: 7px; }
+:where(.p-demandes) .dem .infos svg.i { width: 17px; height: 17px; color: var(--encre-3); }
+:where(.p-demandes) .dem .refs { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+:where(.p-demandes) .dem .refs a { width: 92px; height: 64px; border-radius: 10px; background: var(--nuit-3) center / cover; }
+:where(.p-demandes) .dem .droite { border-left: 1px solid var(--trait); padding-left: 26px; display: flex; flex-direction: column; min-height: 150px; }
+:where(.p-demandes) .dem .droite > small { font-size: 13px; color: var(--encre-3); }
+:where(.p-demandes) .dem .budget { font: 500 34px/1.1 "Montserrat"; color: var(--accent); white-space: nowrap; }
+:where(.p-demandes) .dem .budget small { font-size: 18px; color: var(--accent); }
+:where(.p-demandes) .dem .budget.petit { font-size: 24px; }
+:where(.p-demandes) .dem .prop { margin-top: 14px; font-size: 13.5px; color: var(--encre-2); display: flex; align-items: center; gap: 7px; }
+:where(.p-demandes) .dem .prop svg.i { width: 16px; height: 16px; color: var(--accent); flex: none; }
+:where(.p-demandes) .dem .droite > .btn { margin-top: auto; justify-content: center; height: 44px; font-size: 14.5px; }
+:where(.p-demandes) .dem .deja { margin-top: auto; border-radius: 14px; background: var(--nuit-3); padding: 12px 14px; font-size: 13.5px; color: var(--encre-2); }
+:where(.p-demandes) .dem .deja b { display: block; color: var(--encre); font-size: 14.5px; }
+:where(.p-demandes) .dem .deja .lien { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; color: var(--accent); font-weight: 600; cursor: pointer; }
+:where(.p-demandes) .dem .deja .lien svg.i { width: 15px; height: 15px; }
+:where(.p-demandes) .boutons-d { margin-top: auto; padding-top: 14px; display: grid; gap: 8px; }
+:where(.p-demandes) .boutons-d .btn { height: 44px; font-size: 14px; justify-content: center; width: 100%; }
+
+/* Mes demandes : les artistes qui ont confirmé */
+:where(.p-demandes) .offres { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--trait); display: grid; gap: 4px; }
+:where(.p-demandes) .offres h4 { font: 600 15px/1.3 "Montserrat"; margin-bottom: 6px; }
+:where(.p-demandes) .offre-l { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 0 -10px; }
+:where(.p-demandes) .offre-l:hover { background: var(--nuit-3); }
+:where(.p-demandes) .offre-l .qui-a { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+:where(.p-demandes) .offre-l .qui-a b { display: block; font-weight: 600; color: var(--encre); }
+:where(.p-demandes) .offre-l .qui-a small { display: block; font-size: 13px; color: var(--encre-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:where(.p-demandes) .offre-l .avatar { flex: none; }
+:where(.p-demandes) .offre-l .btn { height: 38px; font-size: 13.5px; padding: 0 16px; }
+:where(.p-demandes) .offre-l .etat { height: 26px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; background: var(--accent-doux); color: var(--accent); white-space: nowrap; }
+:where(.p-demandes) .offre-l .etat.gris { background: var(--nuit-3); color: var(--encre-3); }
+
+:where(.p-demandes) .pages { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+:where(.p-demandes) .pages a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 14.5px; background: var(--nuit-2); }
+:where(.p-demandes) .pages a.on { background: var(--accent); color: var(--accent-encre); font-weight: 700; }
+:where(.p-demandes) .pages a svg.i { width: 16px; height: 16px; }
+:where(.p-demandes) .vide-etat a { color: var(--accent); font-weight: 600; }
+
+/* Éléments propres au mobile, cachés sur ordinateur */
+:where(.p-demandes) .filtres-m, .fab-m { display: none; }
+
+/* ── Formulaire « Publier une demande » ── */
+:where(.p-publier) .retour { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--encre-2); margin-top: 32px; }
+:where(.p-publier) .retour svg.i { width: 17px; height: 17px; }
+:where(.p-publier) .page-tete { padding-top: 18px; }
+:where(.p-publier) .corps { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 36px; padding-bottom: 72px; align-items: start; }
+:where(.p-publier) .partie { grid-column: span 2; font: 600 19px/1.2 "Montserrat"; color: var(--encre); }
+:where(.p-publier) .form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; align-content: start; }
+:where(.p-publier) .form .plein { grid-column: span 2; }
+:where(.p-publier) .aide { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-3); }
+:where(.p-publier) .pour { grid-column: span 2; display: flex; align-items: center; gap: 12px; border-radius: 14px; background: var(--nuit-2); padding: 12px 14px; font-size: 14.5px; color: var(--encre-2); }
+:where(.p-publier) .pour b { color: var(--encre); }
+:where(.p-publier) .pour a { margin-left: auto; color: var(--encre-3); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+:where(.p-publier) .pour a:hover { background: var(--nuit-3); color: var(--encre); }
+:where(.p-publier) .disc { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(.p-publier) .prix-champ { position: relative; display: block; }
+:where(.p-publier) .prix-champ input { font: 600 18px/1 "Montserrat"; padding-right: 50px; }
+:where(.p-publier) .prix-champ span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--encre-3); pointer-events: none; }
+:where(.p-publier) .refs { display: flex; gap: 10px; flex-wrap: wrap; }
+:where(.p-publier) .refs > span { position: relative; width: 120px; height: 90px; border-radius: 12px; background: var(--nuit-3) center / cover; }
+:where(.p-publier) .refs > span button { position: absolute; right: 6px; top: 6px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(8, 14, 11, .6); color: #fff; display: grid; place-items: center; cursor: pointer; }
+:where(.p-publier) .refs > span button svg.i { width: 14px; height: 14px; }
+:where(.p-publier) .refs .ajout { width: 120px; height: 90px; border-radius: 12px; display: grid; place-items: center; border: 1.5px dashed var(--trait-fort); color: var(--encre-3); font-size: 13px; text-align: center; cursor: pointer; }
+:where(.p-publier) .refs .ajout svg.i { display: block; margin: 0 auto 4px; color: var(--accent); }
+:where(.p-publier) .repere { grid-column: span 2; display: flex; gap: 12px; align-items: center; border-radius: 14px; background: var(--accent-doux); padding: 14px 16px; font-size: 14px; color: var(--encre-2); }
+:where(.p-publier) .repere svg.i { color: var(--accent); flex: none; }
+:where(.p-publier) .repere b { color: var(--encre); }
+:where(.p-publier) .choix2 { display: flex; gap: 10px; }
+:where(.p-publier) .choix2 label { flex: 1; height: 50px; border-radius: 14px; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 14px; white-space: nowrap; color: var(--encre-2); background: var(--nuit-2); cursor: pointer; transition: box-shadow .2s, color .2s; }
+:where(.p-publier) .choix2 label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--accent); color: var(--encre); }
+:where(.p-publier) .choix2 input { appearance: none; margin: 0; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--trait-fort); flex: none; transition: border .2s; }
+:where(.p-publier) .choix2 input:checked { border: 5px solid var(--accent); }
+:where(.p-publier) .envoi { grid-column: span 2; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding-top: 24px; border-top: 1px solid var(--trait); }
+:where(.p-publier) .envoi p { font-size: 14px; color: var(--encre-3); }
+:where(.p-publier) .envoi .btn { justify-content: center; }
+:where(.p-publier) .apercu { margin-top: 6px; }
+:where(.p-publier) .apercu > small { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); margin-bottom: 12px; }
+:where(.p-publier) .dem { border-radius: 20px; background: var(--nuit-2); padding: 24px; display: block; }
+:where(.p-publier) .dem .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--encre-3); }
+:where(.p-publier) .dem .cat { height: 26px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--encre-2); background: var(--nuit-3); white-space: nowrap; }
+:where(.p-publier) .dem h2 { margin-top: 10px; font: 500 23px/1.2 "Montserrat"; overflow-wrap: anywhere; }
+:where(.p-publier) .dem h2.vide, :where(.p-publier) .dem p.vide { color: var(--encre-3); }
+:where(.p-publier) .dem p { margin-top: 8px; color: var(--encre-2); font-size: 14.5px; white-space: pre-line; }
+:where(.p-publier) .dem .ligne { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--trait); }
+:where(.p-publier) .dem .ligne small { display: block; font-size: 12.5px; color: var(--encre-3); }
+:where(.p-publier) .dem .ligne b { font: 500 28px/1.1 "Montserrat"; color: var(--accent); white-space: nowrap; }
+:where(.p-publier) .dem .ligne span { font-size: 13.5px; color: var(--encre-2); text-align: right; }
+:where(.p-publier) .qui-voit { margin-top: 16px; border-radius: 18px; padding: 18px 20px; display: grid; gap: 12px; background: var(--nuit-2); }
+:where(.p-publier) .qui-voit div { display: flex; gap: 10px; font-size: 14px; color: var(--encre-2); }
+:where(.p-publier) .qui-voit svg.i { width: 18px; height: 18px; color: var(--accent); margin-top: 1px; flex: none; }
+:where(.p-publier) .qui-voit b { color: var(--encre); font-weight: 600; }
+:where(.p-publier) input[type="date"].champ { min-width: 0; }
+
+@media (max-width: 700px) {
+  /* Demandes : comme l'app, onglets + puces de filtre qui défilent, bouton flottant pour publier */
+  html .p-demandes .page-tete { padding-bottom: 18px; }
+  html .p-demandes .page-tete > .btn { display: none; }
+  html .p-demandes .filtres-m { display: grid; gap: 12px; padding-top: 16px; }
+  html .p-demandes .filtres-m .segment { display: flex; }
+  html .p-demandes .filtres-m .segment a { flex: 1; padding: 0 8px; }
+  html .p-demandes .defile-x { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  html .p-demandes .defile-x::-webkit-scrollbar { display: none; }
+  html .p-demandes .defile-x .puce { flex: none; height: 38px; font-size: 13.5px; padding: 0 14px; white-space: nowrap; }
+  html .p-demandes aside.filtres, html .p-demandes .seg-web { display: none; }
+  html .p-demandes .seg-seul { padding-top: 16px; }
+  html .p-demandes .seg-seul .segment { display: flex; }
+  html .p-demandes .seg-seul .segment a { flex: 1; padding: 0 8px; }
+  html .p-demandes .corps { padding-top: 14px; }
+  html .p-demandes .barre { flex-direction: column; align-items: flex-start; }
+  html .p-demandes .barre .tri { justify-content: flex-start; }
+  html .p-demandes .dem { gap: 14px; }
+  html .p-demandes .dem .droite { min-height: 0; }
+  html .p-demandes .dem .budget { font-size: 28px; }
+  html .p-demandes .boutons-d { grid-template-columns: 1fr 1fr; }
+  html .p-demandes .boutons-d .btn { white-space: nowrap; padding: 0 12px; }
+  html .p-demandes .verrou { white-space: normal; }
+  html .p-demandes .offre-l { flex-wrap: wrap; }
+  html .p-demandes .offre-l .qui-a { flex: 1 1 100%; }
+  html .p-demandes .offre-l .btn { flex: 1; justify-content: center; }
+  html .p-demandes .bandeau { margin-top: 0; }
+  html .fab-m { display: flex; position: fixed; z-index: 46; right: 18px; bottom: 96px; height: 54px; padding: 0 20px; gap: 8px; align-items: center; border-radius: 999px; background: var(--accent); color: var(--accent-encre); font-weight: 700; font-size: 14.5px; }
+  html .fab-m svg.i { width: 20px; height: 20px; stroke-width: 2.2; }
+  html .p-demandes .liste:last-child, html .p-demandes .pages { margin-bottom: 70px; }
+
+  /* Publier : une colonne, l'aperçu après le formulaire */
+  html .p-publier .corps { gap: 32px; }
+  html .p-publier .refs > span, html .p-publier .refs .ajout { width: calc(33.33% - 7px); height: 84px; }
+  html .p-publier .dem .ligne b { font-size: 24px; }
+}

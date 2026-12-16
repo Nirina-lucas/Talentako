@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<title>1 · Accueil</title>
+<x-partage nom="tete"></x-partage>
+<link rel="stylesheet" href="../partages/vitrine.css">
+<script src="../partages/vitrine.js" defer></script>
+<style>
+
+/* Héro plein cadre */
+.hero { position: relative; height: 860px; overflow: hidden; }
+.hero-fond { position: absolute; inset: -12% 0 -12% 0; background: url("../images/marche-raphia.jpg") center 35% / cover; will-change: transform; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,.72) 0%, rgba(4,19,14,.55) 45%, var(--fond-page) 100%); }
+.hero-texte { position: relative; text-align: center; margin-top: 104px; }
+.hero h1 { font-size: 92px; line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.trait-pinceau { color: var(--accent); display: block; margin: 18px auto 0; width: 230px; height: 18px; }
+.hero p { margin: 22px auto 0; width: 620px; font-size: 18.5px; color: var(--encre-2); }
+.hero .actions { display: flex; gap: 14px; justify-content: center; margin-top: 40px; }
+.hero .actions .btn { height: 62px; padding: 0 36px; font-size: 17px; }
+.hero .actions .btn svg.i { width: 22px; height: 22px; }
+
+/* Panneau artiste à la une */
+.une { position: relative; margin-top: -200px; height: 340px; border-radius: 24px; background: var(--vert); overflow: hidden; display: grid; grid-template-columns: 1fr 560px; }
+.une .txt { padding: 44px 48px; display: flex; flex-direction: column; }
+.une h2 { margin-top: 14px; font-size: 40px; line-height: 1.08; font-weight: 500; }
+.une p { margin-top: 14px; color: var(--encre-2); max-width: 470px; }
+.une .qui { margin-top: auto; display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid var(--trait); }
+.une .qui b { display: block; font: 600 19px/1.2 "Montserrat"; }
+.une .qui span { font-size: 14px; color: var(--encre-3); }
+.une .qui .prix { margin-left: auto; text-align: right; }
+.une .qui .prix b { font-size: 24px; }
+.une .ph { position: relative; background: url("../images/peintre-chevalet.jpg") 58% center / cover; }
+.une .ph::before { content: ""; position: absolute; left: -110px; bottom: -190px; width: 420px; height: 420px; border-radius: 50%; background: var(--accent); opacity: .2; }
+.pastille { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: var(--pastille-fond); border-radius: 999px; padding: 7px 14px 7px 9px; font-size: 13.5px; font-weight: 600; box-shadow: var(--ombre-legere); }
+.pastille i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-encre); display: grid; place-items: center; }
+.pastille i svg { width: 12px; height: 12px; stroke-width: 2.5; }
+
+/* Rencontre */
+.rencontre { display: grid; grid-template-columns: 560px 1fr; gap: 88px; align-items: center; padding-top: 150px; }
+.rencontre .ph { position: relative; height: 420px; border-radius: 24px; background: url("../images/papier-antemoro.jpg") 30% center / cover; }
+.rencontre .lieu { position: absolute; left: 20px; top: 20px; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #111; border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 13.5px; font-weight: 600; }
+.rencontre .badge { position: absolute; right: -36px; bottom: -36px; width: 168px; padding: 22px; border-radius: 20px; background: var(--vert); border: 6px solid var(--nuit); }
+.rencontre .badge b { display: block; font: 500 50px/1 "Montserrat"; color: var(--accent); }
+.rencontre .badge span { display: block; margin-top: 8px; font-size: 14px; color: var(--encre-2); line-height: 1.35; }
+.rencontre p { margin-top: 22px; font-size: 17.5px; color: var(--encre-2); max-width: 520px; }
+.rencontre .btn { margin-top: 32px; }
+
+/* Œuvres du moment */
+.moment { padding-top: 170px; text-align: center; }
+.moment > p { margin: 16px auto 0; width: 560px; color: var(--encre-2); font-size: 17px; }
+.trio { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 22px; margin-top: 56px; align-items: start; text-align: left; }
+.carte { position: relative; height: 420px; border-radius: 20px; overflow: hidden; background: #333 center / cover; }
+.carte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,19,14,0) 45%, rgba(4,19,14,.88) 100%); }
+.carte .haut { position: absolute; z-index: 1; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between; }
+.carte .tag { background: #fff; color: #111; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; }
+.carte .plus { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; }
+.carte .bas { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 20px; }
+.carte h3 { font: 500 25px/1.15 "Montserrat"; }
+.carte .ligne { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-size: 14.5px; color: var(--encre-2); }
+.carte .ligne b { font: 600 19px/1 "Montserrat"; color: #fff; }
+.carte.milieu { height: 500px; margin-top: 40px; overflow: visible; }
+.carte.milieu .fond { position: absolute; inset: 0; border-radius: 20px; background: url("../images/raphia-panier.jpg") center 30% / cover; }
+.carte.milieu::after { display: none; }
+.carte.milieu .plaque { position: absolute; z-index: 1; left: 36px; right: 36px; bottom: -40px; background: var(--vert); border-radius: 18px; padding: 22px 24px; text-align: center;  }
+.carte.milieu .plaque p { margin-top: 4px; font-size: 14.5px; color: var(--encre-2); }
+.carte.milieu .plaque .btn { margin-top: 16px; height: 42px; font-size: 14.5px; }
+
+/* Bande disciplines */
+.bande { margin-top: 160px; background: var(--accent); color: var(--accent-encre); }
+.bande .cadre { display: flex; justify-content: space-between; align-items: center; height: 92px; }
+.bande span { display: flex; align-items: center; gap: 10px; font: 500 21px/1 "Montserrat"; }
+.bande svg.i { width: 24px; height: 24px; }
+
+/* Ce que vous pouvez faire */
+.services { padding-top: 140px; text-align: center; }
+.services > p { margin: 16px auto 0; width: 600px; color: var(--encre-2); font-size: 17px; }
+.quatre { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 52px; text-align: center; }
+.service { position: relative; overflow: hidden; border-radius: 20px; background: var(--nuit-2); padding: 40px 26px 30px; box-shadow: var(--ombre); }
+.service.on { background: var(--vert); }
+.service .ic { width: 64px; height: 64px; margin: 0 auto; color: var(--accent); }
+.service .ic svg.i { width: 64px; height: 64px; stroke-width: 1.1; }
+.service h3 { margin-top: 20px; font: 500 24px/1.15 "Montserrat"; }
+.service p { margin-top: 10px; font-size: 15px; color: var(--encre-2); }
+.service a { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+.service a svg.i { width: 18px; height: 18px; }
+
+/* Repères */
+.reperes { display: grid; grid-template-columns: 340px repeat(4, 1fr); gap: 32px; align-items: center; margin-top: 150px; padding: 56px 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+.reperes h2 { font-size: 40px; line-height: 1.1; font-weight: 500; }
+.reperes b { display: block; white-space: nowrap; font: 500 38px/1 "Montserrat"; color: var(--accent); }
+.reperes b small { font-size: 20px; }
+.reperes span { display: block; margin-top: 10px; font-size: 14.5px; color: var(--encre-2); }
+</style>
+</head>
+<body>
+
+<section class="hero sombre">
+  <div class="hero-fond"></div>
+  <x-partage nom="entete" actif="decouvrir"></x-partage>
+  <div class="hero-texte">
+    <h1 class="serif titre-mots">Les talents des arts<br>à <em>Madagascar</em></h1>
+    <svg class="trait-pinceau" viewBox="0 0 230 18"><path d="M4 12c40-6 90-9 140-8 30 1 55 3 82 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M30 15c50-4 110-5 160-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+    <p>Dessin, peinture murale, portrait, raphia, poterie, caricature, BD. Voyez les prix en Ariary et commandez directement à l'artiste.</p>
+    <div class="actions">
+      <a class="btn btn-accent" href="#oeuvres">Voir les œuvres</a>
+      <a class="btn btn-ligne" href="3c-Publier-demande.html"><svg class="i"><use href="#i-devis"/></svg>Demander un devis</a>
+    </div>
+  </div>
+</section>
+
+<div class="cadre">
+  <section class="une" data-tilt="4" data-revele>
+    <div class="txt">
+      <span class="surtitre">Artiste à la une</span>
+      <h2 class="serif">Des portraits sur toile, à partir d'une photo</h2>
+      <p>Peintre portraitiste à Antananarivo depuis 5 ans. Tableaux en toile, délai à convenir selon le format.</p>
+      <div class="qui">
+        <span class="avatar">ML</span>
+        <div><b>Miharintsoa Lucas</b><span>Antananarivo · Portrait · ★ 4,9 · 23 ventes</span></div>
+        <div class="prix"><span>Tarif de base</span><b class="serif">150 000 Ar</b></div>
+      </div>
+    </div>
+    <div class="ph sombre">
+      <span class="pastille" style="left:40px;top:44px"><i><svg class="i"><use href="#i-coche"/></svg></i>Disponible</span>
+      <span class="pastille" style="right:32px;top:150px"><i><svg class="i"><use href="#i-coche"/></svg></i>Paiement mobile</span>
+      <span class="pastille" style="left:110px;bottom:40px"><i><svg class="i"><use href="#i-coche"/></svg></i>Devis gratuit</span>
+    </div>
+  </section>
+
+  <section class="rencontre" data-revele>
+    <div class="ph" data-parallaxe-img="0.12">
+      <span class="lieu"><svg class="i" style="width:16px;height:16px"><use href="#i-lieu"/></svg>Ambalavao</span>
+      <div class="badge"><b>8</b><span>disciplines représentées</span></div>
+    </div>
+    <div>
+      <h2 class="grand serif">Là où les œuvres trouvent leur public.</h2>
+      <p>TALENTAKO est un réseau indépendant. Les artistes publient leurs œuvres et leurs tarifs, vous les contactez sans intermédiaire, et vous payez par MVola, Orange Money ou Airtel Money.</p>
+      <a class="btn btn-accent" href="2-Artistes.html">Découvrir les artistes</a>
+    </div>
+  </section>
+
+  <section class="moment" id="oeuvres" data-revele>
+    <h2 class="grand serif">Œuvres du moment</h2>
+    <p>Publiées cette semaine par les artistes du réseau. Le prix affiché est celui de l'artiste.</p>
+    <div class="trio" data-cascade>
+      <a class="carte sombre" data-tilt="9" href="8-Oeuvre.html" style="background-image:url('../images/fondation-tete.jpg');background-position:center 28%">
+        <div class="haut"><span class="tag">Sculpture</span><span class="plus"><svg class="i" style="width:16px;height:16px"><use href="#i-coeur"/></svg></span></div>
+        <div class="bas"><h3>Tête couronnée</h3><div class="ligne"><span>Tojo R. · Antananarivo</span><b>650 000 Ar</b></div></div>
+      </a>
+      <a class="carte milieu sombre" data-tilt="7" href="8-Oeuvre.html">
+        <div class="fond"></div>
+        <div class="haut"><span class="tag">Raphia</span><span class="plus"><svg class="i" style="width:16px;height:16px"><use href="#i-coeur"/></svg></span></div>
+        <div class="plaque"><h3>Panier tressé main</h3><p>Voahangy R. · Antsirabe · 35 000 Ar</p><span class="btn btn-accent">Commander</span></div>
+      </a>
+      <a class="carte sombre" data-tilt="9" href="8-Oeuvre.html" style="background-image:url('../images/vases-rn7.jpg');background-position:40% center">
+        <div class="haut"><span class="tag">Poterie &amp; vase</span><span class="plus"><svg class="i" style="width:16px;height:16px"><use href="#i-coeur"/></svg></span></div>
+        <div class="bas"><h3>Vases de la RN7</h3><div class="ligne"><span>Rado F. · Ambositra</span><b>60 000 Ar</b></div></div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="bande"><div class="defilant"><div class="piste"><a href="2-Artistes.html"><svg class="i"><use href="#c-dessin"/></svg>Dessin</a><a href="2-Artistes.html"><svg class="i"><use href="#c-portrait"/></svg>Portrait</a><a href="2-Artistes.html"><svg class="i"><use href="#c-toile"/></svg>Peinture sur toile</a><a href="2-Artistes.html"><svg class="i"><use href="#c-murale"/></svg>Peinture murale</a><a href="2-Artistes.html"><svg class="i"><use href="#c-caricature"/></svg>Caricature</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bd"/></svg>Bande dessinée</a><a href="2-Artistes.html"><svg class="i"><use href="#c-illustration"/></svg>Illustration</a><a href="2-Artistes.html"><svg class="i"><use href="#c-calligraphie"/></svg>Calligraphie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-graphisme"/></svg>Graphisme</a><a href="2-Artistes.html"><svg class="i"><use href="#c-photo"/></svg>Photographie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-numerique"/></svg>Art numérique</a><a href="2-Artistes.html"><svg class="i"><use href="#c-sculpture"/></svg>Sculpture</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bois"/></svg>Sculpture sur bois</a><a href="2-Artistes.html"><svg class="i"><use href="#c-poterie"/></svg>Poterie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-raphia"/></svg>Raphia</a><a href="2-Artistes.html"><svg class="i"><use href="#c-broderie"/></svg>Broderie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-antemoro"/></svg>Papier antemoro</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bijoux"/></svg>Bijoux</a><a href="2-Artistes.html"><svg class="i"><use href="#c-tatouage"/></svg>Tatouage</a></div><div class="piste" aria-hidden="true"><a href="2-Artistes.html"><svg class="i"><use href="#c-dessin"/></svg>Dessin</a><a href="2-Artistes.html"><svg class="i"><use href="#c-portrait"/></svg>Portrait</a><a href="2-Artistes.html"><svg class="i"><use href="#c-toile"/></svg>Peinture sur toile</a><a href="2-Artistes.html"><svg class="i"><use href="#c-murale"/></svg>Peinture murale</a><a href="2-Artistes.html"><svg class="i"><use href="#c-caricature"/></svg>Caricature</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bd"/></svg>Bande dessinée</a><a href="2-Artistes.html"><svg class="i"><use href="#c-illustration"/></svg>Illustration</a><a href="2-Artistes.html"><svg class="i"><use href="#c-calligraphie"/></svg>Calligraphie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-graphisme"/></svg>Graphisme</a><a href="2-Artistes.html"><svg class="i"><use href="#c-photo"/></svg>Photographie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-numerique"/></svg>Art numérique</a><a href="2-Artistes.html"><svg class="i"><use href="#c-sculpture"/></svg>Sculpture</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bois"/></svg>Sculpture sur bois</a><a href="2-Artistes.html"><svg class="i"><use href="#c-poterie"/></svg>Poterie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-raphia"/></svg>Raphia</a><a href="2-Artistes.html"><svg class="i"><use href="#c-broderie"/></svg>Broderie</a><a href="2-Artistes.html"><svg class="i"><use href="#c-antemoro"/></svg>Papier antemoro</a><a href="2-Artistes.html"><svg class="i"><use href="#c-bijoux"/></svg>Bijoux</a><a href="2-Artistes.html"><svg class="i"><use href="#c-tatouage"/></svg>Tatouage</a></div></div></div>
+
+<div class="cadre">
+  <section class="services" data-revele>
+    <h2 class="grand serif">Ce que vous pouvez faire</h2>
+    <p>Acheter une œuvre qui existe, en commander une sur mesure, ou rejoindre le réseau si vous êtes artiste.</p>
+    <div class="quatre" data-cascade>
+      <div data-tilt="8" class="service on"><div class="ic"><svg class="i"><use href="#i-image"/></svg></div><h3>Commander une œuvre</h3><p>Le prix est affiché, l'artiste confirme et vous payez par mobile money.</p><a href="8-Oeuvre.html">Voir les œuvres<svg class="i"><use href="#i-fleche"/></svg></a></div>
+      <div data-tilt="8" class="service"><div class="ic"><svg class="i"><use href="#i-devis"/></svg></div><h3>Demander un devis</h3><p>Votre brief part vers les artistes disponibles, qui répondent directement.</p><a href="3c-Publier-demande.html">Décrire mon projet<svg class="i"><use href="#i-fleche"/></svg></a></div>
+      <div data-tilt="8" class="service"><div class="ic"><svg class="i"><use href="#c-toile"/></svg></div><h3>Publier ses œuvres</h3><p>Vous êtes artiste : montrez votre travail, fixez votre tarif de base.</p><a href="#publier">Publier une œuvre<svg class="i"><use href="#i-fleche"/></svg></a></div>
+      <div data-tilt="8" class="service"><div class="ic"><svg class="i"><use href="#i-gens"/></svg></div><h3>Échanger entre artistes</h3><p>Collaborations, bons plans matériel, conseils tarifaires.</p><a href="4-Communaute.html">La communauté<svg class="i"><use href="#i-fleche"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="reperes" data-revele>
+    <h2 class="serif">Des repères de prix, avant même de demander.</h2>
+    <div><b>85 000 <small>Ar</small></b><span>Portrait &amp; illustration, 3 à 5 jours</span></div>
+    <div><b>150 000 <small>Ar</small></b><span>Planche BD &amp; storyboard, 5 à 7 jours</span></div>
+    <div><b>220 000 <small>Ar</small></b><span>Packaging &amp; marque, 7 à 10 jours</span></div>
+    <div><b>3</b><span>paiements mobiles acceptés</span></div>
+  </section>
+</div>
+<x-partage nom="pied"></x-partage>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* Mouvement de Talentako, sur le modèle d'Astek Life Hub : sobre et rapide, il montre ce qui change, il ne décore pas.
+   Durées (ralenties le 16 déc. à la demande) : 200 ms (survol, pression), 360 ms (arrivée des blocs, onglets), 520 ms (fenêtres, panneaux).
+   Une seule courbe : sortie douce. Rien ne tourne en boucle sauf le chargement.
+   Les arrivées finissent vers 700 ms.
+   Règle maison : ni ombre ni contour, même au survol. Une carte se soulève, son image s'agrandit à peine.
+   « Réduire les animations » du système coupe tout. */
+:root { --rapide: 200ms; --moyen: 360ms; --lent: 520ms; --sortie: cubic-bezier(.2, .8, .2, 1); }
+
+/* ── Survol et pression ── */
+.btn { transition: transform var(--rapide) var(--sortie), background-color var(--rapide), filter var(--rapide); }
+.btn:hover { transform: none; }
+.btn:active { transform: scale(.97); }
+.puce, .tuiles-cat a, .reactions .r, .contacts a, .etoiles a, nav a, .menu-moi a, .notif, .conv, .opt { transition: background-color var(--rapide), color var(--rapide), transform var(--rapide) var(--sortie); }
+.puce:active, .tuiles-cat a:active, .reactions .r:active { transform: scale(.95); }
+.conv { cursor: pointer; }
+.conv:not(.on):hover, .opt:hover { background: var(--nuit-3); }
+
+/* Cartes : au repos rien ; au survol elles montent de 3 px et leur image grandit de 3 %. Pas d'ombre. */
+.fiche, .dem, .sujet, .oeuvre, .carte, .service, a.case, .autres > a, .galerie > a, .art { transition: transform var(--moyen) var(--sortie), background-color var(--moyen); }
+.fiche:hover, .dem:hover, .sujet:hover, .galerie > a:hover, .autres > a:hover, .service:hover { transform: translateY(-3px); }
+.fiche .oeuvres a, .ph, .galerie .ph, .autres .ph { transition: transform var(--lent) var(--sortie); }
+.fiche:hover .oeuvres a:first-child, .galerie > a:hover .ph, .autres > a:hover .ph { transform: scale(1.03); }
+.fiche .oeuvres, .galerie > a, .autres > a { overflow: hidden; border-radius: 20px; }
+
+/* ── Focus clavier (accessibilité) ── */
+a:focus-visible, button:focus-visible, .puce:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+
+/* ── Interrupteurs, j'aime, étoiles ── */
+.bascule i, .vis i { cursor: pointer; transition: background-color var(--moyen); }
+.bascule i::after, .vis i::after { transition: transform var(--moyen) var(--sortie), background-color var(--moyen); }
+.bascule.off i { background: var(--trait-fort); }
+.bascule.off i::after { transform: translateX(-18px); background: #fff; }
+.reactions .r.vient svg.i { animation: pop var(--lent) var(--sortie); }
+.etoiles a.on { background: #FBEFD2; }
+.etoiles a.on svg { fill: #E3A51A; stroke: #E3A51A; }
+.etoiles-choix svg.vient { animation: pop var(--lent) var(--sortie); }
+@keyframes pop { 40% { transform: scale(1.25); } }
+
+/* ── Arrivée de la page : les blocs montent légèrement, en cascade courte ── */
+.page-tete > *, .corps > *, .fil > *, .msgs > *, .galerie > *, .grille > *, .liste > *, .cote > *, .profil > *, .oeuvre > *, .conf > *, .form > * { animation: monte var(--moyen) var(--sortie) backwards; }
+:is(.corps, .msgs, .galerie, .grille, .liste, .cote, .fil, .form) > :nth-child(2) { animation-delay: 70ms; }
+:is(.corps, .msgs, .galerie, .grille, .liste, .cote, .fil, .form) > :nth-child(3) { animation-delay: 140ms; }
+:is(.corps, .msgs, .galerie, .grille, .liste, .cote, .fil, .form) > :nth-child(n+4) { animation-delay: 210ms; }
+.hero-texte > * { animation: monte var(--lent) var(--sortie) backwards; }
+.hero-texte > :nth-child(2) { animation-delay: 100ms; } .hero-texte > :nth-child(3) { animation-delay: 200ms; } .hero-texte > :nth-child(n+4) { animation-delay: 300ms; }
+@keyframes monte { from { opacity: 0; transform: translateY(14px); } }
+
+/* ── Messages, fenêtres, panneaux ── */
+.toast { animation: remonte-t var(--lent) var(--sortie) both; transition: opacity var(--moyen), transform var(--moyen); }
+.toast.part { opacity: 0; transform: translate(-50%, 10px); }
+@keyframes remonte-t { from { opacity: 0; transform: translate(-50%, 14px); } }
+.modale:target, .modale.ouverte { animation: fondu var(--moyen) both; }
+.modale:target .boite, .modale.ouverte .boite { animation: grandit var(--lent) var(--sortie) both; }
+.panneau-notifs:target, .menu-moi:target { animation: deroule var(--moyen) var(--sortie) both; transform-origin: top right; }
+@keyframes fondu { from { opacity: 0; } }
+@keyframes grandit { from { opacity: 0; transform: scale(.96) translateY(8px); } }
+@keyframes deroule { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+.carte-chat, .evenement { animation: monte var(--lent) var(--sortie) backwards; }
+
+/* ── Ce qui est vivant ── */
+.dispo::before { animation: pouls 2.4s ease-out infinite; }
+@keyframes pouls { 0% { box-shadow: 0 0 0 0 rgba(46, 158, 107, .5); } 70%, 100% { box-shadow: 0 0 0 6px rgba(46, 158, 107, 0); } }
+.dispo.non::before { animation: none; }
+.ic-entete i { animation: pop var(--lent) var(--sortie) 400ms backwards; }
+
+/* ── Chargement ── */
+.squelette { display: block; border-radius: 14px; background: linear-gradient(90deg, var(--nuit-3) 0%, var(--nuit-2) 40%, var(--nuit-3) 80%) 0 0 / 250% 100%; animation: brille 1.3s linear infinite; }
+.squelette.rond-s { border-radius: 50%; }
+@keyframes brille { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.btn.charge { color: transparent !important; pointer-events: none; }
+.btn.charge > *:not(.onde) { opacity: 0; }
+.btn.charge::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--bouton-encre); border-right-color: transparent; animation: tourne .7s linear infinite; }
+.btn-ligne.charge::after { border-color: var(--encre); border-right-color: transparent; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* ── Pastille qui glisse d'un filtre à l'autre (vie.js ajoute .glisse) ── */
+.glisse-hote { position: relative; isolation: isolate; }
+.glisse-hote > .puce { position: relative; z-index: 1; }
+.glisse-hote > .puce.on { background: transparent; }
+.glisse-hote .glisse { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--accent); pointer-events: none;
+  transition: transform var(--moyen) var(--sortie), width var(--moyen) var(--sortie); }
+.glisse-hote .glisse.sans { transition: none; }
+
+/* ── Onde au clic : part du point touché et s'élargit dans le bouton ── */
+.btn { overflow: hidden; }
+.onde { position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0); background: rgba(255, 255, 255, .35); animation: onde-v 800ms var(--sortie) forwards; z-index: 0; }
+.btn-ligne .onde { background: rgba(18, 24, 21, .14); }
+@keyframes onde-v { 0% { transform: scale(0); opacity: 1; } 65% { opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .squelette { animation: none; }
+}
+
+/* ── Onglets du menu : la pastille glisse vers l'onglet cliqué, puis la page change ;
+      sur la nouvelle page, elle repart de l'ancien onglet (vie.js) ── */
+header nav.glisse-nav { position: relative; isolation: isolate; }
+header nav.glisse-nav a { position: relative; z-index: 1; }
+header nav.glisse-nav a.actif-nav { background: transparent !important; }
+header nav .glisse { position: absolute; left: 0; top: 0; z-index: 0; border-radius: 999px; background: var(--nuit-3); pointer-events: none;
+  transition: transform 460ms var(--sortie), width 460ms var(--sortie); }
+[data-theme="sombre"] header nav .glisse { background: var(--vert); }
+header nav .glisse.sans { transition: none; }
+
+/* ── Pastilles de catégories et de filtres : pas de glissement (elles passent sur plusieurs lignes).
+      La pastille choisie se remplit en fondu avec un petit rebond. ── */
+.puce { transition: background-color var(--moyen) var(--sortie), color var(--moyen) var(--sortie), transform var(--rapide) var(--sortie); }
+.puce.vient { animation: choisie var(--lent) var(--sortie); }
+@keyframes choisie { 0% { transform: scale(.92); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
