@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div dangerouslySetInnerHTML={{ __html: SPRITE }} />
         <SyncCategories liste={categories}>{children}</SyncCategories>
         <Suspense><Toast /></Suspense>
-        <Mouvement />
+        <Suspense><Mouvement /></Suspense>
       </body>
     </html>
   );

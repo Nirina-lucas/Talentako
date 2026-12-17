@@ -106,12 +106,23 @@ body { font-size: 15px; }
 
 
 /* ===== Mouvement (demande du 16 déc.) : onglets, boutons, cartes, changement de page ===== */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 320ms ease-out both sortie; }
-::view-transition-new(root) { animation: 480ms cubic-bezier(.2,.8,.2,1) both entree; }
-@keyframes sortie { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes entree { from { opacity: 0; transform: translateY(10px); } }
-header { view-transition-name: entete; }
+/* Changement de page : la page qui arrive glisse et apparaît (template.tsx la remonte à chaque navigation).
+   Pas de remplissage « forwards » : aucun transform ne reste, les fenêtres fixes ne sont pas gênées. */
+@keyframes entree { from { opacity: 0; transform: translateY(12px); } }
+.page-entre { animation: entree 360ms cubic-bezier(.2,.8,.2,1) backwards; }
+/* Attente pendant le chargement d'une page */
+.attente-page { padding-top: 40px; display: grid; gap: 18px; }
+.attente-page span { display: block; border-radius: 20px; background: linear-gradient(90deg, var(--nuit-3) 0%, var(--nuit-2) 50%, var(--nuit-3) 100%) 0 0 / 200% 100%; animation: reflet 1.2s linear infinite; }
+.attente-page .t1 { width: 38%; height: 54px; } .attente-page .t2 { width: 58%; height: 20px; }
+.attente-page .bloc { height: 220px; margin-top: 12px; }
+.attente-page .rang { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .attente-page .rang span { height: 180px; }
+@keyframes reflet { to { background-position: -200% 0; } }
+/* Barre fine en haut de l'écran dès le clic sur un lien */
+.barre-nav { position: fixed; z-index: 100; top: 0; left: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); opacity: 0; pointer-events: none; }
+.barre-nav.va { opacity: 1; animation: barre-va 8s cubic-bezier(.1,.7,.2,1) forwards; }
+.barre-nav.fin { opacity: 0; transform: scaleX(1); transition: opacity .3s .1s, transform .2s; }
+@keyframes barre-va { from { transform: scaleX(0); } to { transform: scaleX(.9); } }
+@media (prefers-reduced-motion: reduce) { .page-entre, .attente-page span, .barre-nav.va { animation: none; } }
 nav a { transition: background-color .22s ease, color .22s ease; }
 header nav a:hover { background: var(--nuit-3); color: var(--encre); }
 .btn { position: relative; overflow: hidden; transition: transform .15s ease, filter .2s ease, background-color .2s ease; }

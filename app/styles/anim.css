@@ -51,7 +51,7 @@ a:focus-visible, button:focus-visible, .puce:focus-visible { outline: 3px solid 
 @keyframes remonte-t { from { opacity: 0; transform: translate(-50%, 14px); } }
 .modale:target, .modale.ouverte { animation: fondu var(--moyen) both; }
 .modale:target .boite, .modale.ouverte .boite { animation: grandit var(--lent) var(--sortie) both; }
-.panneau-notifs:target, .menu-moi:target { animation: deroule var(--moyen) var(--sortie) both; transform-origin: top right; }
+.panneau-notifs.ouverte, .menu-moi.ouverte { animation: deroule var(--moyen) var(--sortie) both; transform-origin: top right; }
 @keyframes fondu { from { opacity: 0; } }
 @keyframes grandit { from { opacity: 0; transform: scale(.96) translateY(8px); } }
 @keyframes deroule { from { opacity: 0; transform: translateY(-6px) scale(.98); } }

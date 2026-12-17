@@ -67,3 +67,11 @@ img.i-img { object-fit: contain; border-radius: 4px; }
 .btn.btn-danger:hover { background: #8F1E18; }
 /* Sur une carte de demande, le menu se cale à droite de la ligne d'infos */
 .dem .meta .menu-auteur { margin-left: auto; }
+
+/* Déclencheurs des menus de l'en-tête (boutons) */
+button.ic-entete, header button.moi { border: 0; font: inherit; color: var(--encre); cursor: pointer; text-align: left; }
+header button.moi { background: none; }
+header button.moi[aria-expanded="true"] { background: var(--nuit-3); }
+header button.moi .fleche-bas { transition: transform .25s ease; }
+header button.moi[aria-expanded="true"] .fleche-bas { transform: rotate(180deg); }
+button.ic-entete[aria-expanded="true"] { background: var(--nuit-3); }

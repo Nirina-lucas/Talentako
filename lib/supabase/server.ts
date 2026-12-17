@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config";
 import { chargerCategories } from "../categories";
 
@@ -22,14 +23,15 @@ export async function supabaseServeur() {
   });
 }
 
-// Utilisateur connecté et son profil (ou null)
-export async function moi() {
+// Utilisateur connecté et son profil (ou null). Mis en cache le temps d'une requête :
+// l'en-tête et la page le demandent tous les deux, sans refaire les allers-retours.
+export const moi = cache(async function moi() {
   const sb = await supabaseServeur();
   const { data } = await sb.auth.getUser();
   if (!data.user) return { sb, user: null, profil: null };
   const { data: profil } = await sb.from("profiles").select("*").eq("id", data.user.id).maybeSingle();
   return { sb, user: data.user, profil: profil as Profil | null };
-}
+});
 
 export type Profil = {
   id: string;
