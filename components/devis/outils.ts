@@ -4,7 +4,7 @@ import { ar } from "@/lib/format";
 export const STATUTS_OUVERTS = ["ouverte", "nouvelle"];
 
 // Colonnes lisibles par tous ; les visiteurs n'ont pas le droit de lire desired_price
-export const COLS_DEMANDE_PUB = "id,client_id,artist_id,title,project_type,category,brief,deadline,delay,city,delivery_mode,ref_images,is_public,status,chosen_artist_id,created_at";
+export const COLS_DEMANDE_PUB = "id,client_id,artist_id,title,project_type,category,brief,deadline,delay,city,delivery_mode,ref_images,is_public,status,chosen_artist_id,created_at,edited_at";
 export const COLS_DEMANDE = `${COLS_DEMANDE_PUB},desired_price`;
 
 export type Demande = {
@@ -24,6 +24,7 @@ export type Demande = {
   status: string;
   chosen_artist_id: string | null;
   created_at: string;
+  edited_at?: string | null;
   desired_price?: number | null;
 };
 

@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { supabaseNavigateur } from "@/lib/supabase/client";
 import { CATEGORIES } from "@/lib/format";
+import { AjouterCategorie } from "@/components/AjouterCategorie";
 import { Icone } from "./Icone";
 
 // Fenêtre « Publier une œuvre » : s'ouvre au centre de la page en cours (#publier), sans la quitter
@@ -55,7 +56,7 @@ export function PublierOeuvre({ userId }: { userId: string }) {
           <div><span className="etiquette">Catégorie</span>
             <div className="puces">{CATEGORIES.map((c) => (
               <button type="button" key={c.slug} className={`puce cat${cat === c.slug ? " on" : ""}`} onClick={() => setCat(c.slug)}><Icone nom={c.icon} />{c.label}</button>
-            ))}</div>
+            ))}<AjouterCategorie classeBouton="puce cat" onAjout={(c) => setCat(c.slug)} /></div>
           </div>
           <div><span className="etiquette">Description</span><textarea className="champ" name="description" rows={3} placeholder="Format, matière, ce qui rend la pièce unique…" /></div>
           <div className="deux">

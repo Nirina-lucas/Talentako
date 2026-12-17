@@ -1,5 +1,10 @@
 // Icône du jeu commun (sprite injecté dans le layout)
+// Un « nom » qui est une adresse d'image (logo de catégorie importé par un membre) s'affiche en image.
 export function Icone({ nom, className = "i", style }: { nom: string; className?: string; style?: React.CSSProperties }) {
+  if (/^(https?:)?\/\//.test(nom) || nom.startsWith("/")) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className={`${className} i-img`} style={style} src={nom} alt="" aria-hidden="true" />;
+  }
   return (
     <svg className={className} style={style} aria-hidden="true">
       <use href={`#${nom}`} />

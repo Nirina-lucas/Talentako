@@ -66,6 +66,7 @@ export async function Entete() {
         {artiste ? <Link href={`/artistes/${profil.id}`}><Icone nom="i-oeil" />Ma fiche publique</Link> : null}
         <Link href="/demandes?vue=miennes"><Icone nom="i-devis" />{artiste ? "Mes offres" : "Mes demandes"}</Link>
         <Link href="/messages"><Icone nom="i-bulle" />Messages{messagesNonLus ? <i>{messagesNonLus}</i> : null}</Link>
+        <Link href="/communaute?vue=enregistrees"><Icone nom="i-signet" />Enregistrées</Link>
         <Link href="/notifications"><Icone nom="i-cloche" />Notifications</Link>
         <form action="/deconnexion" method="post"><button className="sortie" type="submit"><Icone nom="i-sortie" />Se déconnecter</button></form>
       </div>

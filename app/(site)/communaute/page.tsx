@@ -41,14 +41,22 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
   const uid = user?.id ?? null;
   const artiste = profil?.role === "artiste";
   const role = !uid ? "visiteur" : artiste ? "artiste" : "client";
-  const actuels = { sujet: un(sp.sujet), tri: un(sp.tri), n: un(sp.n) };
+  const actuels = { sujet: un(sp.sujet), tri: un(sp.tri), n: un(sp.n), vue: un(sp.vue) };
+  const enregistrees = actuels.vue === "enregistrees";
   const sujet = SUJETS.some((s) => s.cle === actuels.sujet) ? actuels.sujet : undefined;
   const tri = actuels.tri === "aimes" ? "aimes" : "recents";
   const n = Math.min(200, Math.max(PAR_PAGE, Number(actuels.n) || PAR_PAGE));
   const ici = adresse("/communaute", actuels, {});
 
-  let requete = sb.from("posts").select(COLS_POST).order("created_at", { ascending: false }).limit(tri === "aimes" ? 200 : n + 1);
+  // Vue « Enregistrées » : les publications que j'ai gardées, de la plus récemment enregistrée à la plus ancienne
+  let ordreEnreg: string[] | null = null;
+  if (enregistrees) {
+    const { data: s } = uid ? await sb.from("post_saves").select("post_id").eq("user_id", uid).order("created_at", { ascending: false }).limit(200) : { data: [] };
+    ordreEnreg = ((s ?? []) as { post_id: string }[]).map((x) => x.post_id);
+  }
+  let requete = sb.from("posts").select(COLS_POST).order("created_at", { ascending: false }).limit(tri === "aimes" || ordreEnreg ? 200 : n + 1);
   if (sujet) requete = requete.eq("topic", sujet);
+  if (ordreEnreg) requete = requete.in("id", ordreEnreg.length ? ordreEnreg : ["00000000-0000-0000-0000-000000000000"]);
   const debutMois = new Date(); debutMois.setDate(1); debutMois.setHours(0, 0, 0, 0);
   const [{ data: brut }, { data: pMois }, { data: rMois }] = await Promise.all([
     requete,
@@ -56,6 +64,10 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
     sb.from("replies").select("user_id").gte("created_at", debutMois.toISOString()).limit(2000),
   ]);
   let posts = (brut ?? []) as Publication[];
+  if (ordreEnreg && tri !== "aimes") {
+    const rang = new Map(ordreEnreg.map((id, i) => [id, i]));
+    posts = [...posts].sort((a, b) => (rang.get(a.id) ?? 0) - (rang.get(b.id) ?? 0));
+  }
 
   // Tri par j'aime : on récupère les compteurs des 200 dernières publications
   if (tri === "aimes" && posts.length) {
@@ -80,15 +92,21 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
         <div>
           <div className="barre">
             <div className="puces">
-              <Link className={`puce${!sujet ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: undefined, n: undefined })}>Tous</Link>
-              {SUJETS.map((s) => <Link key={s.cle} className={`puce${sujet === s.cle ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: s.cle, n: undefined })}>{s.label}</Link>)}
+              <Link className={`puce${!sujet && !enregistrees ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: undefined, n: undefined, vue: undefined })}>Tous</Link>
+              {SUJETS.map((s) => <Link key={s.cle} className={`puce${sujet === s.cle && !enregistrees ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: s.cle, n: undefined, vue: undefined })}>{s.label}</Link>)}
+              <Link className={`puce enreg${enregistrees ? " on" : ""}`} href={uid ? adresse("/communaute", actuels, { sujet: undefined, n: undefined, vue: enregistrees ? undefined : "enregistrees" }) : `/connexion?suite=${encodeURIComponent("/communaute?vue=enregistrees")}`}><Icone nom="i-signet" />Enregistrées</Link>
             </div>
             <span className="tri">Trier par :{" "}
               <Link className={tri === "recents" ? "on" : ""} href={adresse("/communaute", actuels, { tri: undefined })}>Plus récents</Link>
               <Link className={tri === "aimes" ? "on" : ""} href={adresse("/communaute", actuels, { tri: "aimes" })}>Plus aimés</Link>
             </span>
           </div>
-          {posts.length === 0 ? (
+          {posts.length === 0 && enregistrees ? (
+            <div className="vide-etat">
+              <b>Aucune publication enregistrée</b>
+              Touchez « Enregistrer » sous une publication ou une demande pour la retrouver ici. <Link href="/communaute">Parcourir la communauté</Link>
+            </div>
+          ) : posts.length === 0 ? (
             <div className="vide-etat">
               <b>{sujet ? "Rien dans cette catégorie pour l'instant" : "La communauté démarre"}</b>
               Lancez la première discussion : une question de prix, un bon fournisseur, une collaboration. <a href="#discussion">Lancer une discussion</a>

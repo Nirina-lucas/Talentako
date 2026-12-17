@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { moi } from "@/lib/supabase/server";
-import { CATEGORIES } from "@/lib/format";
+import { chargerCategories } from "@/lib/categories";
 
 const BIENVENUE = encodeURIComponent("Bienvenue sur Talentako !");
 
@@ -34,7 +34,7 @@ export async function enregistrerIdentite(formData: FormData) {
 export async function enregistrerArts(formData: FormData) {
   const { sb, user } = await moi();
   if (!user) redirect("/inscription");
-  const valides = new Set(CATEGORIES.map((c) => c.slug));
+  const valides = new Set((await chargerCategories(true)).map((c) => c.slug));
   const specialties = formData.getAll("specialties").map(String).filter((s) => valides.has(s));
   if (specialties.length === 0) redirect("/inscription/arts?erreur=vide");
   const { error } = await sb.from("profiles").update({ specialties, onboarded: true }).eq("id", user.id);

@@ -60,3 +60,20 @@ export async function fermerDemande(form: FormData) {
   revalidatePath("/demandes");
   redirect(avecToast(retour, "Votre demande est fermée"));
 }
+
+// Le client supprime sa demande (possible tant qu'aucun artiste n'a été choisi) ; sa publication part avec elle
+export async function supprimerDemande(form: FormData) {
+  const demande = String(form.get("demande"));
+  const retour = retourSur(form);
+  const sb = await supabaseServeur();
+  const { data: u } = await sb.auth.getUser();
+  if (!u.user) redirect(connexion(retour));
+  const { data: q } = await sb.from("quotes").select("ref_images").eq("id", demande).eq("client_id", u.user.id).maybeSingle();
+  const { data: sup, error } = await sb.from("quotes").delete().eq("id", demande).select("id");
+  if (error || !sup?.length) redirect(avecToast(retour, "Un artiste a déjà été choisi : fermez la demande plutôt que de la supprimer"));
+  const chemins = ((q?.ref_images as string[] | null) ?? []).map((x) => x.split("/storage/v1/object/public/messages/")[1]).filter((c): c is string => !!c);
+  if (chemins.length) await sb.storage.from("messages").remove(chemins.map(decodeURIComponent)).catch(() => null);
+  revalidatePath("/demandes");
+  revalidatePath("/communaute");
+  redirect(avecToast(retour, "Votre demande est supprimée"));
+}

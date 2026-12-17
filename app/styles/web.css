@@ -18,3 +18,52 @@ button.btn:disabled { opacity: .7; cursor: default; }
 .menu-moi form .sortie:hover { background: var(--nuit-3); }
 .vide-etat { padding: 48px 24px; text-align: center; color: var(--encre-3); background: var(--nuit-2); border-radius: 22px; }
 .vide-etat b { display: block; color: var(--encre); font-size: 17px; margin-bottom: 6px; }
+
+/* ── Logo de catégorie importé (image à la place de l'icône) ── */
+img.i-img { object-fit: contain; border-radius: 4px; }
+
+/* ── « Autre catégorie… » : ajout d'une catégorie par un membre ── */
+.ajout-cat-btn { color: var(--accent); }
+.ajout-cat { flex-basis: 100%; width: 100%; display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: var(--fond-page); }
+.modale .ajout-cat, .boite .ajout-cat { background: var(--nuit-3); }
+.ajout-cat-haut { display: flex; align-items: center; justify-content: space-between; }
+.ajout-cat-haut b { font-size: 15px; }
+.ajout-cat-haut .fermer { border: 0; padding: 0; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit-2); color: var(--encre-2); }
+.ajout-cat-logos { display: flex; flex-wrap: wrap; gap: 6px; }
+.ajout-cat-logos > button, .ajout-cat-logos > .importer { border: 0; padding: 0; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--nuit-2); color: var(--encre-2); cursor: pointer; transition: background var(--t-court, 200ms), color var(--t-court, 200ms); }
+.ajout-cat-logos > button:hover, .ajout-cat-logos > .importer:hover { background: var(--accent-doux); color: var(--accent); }
+.ajout-cat-logos > .on { background: var(--accent); color: var(--accent-encre); }
+.ajout-cat-logos svg.i { width: 20px; height: 20px; }
+.ajout-cat-logos .apercu, .ajout-cat .apercu-mini { display: block; width: 28px; height: 28px; border-radius: 8px; background: center / cover no-repeat; }
+.ajout-cat .apercu-mini { width: 20px; height: 20px; border-radius: 5px; }
+.ajout-cat .aide { font-size: 13px; color: var(--encre-3); margin: 0; }
+.ajout-cat .erreur { margin: 0; }
+.ajout-cat-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ── Enregistrer une publication ── */
+:where(.p-communaute, .p-discussion) .reactions .enreg.on { color: var(--accent); }
+:where(.p-communaute, .p-discussion) .reactions .enreg.on svg.i { fill: currentColor; }
+:where(.p-communaute) .puces .puce.enreg { display: inline-flex; align-items: center; gap: 7px; }
+:where(.p-communaute) .puces .puce.enreg svg.i { width: 16px; height: 16px; }
+
+/* ── Menu « ⋯ » de l'auteur : Modifier, Supprimer ── */
+.menu-auteur { position: relative; margin-left: auto; align-self: center; }
+.contact-f + .menu-auteur, .contact + .menu-auteur { margin-left: 0; }
+.menu-auteur > summary { border: 0; list-style: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--encre-2); transition: background-color .2s, color .2s; }
+.menu-auteur > summary::-webkit-details-marker { display: none; }
+.menu-auteur > summary:hover, .menu-auteur[open] > summary { background: var(--nuit-3); color: var(--encre); }
+.menu-auteur > summary svg.i { width: 20px; height: 20px; fill: currentColor; }
+.menu-auteur-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 230px; padding: 6px; border-radius: 16px; background: var(--nuit-2); box-shadow: 0 18px 40px rgba(18,24,21,.16); display: grid; gap: 2px; animation: menu-auteur-in .2s ease-out; }
+@keyframes menu-auteur-in { from { opacity: 0; transform: translateY(-4px); } }
+.menu-auteur-liste > a, .menu-auteur-liste summary { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--encre); cursor: pointer; list-style: none; }
+.menu-auteur-liste summary::-webkit-details-marker { display: none; }
+.menu-auteur-liste > a:hover, .menu-auteur-liste summary:hover { background: var(--nuit-3); }
+.menu-auteur-liste svg.i { width: 18px; height: 18px; }
+.menu-auteur-liste .confirmer summary { color: #B3261E; }
+.menu-auteur-liste .confirmer form { padding: 8px 12px 10px; display: grid; gap: 10px; }
+.menu-auteur-liste .confirmer p { margin: 0; font-size: 13px; color: var(--encre-2); }
+.menu-auteur-liste .note { padding: 8px 12px; font-size: 13px; color: var(--encre-3); }
+.btn.btn-danger { background: #B3261E; color: #fff; height: 40px; }
+.btn.btn-danger:hover { background: #8F1E18; }
+/* Sur une carte de demande, le menu se cale à droite de la ligne d'infos */
+.dem .meta .menu-auteur { margin-left: auto; }

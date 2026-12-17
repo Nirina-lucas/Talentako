@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { moi } from "@/lib/supabase/server";
-import { CATEGORIES } from "@/lib/format";
-import { Icone } from "@/components/Icone";
+import { ChoixCategories } from "@/components/ChoixCategories";
 import { EcranCompte } from "@/components/compte/EcranCompte";
 import { Etapes } from "@/components/compte/Etapes";
 import { enregistrerArts } from "../actions";
@@ -33,14 +32,7 @@ async function Formulaire({ searchParams }: { searchParams: Recherche }) {
   const choisies = new Set(profil.specialties ?? []);
   return (
     <form action={enregistrerArts}>
-      <div className="disc">
-        {CATEGORIES.map((c) => (
-          <label key={c.slug} className="puce cat">
-            <input type="checkbox" name="specialties" value={c.slug} defaultChecked={choisies.has(c.slug)} />
-            <Icone nom={c.icon} />{c.label}
-          </label>
-        ))}
-      </div>
+      <ChoixCategories name="specialties" choisies={[...choisies]} className="disc" />
       {erreur ? <p className="erreur" role="alert">{erreur === "vide" ? "Choisissez au moins une catégorie." : "L'enregistrement a échoué. Réessayez."}</p> : null}
       <button className="btn btn-accent" type="submit" name="suite" value="publier">Terminer et publier ma première œuvre</button>
       <p className="bas-lien"><button type="submit" name="suite" value="fiche">Plus tard, voir ma fiche</button></p>

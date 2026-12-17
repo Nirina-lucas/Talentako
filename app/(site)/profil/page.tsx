@@ -39,6 +39,7 @@ async function Contenu() {
           <Link className="on" href="/profil"><Icone nom="i-crayon" />Informations et contacts</Link>
           {artiste ? <Link href={fiche}><Icone nom="i-image" />Mes œuvres</Link> : null}
           <Link href="/demandes?vue=miennes"><Icone nom="i-devis" />{artiste ? "Demandes de devis" : "Mes demandes"}</Link>
+          <Link href="/communaute?vue=enregistrees"><Icone nom="i-signet" />Enregistrées</Link>
           <Link href="/messages"><Icone nom="i-bulle" />Messages</Link>
           <form action="/deconnexion" method="post" style={{ display: "contents" }}>
             <button type="submit" className="sortie"><Icone nom="i-sortie" />Se déconnecter</button>

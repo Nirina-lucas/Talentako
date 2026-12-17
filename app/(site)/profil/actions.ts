@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { moi } from "@/lib/supabase/server";
-import { CATEGORIES } from "@/lib/format";
+import { chargerCategories } from "@/lib/categories";
 
 const RESEAUX = ["whatsapp", "contact_email", "facebook", "instagram", "tiktok"] as const;
 
@@ -57,7 +57,7 @@ export async function enregistrerProfil(formData: FormData) {
   };
 
   if (profil.role === "artiste") {
-    const valides = new Set(CATEGORIES.map((c) => c.slug));
+    const valides = new Set((await chargerCategories(true)).map((c) => c.slug));
     maj.specialties = formData.getAll("specialties").map(String).filter((s) => valides.has(s));
     maj.base_price = entier(formData, "base_price");
     const annees = entier(formData, "years_exp");

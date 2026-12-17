@@ -8,7 +8,7 @@ Les migrations sont dans `db/migrations/`, numérotées. **On les applique à la
 
 Chaque fichier est **rejouable** : il n'efface rien et n'ajoute que ce qui manque (`if not exists`, `create or replace`, politiques supprimées puis recréées). Les tables du site actuel (`profiles`, `artworks`, `quotes`, `posts`, `replies`) sont conservées et complétées ; leurs données restent en place.
 
-**Appliquées le 16 décembre 2026** sur le projet zmqlwcvkybzjqkbcwvvp (sauvegarde des 5 tables prise juste avant, hors du dépôt).
+**001 à 008 appliquées le 16 décembre 2026, 009 le 17 décembre 2026** sur le projet zmqlwcvkybzjqkbcwvvp (sauvegarde des 5 tables prise juste avant, hors du dépôt).
 Adaptations à la base réelle : la fonction existante `handle_new_user` (déclencheur `on_auth_user_created`) est mise à jour au lieu d'en ajouter une seconde ;
 les contraintes `quotes_status_check` et `posts_topic_check` sont élargies en gardant les valeurs de l'ancien site, qui continue donc de fonctionner.
 
@@ -26,6 +26,7 @@ Les 8 fichiers ont été testés deux fois de suite sur une base PostgreSQL loca
 | 006 | Communauté : publications, commentaires, « j'aime » ; une demande de devis publique paraît automatiquement dans le fil |
 | 007 | Avis vérifiés (seulement après réception confirmée), réponse de l'artiste, vue `artist_stats` (note, avis, ventes) |
 | 008 | Notifications sur toutes les actions (messages, offres, étapes de commande, j'aime, commentaires, avis) |
+| 009 | Catégories ajoutées par les membres (fonction `ajouter_categorie`, logo = icône ou image), date de modification des publications et demandes (la publication suit sa demande), suppression d'une demande bloquée une fois l'artiste choisi, publications enregistrées (`post_saves`, privées) |
 
 ## Réglages à faire dans le tableau de bord Supabase
 

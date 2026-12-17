@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { supabaseNavigateur } from "@/lib/supabase/client";
 import { Icone } from "@/components/Icone";
+import type { Publication } from "./donnees";
 
 const SUJETS = [
   { cle: "collaboration", label: "Collaboration" },
@@ -18,12 +19,15 @@ const MAX_PHOTOS = 4;
 const abonner = (f: () => void) => { window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); };
 const lireAncre = () => window.location.hash;
 
-// Fenêtre « Lancer une discussion » (partages/modale-discussion.html)
-export function FenetreDiscussion({ userId, retour }: { userId: string | null; retour: string }) {
+// Fenêtre « Lancer une discussion » (partages/modale-discussion.html).
+// Avec « publication », la même fenêtre sert à la modifier (ancre #modifier).
+export function FenetreDiscussion({ userId, retour, publication }: { userId: string | null; retour: string; publication?: Publication }) {
+  const nomAncre = publication ? "modifier" : "discussion";
   const ancre = useSyncExternalStore(abonner, lireAncre, () => "");
-  const ouverte = ancre === "#discussion";
+  const ouverte = ancre === `#${nomAncre}`;
   const routeur = useRouter();
-  const [sujet, setSujet] = useState("collaboration");
+  const [sujet, setSujet] = useState(publication && SUJETS.some((s) => s.cle === publication.topic) ? publication.topic : publication ? "autre" : "collaboration");
+  const [gardees, setGardees] = useState<string[]>(publication?.images ?? []);
   const [photos, setPhotos] = useState<File[]>([]);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -46,6 +50,18 @@ export function FenetreDiscussion({ userId, retour }: { userId: string | null; r
         if (error) throw error;
         urls.push(sb.storage.from("messages").getPublicUrl(chemin).data.publicUrl);
       }
+      if (publication) {
+        const { error } = await sb.from("posts").update({ topic: sujet, title: titre, body: message || null, images: [...gardees, ...urls], edited_at: new Date().toISOString() }).eq("id", publication.id);
+        if (error) throw error;
+        // Photos retirées : on les efface du dépôt (dossier de l'auteur)
+        const retirees = (publication.images ?? []).filter((u) => !gardees.includes(u)).map((u) => u.split("/storage/v1/object/public/messages/")[1]).filter(Boolean);
+        if (retirees.length) await sb.storage.from("messages").remove(retirees.map(decodeURIComponent));
+        setPhotos([]);
+        setEnvoi(false);
+        routeur.replace(`/communaute/${publication.id}?toast=${encodeURIComponent("Votre publication est modifiée")}`);
+        routeur.refresh();
+        return;
+      }
       const { data, error } = await sb.from("posts").insert({ user_id: userId, topic: sujet, title: titre, body: message || null, images: urls }).select("id").single();
       if (error) throw error;
       setPhotos([]);
@@ -58,26 +74,29 @@ export function FenetreDiscussion({ userId, retour }: { userId: string | null; r
   }
 
   return (
-    <div className={`modale${ouverte ? " ouverte" : ""}`} id="discussion">
+    <div className={`modale${ouverte ? " ouverte" : ""}`} id={nomAncre}>
       {userId ? (
         <form className="boite boite-simple" action={publier}>
           <div className="form">
-            <div className="haut"><h2>Lancer une discussion</h2><a className="fermer" href="#ferme" title="Fermer"><Icone nom="i-croix" /></a></div>
-            <p className="sous">Posez une question, cherchez un partenaire, partagez un bon plan.</p>
+            <div className="haut"><h2>{publication ? "Modifier la publication" : "Lancer une discussion"}</h2><a className="fermer" href="#ferme" title="Fermer"><Icone nom="i-croix" /></a></div>
+            <p className="sous">{publication ? "Corrigez le titre, le message ou les photos. La mention « modifiée » s'affichera." : "Posez une question, cherchez un partenaire, partagez un bon plan."}</p>
             <div><span className="etiquette">Catégorie</span>
               <div className="puces">{SUJETS.map((s) => (
                 <button type="button" key={s.cle} className={`puce${sujet === s.cle ? " on" : ""}`} aria-pressed={sujet === s.cle} onClick={() => setSujet(s.cle)}>{s.label}</button>
               ))}</div>
             </div>
-            <label><span className="etiquette">Titre</span><input className="champ" name="titre" required maxLength={140} placeholder="Je cherche un potier pour une commande de 40 vases" /></label>
-            <label><span className="etiquette">Message</span><textarea className="champ" name="message" rows={4} placeholder="Donnez les détails : où, quand, combien…" /></label>
+            <label><span className="etiquette">Titre</span><input className="champ" name="titre" required maxLength={140} defaultValue={publication?.title ?? ""} placeholder="Je cherche un potier pour une commande de 40 vases" /></label>
+            <label><span className="etiquette">Message</span><textarea className="champ" name="message" rows={4} defaultValue={publication?.body ?? ""} placeholder="Donnez les détails : où, quand, combien…" /></label>
             <div className="photos-d">
+              {gardees.map((u) => (
+                <span key={u} style={{ backgroundImage: `url(${u})` }}><button type="button" title="Retirer" onClick={() => setGardees(gardees.filter((x) => x !== u))}><Icone nom="i-croix" /></button></span>
+              ))}
               {apercus.map((u, i) => (
                 <span key={u} style={{ backgroundImage: `url(${u})` }}><button type="button" title="Retirer" onClick={() => setPhotos(photos.filter((_, j) => j !== i))}><Icone nom="i-croix" /></button></span>
               ))}
-              {photos.length < MAX_PHOTOS ? (
+              {gardees.length + photos.length < MAX_PHOTOS ? (
                 <label className="puce"><Icone nom="i-image" />Ajouter des photos
-                  <input type="file" accept="image/*" multiple hidden onChange={(e) => { setPhotos([...photos, ...Array.from(e.target.files ?? [])].slice(0, MAX_PHOTOS)); e.target.value = ""; }} />
+                  <input type="file" accept="image/*" multiple hidden onChange={(e) => { setPhotos([...photos, ...Array.from(e.target.files ?? [])].slice(0, MAX_PHOTOS - gardees.length)); e.target.value = ""; }} />
                 </label>
               ) : null}
             </div>
@@ -85,7 +104,7 @@ export function FenetreDiscussion({ userId, retour }: { userId: string | null; r
             <div className="actions">
               <span className="vis-note">Visible par tous les membres</span>
               <a className="btn btn-ligne" href="#ferme">Annuler</a>
-              <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}>{envoi ? "Publication…" : "Publier la discussion"}</button>
+              <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}>{envoi ? "Enregistrement…" : publication ? "Enregistrer les modifications" : "Publier la discussion"}</button>
             </div>
           </div>
         </form>

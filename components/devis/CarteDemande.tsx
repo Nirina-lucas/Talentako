@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Icone } from "@/components/Icone";
 import { categorie, ilYa } from "@/lib/format";
-import { confirmerOffre, contacter } from "@/app/(site)/demandes/actions";
+import { confirmerOffre, contacter, supprimerDemande } from "@/app/(site)/demandes/actions";
+import { MenuAuteur } from "@/components/communaute/MenuAuteur";
 import { type Auteur, type Demande, echeance, estNouvelle, montant, nomCourt, ouverte, pluriel, remise, titreDemande } from "./outils";
 
 export type Mode = "visiteur" | "artiste" | "client" | "proprio";
@@ -19,7 +20,16 @@ export function CarteDemande({ d, auteur, mode, offre, nbOffres, retour }: {
           {estNouvelle(d.created_at) && ouverte(d) ? <span className="cat neuf">Nouveau</span> : null}
           {!ouverte(d) ? <span className="cat">{d.status === "artiste_trouve" ? "Artiste trouvé" : "Fermée"}</span> : null}
           {cat ? <span className="cat">{cat.label}</span> : null}
-          <span className="qui">Publié {ilYa(d.created_at)} · {mode === "proprio" ? "par vous" : `${qui}${d.city ? `, ${d.city}` : ""}`}</span>
+          <span className="qui">Publié {ilYa(d.created_at)} · {mode === "proprio" ? "par vous" : `${qui}${d.city ? `, ${d.city}` : ""}`}{d.edited_at ? " · modifiée" : ""}</span>
+          {mode === "proprio" ? (
+            <MenuAuteur
+              modifier={d.chosen_artist_id || d.status === "artiste_trouve" ? null : `/demandes/${d.id}/modifier`}
+              action={supprimerDemande}
+              champs={{ demande: d.id, retour }}
+              quoi="cette demande et sa publication dans la Communauté"
+              bloque={d.chosen_artist_id || d.status === "artiste_trouve" ? "Artiste choisi : la demande ne peut plus être supprimée" : null}
+            />
+          ) : null}
         </div>
         <h2>{titreDemande(d)}</h2>
         {d.brief ? <p>{d.brief}</p> : null}

@@ -1,11 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config";
+import { chargerCategories } from "../categories";
 
 // Client Supabase côté serveur (Server Components, Server Actions, Route Handlers).
 // La session vit dans les cookies ; proxy.ts la rafraîchit à chaque requête.
 export async function supabaseServeur() {
-  const jar = await cookies();
+  // Toute page qui lit la base a aussi la liste des catégories à jour (catégories des membres comprises)
+  const [jar] = await Promise.all([cookies(), chargerCategories()]);
   return createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll: () => jar.getAll(),

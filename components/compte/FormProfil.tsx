@@ -4,7 +4,7 @@ import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import type { Profil } from "@/lib/supabase/server";
 import { supabaseNavigateur } from "@/lib/supabase/client";
-import { CATEGORIES } from "@/lib/format";
+import { ChoixCategories } from "@/components/ChoixCategories";
 import { Avatar } from "@/components/Avatar";
 import { Icone } from "@/components/Icone";
 import { VILLES } from "./villes";
@@ -98,14 +98,7 @@ export function FormProfil({ profil, action, annuler }: { profil: Profil; action
             <>
               <div className="plein">
                 <span className="etiquette">Mes catégories d&apos;art</span>
-                <div className="puces">
-                  {CATEGORIES.map((c) => (
-                    <label key={c.slug} className="puce cat">
-                      <input type="checkbox" name="specialties" value={c.slug} defaultChecked={choisies.has(c.slug)} />
-                      <Icone nom={c.icon} />{c.label}
-                    </label>
-                  ))}
-                </div>
+                <ChoixCategories name="specialties" choisies={[...choisies]} />
               </div>
               <div>
                 <label className="etiquette" htmlFor="base_price">Tarif de base</label>

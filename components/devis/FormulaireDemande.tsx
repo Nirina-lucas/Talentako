@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { supabaseNavigateur } from "@/lib/supabase/client";
 import { CATEGORIES, ar, categorie } from "@/lib/format";
 import { Icone } from "@/components/Icone";
-import { nomCourt } from "./outils";
+import { nomCourt, type Demande } from "./outils";
+import { AjouterCategorie } from "@/components/AjouterCategorie";
 
 const VILLES = ["Antananarivo", "Antsirabe", "Toamasina", "Mahajanga", "Fianarantsoa", "Toliara", "Antsiranana", "Ambalavao", "Morondava", "Nosy Be", "Sainte-Marie", "Fort-Dauphin"];
 const REMISES = [
@@ -18,17 +19,20 @@ const MAX_IMAGES = 4;
 type Artiste = { id: string; nom: string; specialite: string | null };
 
 // Formulaire « Publier une demande » (3c) avec l'aperçu « Ce que verront les artistes »
-export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyennes }: {
+// Avec « initiale », le formulaire modifie une demande existante (le prix est figé si des artistes l'ont déjà confirmé).
+export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyennes, initiale, prixFige = false }: {
   userId: string; nom: string | null; villeParDefaut: string; artiste: Artiste | null; moyennes: Record<string, number>;
+  initiale?: Demande; prixFige?: boolean;
 }) {
   const routeur = useRouter();
-  const [titre, setTitre] = useState("");
-  const [cat, setCat] = useState(artiste?.specialite && categorie(artiste.specialite) ? artiste.specialite : "portrait");
-  const [description, setDescription] = useState("");
-  const [prix, setPrix] = useState("");
-  const [date, setDate] = useState("");
-  const [ville, setVille] = useState(villeParDefaut);
-  const [remise, setRemise] = useState("main-propre");
+  const [titre, setTitre] = useState(initiale?.title ?? initiale?.project_type ?? "");
+  const [cat, setCat] = useState(initiale?.category ?? (artiste?.specialite && categorie(artiste.specialite) ? artiste.specialite : "portrait"));
+  const [description, setDescription] = useState(initiale?.brief ?? "");
+  const [prix, setPrix] = useState(initiale?.desired_price ? initiale.desired_price.toLocaleString("fr-FR").replace(/\s/g, " ") : "");
+  const [date, setDate] = useState(initiale?.deadline?.slice(0, 10) ?? "");
+  const [ville, setVille] = useState(initiale ? (initiale.city ?? "") : villeParDefaut);
+  const [remise, setRemise] = useState(initiale?.delivery_mode ?? "main-propre");
+  const [gardees, setGardees] = useState<string[]>(initiale?.ref_images ?? []);
   const [images, setImages] = useState<File[]>([]);
   const [pour, setPour] = useState<Artiste | null>(artiste);
   const [envoi, setEnvoi] = useState(false);
@@ -57,6 +61,18 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         const { error } = await sb.storage.from("messages").upload(chemin, f, { cacheControl: "31536000", upsert: false });
         if (error) throw error;
         urls.push(sb.storage.from("messages").getPublicUrl(chemin).data.publicUrl);
+      }
+      if (initiale) {
+        const { error } = await sb.from("quotes").update({
+          title: titre.trim(), category: cat, brief: description.trim() || null, ...(prixFige ? {} : { desired_price: montant }),
+          deadline: date || null, city: ville.trim() || null, delivery_mode: remise, ref_images: [...gardees, ...urls], edited_at: new Date().toISOString(),
+        }).eq("id", initiale.id);
+        if (error) throw error;
+        const retirees = (initiale.ref_images ?? []).filter((u) => !gardees.includes(u)).map((u) => u.split("/storage/v1/object/public/messages/")[1]).filter(Boolean);
+        if (retirees.length) await sb.storage.from("messages").remove(retirees.map(decodeURIComponent));
+        routeur.push(`/demandes?vue=miennes&toast=${encodeURIComponent("Votre demande est modifiée")}#d-${initiale.id}`);
+        routeur.refresh();
+        return;
       }
       const { data, error } = await sb.from("quotes").insert({
         client_id: userId, title: titre.trim(), category: cat, brief: description.trim() || null, desired_price: montant,
@@ -103,6 +119,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
             {CATEGORIES.map((c) => (
               <button type="button" key={c.slug} className={`puce cat${cat === c.slug ? " on" : ""}`} aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}><Icone nom={c.icon} />{c.label}</button>
             ))}
+            <AjouterCategorie classeBouton="puce cat" onAjout={(c) => setCat(c.slug)} />
           </div>
         </div>
         <label className="plein"><span className="etiquette">Description</span>
@@ -111,14 +128,19 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         </label>
         <div className="plein"><span className="etiquette">Images de référence (facultatif)</span>
           <div className="refs">
+            {gardees.map((u) => (
+              <span key={u} style={{ backgroundImage: `url(${u})` }}>
+                <button type="button" title="Retirer" onClick={() => setGardees(gardees.filter((x) => x !== u))}><Icone nom="i-croix" /></button>
+              </span>
+            ))}
             {apercus.map((u, i) => (
               <span key={u} style={{ backgroundImage: `url(${u})` }}>
                 <button type="button" title="Retirer" onClick={() => setImages(images.filter((_, j) => j !== i))}><Icone nom="i-croix" /></button>
               </span>
             ))}
-            {images.length < MAX_IMAGES ? (
+            {gardees.length + images.length < MAX_IMAGES ? (
               <label className="ajout"><span><Icone nom="i-plus" />Ajouter</span>
-                <input type="file" accept="image/*" multiple hidden onChange={(e) => { setImages([...images, ...Array.from(e.target.files ?? [])].slice(0, MAX_IMAGES)); e.target.value = ""; }} />
+                <input type="file" accept="image/*" multiple hidden onChange={(e) => { setImages([...images, ...Array.from(e.target.files ?? [])].slice(0, MAX_IMAGES - gardees.length)); e.target.value = ""; }} />
               </label>
             ) : null}
           </div>
@@ -129,11 +151,11 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         <h3 className="partie">2. Prix et conditions</h3>
         <label className="plein"><span className="etiquette">Prix souhaité</span>
           <span className="prix-champ">
-            <input className="champ" name="prix" inputMode="numeric" required value={prix} placeholder="250 000"
+            <input className="champ" name="prix" inputMode="numeric" required value={prix} placeholder="250 000" readOnly={prixFige}
               onChange={(e) => { const n = Number(e.target.value.replace(/\D/g, "")); setPrix(n ? n.toLocaleString("fr-FR").replace(/\s/g, " ") : ""); }} />
             <span>Ar</span>
           </span>
-          <span className="aide">Le prix que vous êtes prêt à payer. Les artistes le confirment, ou vous contactent pour en parler.</span>
+          <span className="aide">{prixFige ? "Des artistes ont déjà confirmé ce prix : il ne peut plus changer. Fermez la demande et publiez-en une autre pour un autre prix." : "Le prix que vous êtes prêt à payer. Les artistes le confirment, ou vous contactent pour en parler."}</span>
         </label>
         {moyenne ? (
           <div className="repere">
@@ -143,7 +165,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
           </div>
         ) : null}
         <label><span className="etiquette">Pour quand ?</span>
-          <input className="champ" type="date" name="date" min={aujourdhui} value={date} onChange={(e) => setDate(e.target.value)} />
+          <input className="champ" type="date" name="date" min={initiale ? undefined : aujourdhui} value={date} onChange={(e) => setDate(e.target.value)} />
         </label>
         <label><span className="etiquette">Ville</span>
           <input className="champ" name="ville" list="villes-mada" value={ville} onChange={(e) => setVille(e.target.value)} placeholder="Antananarivo" />
@@ -160,7 +182,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         <div className="plein apercu">
           <small>Ce que verront les artistes</small>
           <article className="dem">
-            <div className="meta"><span className="cat">{libelleCat}</span>À l&apos;instant · {nomCourt(nom)}{ville ? `, ${ville}` : ""}</div>
+            <div className="meta"><span className="cat">{libelleCat}</span>{initiale ? "Modifiée à l'instant" : "À l'instant"} · {nomCourt(nom)}{ville ? `, ${ville}` : ""}</div>
             <h2 className={titre ? "" : "vide"}>{titre || "Le titre de votre demande"}</h2>
             <p className={description ? "" : "vide"}>{description || "Votre description paraîtra ici."}</p>
             <div className="ligne"><div><small>Prix souhaité</small><b>{montant ? ar(montant) : "— Ar"}</b></div><span>{quand}</span></div>
@@ -174,7 +196,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         <div className="envoi">
           <p>Votre demande reste en ligne jusqu&apos;à ce que vous la fermiez, dès que vous avez trouvé votre artiste.</p>
           {erreur ? <p className="erreur" role="alert">{erreur}</p> : null}
-          <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}><Icone nom="i-envoi" />{envoi ? "Publication…" : "Publier la demande"}</button>
+          <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}><Icone nom="i-envoi" />{envoi ? "Enregistrement…" : initiale ? "Enregistrer les modifications" : "Publier la demande"}</button>
         </div>
       </div>
     </form>

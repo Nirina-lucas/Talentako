@@ -9,7 +9,8 @@ import { Avatar } from "@/components/Avatar";
 import { nomCourt, pluriel, sujetLabel } from "@/components/devis/outils";
 import { Jaime } from "@/components/communaute/Jaime";
 import { BlocDevis } from "@/components/communaute/BlocDevis";
-import { Contact } from "@/components/communaute/CartePublication";
+import { Contact, MenuPublication } from "@/components/communaute/CartePublication";
+import { Enregistrer } from "@/components/communaute/Enregistrer";
 import { FenetreDiscussion } from "@/components/communaute/FenetreDiscussion";
 import { COLS_POST, type Publication, UUID, contextePublications } from "@/components/communaute/donnees";
 import { commenter } from "../actions";
@@ -74,7 +75,7 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
           <article className="sujet">
             <div className="meta">
               <Avatar nom={a?.full_name ?? null} url={a?.avatar_url} taille={46} className="av" />
-              <span><b>{a?.role === "artiste" ? <Link href={`/artistes/${a.id}`}>{a.full_name}</Link> : (a?.full_name ?? "Membre")}</b>{a?.city ? ` · ${a.city}` : ""} · {ilYa(p.created_at)}</span>
+              <span><b>{a?.role === "artiste" ? <Link href={`/artistes/${a.id}`}>{a.full_name}</Link> : (a?.full_name ?? "Membre")}</b>{a?.city ? ` · ${a.city}` : ""} · {ilYa(p.created_at)}{p.edited_at ? " · modifiée" : ""}</span>
               <span className="cat">{sujetLabel(p.topic)}</span>
             </div>
             <h1>{p.title || "Sans titre"}</h1>
@@ -84,7 +85,9 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
             <div className="reactions">
               <Jaime cible="post" id={p.id} aime={ctx.aimes.has(p.id)} nombre={s?.nb_jaime ?? 0} userId={uid} retour={ici} suffixe=" J'aime" />
               <a className="r" href="#saisie"><Icone nom="i-bulle" />Commenter</a>
+              <Enregistrer id={p.id} enregistre={ctx.enregistres.has(p.id)} userId={uid} retour={ici} />
               <Contact auteur={p.user_id} uid={uid} demande={p.quote_id} retour={ici} texte={`Contacter ${prenom} par message`} />
+              {uid === p.user_id ? <MenuPublication p={p} q={q} /> : null}
             </div>
           </article>
 
@@ -138,6 +141,7 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
         </aside>
       </div>
       <FenetreDiscussion userId={uid} retour="/communaute#discussion" />
+      {uid === p.user_id && !p.quote_id ? <FenetreDiscussion userId={uid} retour={ici} publication={p} /> : null}
     </>
   );
 }
