@@ -4,6 +4,16 @@ import { useEffect, useRef } from "react";
 
 const MENUS = ".panneau-notifs, .menu-moi";
 
+// Place un menu de l'en-tête juste sous son bouton, aligné sur son bord droit (sur mobile, mobile.css s'en charge)
+function placer(menu: HTMLElement) {
+  const declencheur = document.querySelector<HTMLElement>(`[data-ouvre="${menu.id}"]`);
+  if (!declencheur || innerWidth <= 700) { menu.style.top = menu.style.right = menu.style.left = ""; return; }
+  const r = declencheur.getBoundingClientRect();
+  menu.style.top = `${Math.round(r.bottom + 10)}px`;
+  menu.style.right = `${Math.max(12, Math.round(innerWidth - r.right))}px`;
+  menu.style.left = "auto";
+}
+
 function fermerMenus(sauf?: Element | null) {
   document.querySelectorAll(MENUS).forEach((m) => { if (m !== sauf) m.classList.remove("ouverte"); });
   document.querySelectorAll("[data-ouvre]").forEach((b) => {
@@ -60,6 +70,7 @@ export function Mouvement() {
         if (!menu) return;
         const ouvrir = !menu.classList.contains("ouverte");
         fermerMenus(menu);
+        if (ouvrir) placer(menu);
         menu.classList.toggle("ouverte", ouvrir);
         declencheur.setAttribute("aria-expanded", String(ouvrir));
         return;
@@ -92,11 +103,26 @@ export function Mouvement() {
 
     document.addEventListener("pointerdown", onde);
     document.addEventListener("click", clic);
+    // En-tête collé en haut : il se resserre dès qu'on fait défiler ; les menus ouverts suivent leur bouton
+    let raf = 0;
+    const defile = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        document.body.classList.toggle("defile", scrollY > 8);
+        document.querySelectorAll<HTMLElement>(".panneau-notifs.ouverte, .menu-moi.ouverte").forEach(placer);
+      });
+    };
+    defile();
+    addEventListener("scroll", defile, { passive: true });
+    addEventListener("resize", defile);
     document.addEventListener("keydown", echap);
     return () => {
       document.removeEventListener("pointerdown", onde);
       document.removeEventListener("click", clic);
       document.removeEventListener("keydown", echap);
+      removeEventListener("scroll", defile);
+      removeEventListener("resize", defile);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
