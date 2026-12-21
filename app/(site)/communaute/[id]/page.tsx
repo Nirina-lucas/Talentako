@@ -9,9 +9,10 @@ import { Avatar } from "@/components/Avatar";
 import { nomCourt, pluriel, sujetLabel } from "@/components/devis/outils";
 import { Jaime } from "@/components/communaute/Jaime";
 import { BlocDevis } from "@/components/communaute/BlocDevis";
-import { Contact, MenuPublication } from "@/components/communaute/CartePublication";
+import { Contact, InfosPost, MenuPublication } from "@/components/communaute/CartePublication";
 import { Enregistrer } from "@/components/communaute/Enregistrer";
-import { FenetreDiscussion } from "@/components/communaute/FenetreDiscussion";
+import { FenetreAncre } from "@/components/FenetreAncre";
+import { FormulairePost, type SujetPost } from "@/components/publier/FormulairePost";
 import { COLS_POST, type Publication, UUID, contextePublications } from "@/components/communaute/donnees";
 import { commenter } from "../actions";
 import "@/app/styles/communaute.css";
@@ -76,9 +77,10 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
             <div className="meta">
               <Avatar nom={a?.full_name ?? null} url={a?.avatar_url} taille={46} className="av" />
               <span><b>{a?.role === "artiste" ? <Link href={`/artistes/${a.id}`}>{a.full_name}</Link> : (a?.full_name ?? "Membre")}</b>{a?.city ? ` · ${a.city}` : ""} · {ilYa(p.created_at)}{p.edited_at ? " · modifiée" : ""}</span>
-              <span className="cat">{sujetLabel(p.topic)}</span>
+              <span className={`cat t-${p.topic}`}>{sujetLabel(p.topic)}</span>
             </div>
             <h1>{p.title || "Sans titre"}</h1>
+            <InfosPost p={p} />
             {p.body ? <p>{p.body}</p> : null}
             {p.images?.length ? <div className="photos">{p.images.map((u) => <a key={u} href={u} target="_blank" rel="noreferrer" style={{ backgroundImage: `url(${u})` }} aria-label="Voir la photo" />)}</div> : null}
             {q ? <BlocDevis q={q} role={role} uid={uid} offre={ctx.offres.get(q.id)} nbOffres={ctx.nbOffres.get(q.id) ?? 0} retour={ici} /> : null}
@@ -128,7 +130,7 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
         </div>
 
         <aside className="cote">
-          <div className="encart"><h3>Une autre question ?</h3><p>Matériel, prix, collaboration : la communauté répond vite.</p><a className="btn btn-ligne" href="#discussion"><Icone nom="i-bulle" />Lancer une discussion</a></div>
+          <div className="encart"><h3>Une autre question ?</h3><p>Matériel, prix, collaboration : la communauté répond vite.</p><a className="btn btn-ligne" href="#publier"><Icone nom="i-plus" />Publier</a></div>
           {memeSujet?.length ? (
             <div className="encart"><h3>Dans la même catégorie</h3>
               <div className="liens">
@@ -140,8 +142,13 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
           ) : null}
         </aside>
       </div>
-      <FenetreDiscussion userId={uid} retour="/communaute#discussion" />
-      {uid === p.user_id && !p.quote_id ? <FenetreDiscussion userId={uid} retour={ici} publication={p} /> : null}
+      {uid && uid === p.user_id && !p.quote_id ? (
+        <FenetreAncre ancre="modifier">
+          <div className="boite boite-simple">
+            <FormulairePost sujet={(["collaboration", "materiel", "question"].includes(p.topic) ? p.topic : "question") as SujetPost} userId={uid} publication={p} />
+          </div>
+        </FenetreAncre>
+      ) : null}
     </>
   );
 }

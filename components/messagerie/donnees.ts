@@ -10,6 +10,7 @@ export type LigneConversation = {
   apercu: string;
   nonLus: number;
   confirmee: boolean;       // une offre confirmée ou une commande en cours
+  archivee: boolean;        // archivée par moi
   etiquette: string | null; // « Confirmé », « En cours »…
   demande: { id: string; title: string; mienne: boolean } | null;
 };
@@ -24,11 +25,12 @@ const ETIQUETTES: Record<string, string> = {
 export async function chargerConversations(sb: SupabaseClient, moiId: string): Promise<LigneConversation[]> {
   const { data: mes } = await sb
     .from("conversation_members")
-    .select("conversation_id,last_read_at,conversations(id,quote_id,artwork_id,last_message_at)")
-    .eq("user_id", moiId);
+    .select("conversation_id,last_read_at,archived_at,hidden,conversations(id,quote_id,artwork_id,last_message_at)")
+    .eq("user_id", moiId)
+    .eq("hidden", false); // supprimées pour moi : absentes jusqu'au prochain message
   const lignes = (mes ?? [])
-    .map((m) => ({ lu: m.last_read_at as string, c: m.conversations as unknown as { id: string; quote_id: string | null; artwork_id: string | null; last_message_at: string } | null }))
-    .filter((m): m is { lu: string; c: { id: string; quote_id: string | null; artwork_id: string | null; last_message_at: string } } => !!m.c);
+    .map((m) => ({ lu: m.last_read_at as string, archivee: !!m.archived_at, c: m.conversations as unknown as { id: string; quote_id: string | null; artwork_id: string | null; last_message_at: string } | null }))
+    .filter((m): m is { lu: string; archivee: boolean; c: { id: string; quote_id: string | null; artwork_id: string | null; last_message_at: string } } => !!m.c);
   if (!lignes.length) return [];
   const ids = lignes.map((l) => l.c.id);
   const demandesIds = [...new Set(lignes.map((l) => l.c.quote_id).filter(Boolean))] as string[];
@@ -73,6 +75,7 @@ export async function chargerConversations(sb: SupabaseClient, moiId: string): P
         apercu: apercu(info?.dernier ?? null, moiId, autre?.full_name ?? null),
         nonLus: info?.nonLus ?? 0,
         confirmee: !!statut || avecOffre.has(l.c.id),
+        archivee: l.archivee,
         etiquette: statut ? ETIQUETTES[statut] ?? null : avecOffre.has(l.c.id) ? "Confirmé" : null,
         demande: d ? { id: d.id, title: d.title, mienne: d.client_id === moiId } : null,
       };

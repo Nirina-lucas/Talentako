@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { Icone } from "@/components/Icone";
-import { ilYa } from "@/lib/format";
+import { ar, categorie, ilYa } from "@/lib/format";
 import { contacter } from "@/app/(site)/demandes/actions";
 import { pluriel, sujetLabel } from "@/components/devis/outils";
 import { Jaime } from "./Jaime";
@@ -25,6 +25,7 @@ export function CartePublication({ p, ctx, uid, role, retour }: { p: Publication
       <div>
         <div className="meta"><b>{a?.full_name ?? "Membre"}</b>{a?.city ? ` · ${a.city}` : ""} · {ilYa(p.created_at)}{p.edited_at ? " · modifiée" : ""}</div>
         <h3><Link href={lien}>{p.title || "Sans titre"}</Link></h3>
+        <InfosPost p={p} />
         {p.body ? <p>{p.body}</p> : null}
         {p.images?.length ? <div className="photos">{p.images.slice(0, 4).map((u) => <Link key={u} href={lien} style={{ backgroundImage: `url(${u})` }} aria-label="Photo" />)}</div> : null}
         {q ? <BlocDevis q={q} role={role} uid={uid} offre={ctx.offres.get(q.id)} nbOffres={ctx.nbOffres.get(q.id) ?? 0} retour={retour} /> : null}
@@ -36,9 +37,24 @@ export function CartePublication({ p, ctx, uid, role, retour }: { p: Publication
           {uid === p.user_id ? <MenuPublication p={p} q={q} /> : null}
         </div>
       </div>
-      <span className={`cat${p.topic === "devis" ? " devis" : p.topic === "collaboration" ? " collab" : ""}`}>{sujetLabel(p.topic)}</span>
+      <span className={`cat t-${p.topic}`}>{sujetLabel(p.topic)}</span>
     </article>
   );
+}
+
+// Détails propres au sujet : type d'art et ville (Collaboration), vente ou recherche et prix (Matériel)
+export function InfosPost({ p }: { p: Publication }) {
+  const bouts: React.ReactNode[] = [];
+  if (p.topic === "collaboration") {
+    const c = categorie(p.category);
+    if (c) bouts.push(<span key="c"><Icone nom={c.icon} />{c.label}</span>);
+    if (p.city) bouts.push(<span key="v"><Icone nom="i-lieu" />{p.city}</span>);
+  }
+  if (p.topic === "materiel") {
+    bouts.push(<span key="k" className={`sorte ${p.sale_kind === "recherche" ? "cherche" : "vend"}`}>{p.sale_kind === "recherche" ? "Recherché" : "À vendre"}</span>);
+    if (p.price != null) bouts.push(<span key="p" className="prix-p">{p.sale_kind === "recherche" ? "Budget " : ""}{ar(p.price)}</span>);
+  }
+  return bouts.length ? <div className="infos-post">{bouts}</div> : null;
 }
 
 // Menu de l'auteur : une publication « devis » se modifie et se supprime comme demande

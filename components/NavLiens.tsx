@@ -6,14 +6,13 @@ import { useEffect, useRef } from "react";
 const LIENS = [
   { p: "decouvrir", href: "/", label: "Découvrir" },
   { p: "artistes", href: "/artistes", label: "Artistes" },
-  { p: "tarifs", href: "/demandes", label: "Demandes de devis" },
   { p: "communaute", href: "/communaute", label: "Communauté" },
 ];
 
 export function actifDe(chemin: string) {
   if (chemin === "/" || chemin.startsWith("/oeuvres")) return "decouvrir";
   if (chemin.startsWith("/artistes")) return "artistes";
-  if (chemin.startsWith("/demandes")) return "tarifs";
+  if (chemin.startsWith("/demandes")) return "communaute";
   if (chemin.startsWith("/communaute")) return "communaute";
   if (chemin.startsWith("/messages")) return "messages";
   if (chemin.startsWith("/profil")) return "profil";

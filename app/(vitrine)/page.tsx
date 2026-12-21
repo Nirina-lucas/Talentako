@@ -233,7 +233,7 @@ async function Contenu() {
             <div data-tilt="8" className="service on"><div className="ic"><Icone nom="i-image" /></div><h3>Commander une œuvre</h3><p>Le prix est affiché, l&apos;artiste confirme et vous payez par mobile money.</p><a href="#oeuvres">Voir les œuvres<Icone nom="i-fleche" /></a><span className="reflet" /></div>
             <div data-tilt="8" className="service"><div className="ic"><Icone nom="i-devis" /></div><h3>Demander un devis</h3><p>Votre brief part vers les artistes disponibles, qui répondent directement.</p><Link href="/demandes/nouvelle">Décrire mon projet<Icone nom="i-fleche" /></Link><span className="reflet" /></div>
             <div data-tilt="8" className="service"><div className="ic"><Icone nom="c-toile" /></div><h3>Publier ses œuvres</h3><p>Vous êtes artiste : montrez votre travail, fixez votre tarif de base.</p>
-              {artiste ? <a href="#publier">Publier une œuvre<Icone nom="i-fleche" /></a>
+              {artiste ? <a href="#publier-oeuvre">Publier une œuvre<Icone nom="i-fleche" /></a>
                 : profil ? <Link href="/profil">Mon profil<Icone nom="i-fleche" /></Link>
                 : <Link href="/inscription">Créer ma fiche d&apos;artiste<Icone nom="i-fleche" /></Link>}
               <span className="reflet" /></div>

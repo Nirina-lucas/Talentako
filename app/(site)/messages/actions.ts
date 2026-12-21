@@ -58,3 +58,15 @@ export async function donnerAvis(f: FormData) {
   });
   redirect(vers(conv, error ? error.message : "Merci ! Votre avis est publié sur sa fiche"));
 }
+
+// Archiver, désarchiver ou supprimer (pour moi seulement) une conversation
+export async function rangerConversation(f: FormData) {
+  const conv = texte(f, "conversation");
+  const action = texte(f, "action");
+  if (!UUID.test(conv) || !["archiver", "desarchiver", "supprimer"].includes(action)) redirect("/messages");
+  const sb = await connecte();
+  const { error } = await sb.rpc("ranger_conversation", { conv, action });
+  if (error) redirect(vers(conv, error.message));
+  if (action === "desarchiver") redirect(vers(conv, "Conversation désarchivée"));
+  redirect(`/messages?toast=${encodeURIComponent(action === "archiver" ? "Conversation archivée : retrouvez-la dans « Archivées »" : "Conversation supprimée de votre messagerie")}`);
+}

@@ -113,7 +113,7 @@ async function Fiche({ params }: { params: Params }) {
             {moiMeme ? (
               <>
                 <Link className="btn btn-accent" href="/profil"><Icone nom="i-crayon" />Modifier ma fiche</Link>
-                <a className="btn btn-ligne" href="#publier"><Icone nom="i-plus" />Publier une œuvre</a>
+                <a className="btn btn-ligne" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
               </>
             ) : (
               <>
@@ -132,7 +132,7 @@ async function Fiche({ params }: { params: Params }) {
           <b>Pas encore d&apos;œuvre publiée</b>
           {moiMeme ? "Montrez votre travail : vos œuvres apparaissent ici et sur la page des artistes." : `${pn} peut réaliser une œuvre sur mesure : proposez-lui votre projet.`}
           <div>
-            {moiMeme ? <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier une œuvre</a>
+            {moiMeme ? <a className="btn btn-accent" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
               : <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}>Lui proposer un projet</Link>}
           </div>
         </div>
@@ -215,7 +215,7 @@ async function Fiche({ params }: { params: Params }) {
       {/* Mobile : action collée en bas, comme l'app */}
       {moiMeme ? (
         <div className="action-bas">
-          <a className="btn btn-ligne carre" href="#publier" title="Publier une œuvre" aria-label="Publier une œuvre"><Icone nom="i-plus" /></a>
+          <a className="btn btn-ligne carre" href="#publier-oeuvre" title="Publier une œuvre" aria-label="Publier une œuvre"><Icone nom="i-plus" /></a>
           <Link className="btn btn-accent" href="/profil"><Icone nom="i-crayon" />Modifier ma fiche</Link>
         </div>
       ) : (

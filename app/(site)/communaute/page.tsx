@@ -7,7 +7,6 @@ import { Icone } from "@/components/Icone";
 import { Avatar } from "@/components/Avatar";
 import { SUJETS, adresse } from "@/components/devis/outils";
 import { CartePublication } from "@/components/communaute/CartePublication";
-import { FenetreDiscussion } from "@/components/communaute/FenetreDiscussion";
 import { COLS_POST, type Publication, contextePublications } from "@/components/communaute/donnees";
 import "@/app/styles/communaute.css";
 
@@ -24,9 +23,9 @@ export default function PageCommunaute({ searchParams }: { searchParams: Promise
         <div>
           <span className="surtitre">Communauté</span>
           <h1 style={{ marginTop: 12 }}>Communauté<br /><em>&amp; entraide</em></h1>
-          <p>Les demandes de devis des clients, et les échanges entre artistes : collaborations, bons plans matériel, conseils de prix.</p>
+          <p>Tout au même endroit : les demandes de devis des clients, les collaborations, le matériel à vendre ou à trouver, et vos questions.</p>
         </div>
-        <a className="btn btn-accent" href="#discussion"><Icone nom="i-bulle" />Lancer une discussion</a>
+        <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier</a>
       </section>
       <Suspense fallback={<div className="corps"><div className="fil">{[0, 1, 2].map((i) => <div key={i} className="sujet attente" />)}</div></div>}>
         <Fil searchParams={searchParams} />
@@ -92,7 +91,7 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
         <div>
           <div className="barre">
             <div className="puces">
-              <Link className={`puce${!sujet && !enregistrees ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: undefined, n: undefined, vue: undefined })}>Tous</Link>
+              <Link className={`puce${!sujet && !enregistrees ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: undefined, n: undefined, vue: undefined })}>Tout</Link>
               {SUJETS.map((s) => <Link key={s.cle} className={`puce${sujet === s.cle && !enregistrees ? " on" : ""}`} href={adresse("/communaute", actuels, { sujet: s.cle, n: undefined, vue: undefined })}>{s.label}</Link>)}
               <Link className={`puce enreg${enregistrees ? " on" : ""}`} href={uid ? adresse("/communaute", actuels, { sujet: undefined, n: undefined, vue: enregistrees ? undefined : "enregistrees" }) : `/connexion?suite=${encodeURIComponent("/communaute?vue=enregistrees")}`}><Icone nom="i-signet" />Enregistrées</Link>
             </div>
@@ -109,7 +108,7 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
           ) : posts.length === 0 ? (
             <div className="vide-etat">
               <b>{sujet ? "Rien dans cette catégorie pour l'instant" : "La communauté démarre"}</b>
-              Lancez la première discussion : une question de prix, un bon fournisseur, une collaboration. <a href="#discussion">Lancer une discussion</a>
+              Lancez la première discussion : une question de prix, un bon fournisseur, une collaboration. <a href="#publier">Publier</a>
             </div>
           ) : (
             <div className="fil">
@@ -123,13 +122,13 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
           <div className="encart vert">
             <h3>Une question, une idée ?</h3>
             <p>Demandez conseil sur vos prix, cherchez un partenaire pour une grosse commande, partagez un bon fournisseur.</p>
-            <a className="btn btn-accent" href="#discussion"><Icone nom="i-bulle" />Lancer une discussion</a>
+            <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier</a>
           </div>
           {!artiste ? (
             <div className="encart">
               <h3>Un projet à confier ?</h3>
               <p>Publiez une demande avec le prix souhaité : elle paraît ici, et les artistes confirment l&apos;offre ou vous écrivent.</p>
-              <Link className="btn btn-ligne" href="/demandes/nouvelle"><Icone nom="i-devis" />Publier une demande</Link>
+              <a className="btn btn-ligne" href="#publier-devis"><Icone nom="i-devis" />Publier une demande</a>
             </div>
           ) : null}
           {top.length ? (
@@ -160,8 +159,6 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
           </div>
         </aside>
       </div>
-      <a className="fab-m" href="#discussion"><Icone nom="i-bulle" />Lancer une discussion</a>
-      <FenetreDiscussion userId={uid} retour={`${ici}#discussion`} />
-    </>
+          </>
   );
 }

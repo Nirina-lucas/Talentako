@@ -2,8 +2,9 @@ import type { supabaseServeur } from "@/lib/supabase/server";
 import { type Auteur, type Demande, COLS_DEMANDE, COLS_DEMANDE_PUB } from "@/components/devis/outils";
 
 export type Sb = Awaited<ReturnType<typeof supabaseServeur>>;
-export type Publication = { id: string; user_id: string; topic: string; title: string | null; body: string | null; images: string[] | null; quote_id: string | null; created_at: string; edited_at: string | null };
-export const COLS_POST = "id,user_id,topic,title,body,images,quote_id,created_at,edited_at";
+export type Publication = { id: string; user_id: string; topic: string; title: string | null; body: string | null; images: string[] | null; quote_id: string | null; created_at: string; edited_at: string | null;
+  category: string | null; city: string | null; price: number | null; sale_kind: string | null };
+export const COLS_POST = "id,user_id,topic,title,body,images,quote_id,created_at,edited_at,category,city,price,sale_kind";
 
 export type Contexte = {
   auteurs: Map<string, Auteur>;

@@ -263,7 +263,7 @@ async function Liste({ searchParams }: { searchParams: Params }) {
             <h2 style={{ marginTop: 12 }}>Montrez votre travail à ceux qui le cherchent.</h2>
             <p>Publiez vos œuvres, fixez votre tarif de base, indiquez si vous êtes disponible. Les clients vous écrivent directement.</p>
             {profil?.role === "artiste"
-              ? <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier une œuvre</a>
+              ? <a className="btn btn-accent" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
               : <Link className="btn btn-accent" href="/inscription"><Icone nom="i-plus" />Créer ma fiche d&apos;artiste</Link>}
           </div>
           <div className="ph" />

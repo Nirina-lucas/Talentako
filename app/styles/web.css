@@ -90,3 +90,82 @@ body.defile :where(.vitrine) .hero { padding-top: 104px; }
   body.defile :where(.vitrine) .hero > header { height: 64px; }
   body.defile :where(.vitrine) .hero { padding-top: 64px; }
 }
+
+/* ── Barre mobile : gros « + » blanc au centre (croix verte), qui dépasse un peu au-dessus de la barre ── */
+@media (max-width: 700px) {
+  html .onglets-mobile { overflow: visible; }
+  html .onglets-mobile a.plus-m { position: relative; background: none !important; }
+  html .onglets-mobile a.plus-m span { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -46px 0 0 -32px; border-radius: 50%;
+    display: grid; place-items: center; background: #FFFFFF; color: #034231;
+    box-shadow: 0 10px 26px rgba(4, 19, 14, .28), 0 2px 6px rgba(4, 19, 14, .16); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  html .onglets-mobile a.plus-m svg.i { width: 30px; height: 30px; stroke-width: 2.4; color: #034231; }
+  html .onglets-mobile a.plus-m:active span { transform: scale(.92); }
+  html .onglets-mobile[data-actif="messages"] a[data-p="messages"] { color: #FFFFFF; background: rgba(255, 255, 255, .13); }
+}
+
+/* ── Fenêtre « + Publier » : cartes de catégories, puis formulaire avec « ← Retour » ── */
+.cartes-pub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cartes-pub.n5 > :last-child { grid-column: 1 / -1; }
+.carte-pub { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 2px; align-items: center; text-align: left; padding: 16px; border: 0; border-radius: 18px; background: var(--nuit-3); font: inherit; color: var(--encre); cursor: pointer; transition: background-color .2s, transform .15s; }
+.carte-pub:hover { background: var(--accent-doux); }
+.carte-pub:active { transform: scale(.98); }
+.carte-pub .ic { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--nuit-2); }
+.carte-pub .ic svg.i { width: 22px; height: 22px; }
+.carte-pub b { font-size: 15.5px; }
+.carte-pub > span:last-child { font-size: 13px; color: var(--encre-3); line-height: 1.35; }
+.carte-pub.t-devis .ic { background: #034231; color: #fff; }
+.carte-pub.t-collaboration .ic { background: #E1ECF8; color: #1D4E89; }
+.carte-pub.t-materiel .ic { background: #FBEBD3; color: #8A5300; }
+.carte-pub.t-question .ic { background: #EEE6F8; color: #5B3A8C; }
+.carte-pub.t-oeuvre .ic { background: #E4F1E8; color: #1F6B3A; }
+.modale .haut .retour-p, .boite-large .retour-p { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; margin-right: 6px; border: 0; border-radius: 999px; background: var(--nuit-3); font: inherit; font-size: 13.5px; font-weight: 600; color: var(--encre); cursor: pointer; }
+.modale .haut .retour-p svg.i, .boite-large .retour-p svg.i { width: 16px; height: 16px; }
+.modale .haut .retour-p:hover { background: var(--trait); }
+.modale .haut { display: flex; align-items: center; gap: 8px; }
+.modale .haut h2 { flex: 1; }
+.boite.boite-large { width: min(1180px, 96vw); max-height: 92vh; overflow-y: auto; grid-template-columns: 1fr; padding: 22px 28px 28px; align-content: start; }
+.boite-large .haut-large { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.boite-large .haut-large h2 { flex: 1; font-size: 24px; }
+.boite-large .haut-large .fermer { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--nuit-3); color: var(--encre-2); }
+.boite-large .p-publier .corps { padding-top: 8px !important; padding-bottom: 0 !important; }
+.boite-simple { max-height: 92vh; overflow-y: auto; }
+.modale .suffixe { display: flex; align-items: center; gap: 8px; }
+.modale .suffixe .champ { flex: 1; }
+.modale .suffixe > span { font-weight: 600; color: var(--encre-3); }
+.boite .photos .retirer-photo { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(4,19,14,.7); color: #fff; cursor: pointer; }
+.boite .photos .retirer-photo svg.i { width: 14px; height: 14px; }
+.boite .photos .rang > label { position: relative; cursor: pointer; border-radius: 14px; background: center / cover no-repeat var(--nuit-2); display: grid; place-items: center; font-size: 12.5px; color: var(--encre-3); text-align: center; }
+.boite .photos .p1 { position: relative; }
+@media (max-width: 700px) {
+  .cartes-pub { grid-template-columns: 1fr; }
+  .boite.boite-large { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; padding: 16px; }
+}
+
+/* ── Badges de sujet (Communauté) ── */
+.cat.t-devis { background: #034231 !important; color: #FFFFFF !important; }
+.cat.t-collaboration { background: #E1ECF8 !important; color: #1D4E89 !important; }
+.cat.t-materiel { background: #FBEBD3 !important; color: #8A5300 !important; }
+.cat.t-question { background: #EEE6F8 !important; color: #5B3A8C !important; }
+.infos-post { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.infos-post > span { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 999px; background: var(--nuit-3); font-size: 12.5px; font-weight: 600; color: var(--encre-2); }
+.infos-post svg.i { width: 14px; height: 14px; }
+.infos-post .sorte.vend { background: #FBEBD3; color: #8A5300; }
+.infos-post .sorte.cherche { background: #E1ECF8; color: #1D4E89; }
+.infos-post .prix-p { color: var(--encre); }
+
+/* ── Rangée des catégories : flèche « ‹ » à gauche dès qu'on a défilé, fondu des deux côtés ── */
+.rangee-cat .suite-cat.avant-cat { order: 0; transition: transform .15s, opacity .25s, width .3s cubic-bezier(.2,.8,.2,1), margin .3s; }
+.rangee-cat .suite-cat.avant-cat svg.i { transform: rotate(180deg); }
+.rangee-cat .defile { order: 1; }
+.rangee-cat.au-debut .suite-cat.avant-cat { width: 0; margin-right: -12px; opacity: 0; pointer-events: none; overflow: hidden; }
+.rangee-cat .defile::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 28px; background: linear-gradient(270deg, transparent, var(--nuit)); pointer-events: none; transition: opacity .25s; }
+.rangee-cat.au-debut .defile::before { opacity: 0; }
+.rangee-cat.a-la-fin .defile::after { opacity: 0; }
+.rangee-cat .defile::after { transition: opacity .25s; }
+
+/* Menu « ⋯ » d'une conversation (en-tête du fil) */
+.messagerie .tete .menu-conv { margin-left: 4px; }
+.menu-auteur-liste .lien-menu { width: 100%; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--encre); cursor: pointer; text-align: left; }
+.menu-auteur-liste .lien-menu:hover { background: var(--nuit-3); }
+.messagerie .onglets .nb.gris { background: var(--nuit-3); color: var(--encre-2); }
+:where(.p-oeuvre) .infos .haut-o .menu-auteur { margin-left: 0; }

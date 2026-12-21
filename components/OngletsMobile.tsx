@@ -6,7 +6,7 @@ import { actifDe } from "./NavLiens";
 import { Icone } from "./Icone";
 import { Avatar } from "./Avatar";
 
-// Barre d'onglets flottante du mobile : icônes seules, la pastille glisse, le profil à droite
+// Barre d'onglets flottante du mobile : Découvrir, Artistes, « + » (publier), Messages, Profil ; la pastille glisse
 export function OngletsMobile({ connecte, nom, avatar }: { connecte: boolean; nom: string | null; avatar: string | null }) {
   const actif = actifDe(usePathname());
   const nav = useRef<HTMLElement>(null);
@@ -24,8 +24,9 @@ export function OngletsMobile({ connecte, nom, avatar }: { connecte: boolean; no
       <span ref={glisse} className="glisse-m" />
       <Link data-p="decouvrir" href="/" aria-label="Découvrir" className={actif === "decouvrir" ? "actif-m" : ""}><Icone nom="c-toutes" /></Link>
       <Link data-p="artistes" href="/artistes" aria-label="Artistes" className={actif === "artistes" ? "actif-m" : ""}><Icone nom="i-gens" /></Link>
-      <Link data-p="tarifs" href="/demandes" aria-label="Demandes de devis" className={actif === "tarifs" ? "actif-m" : ""}><Icone nom="i-devis" /></Link>
-      <Link data-p="communaute" href="/communaute" aria-label="Communauté" className={actif === "communaute" ? "actif-m" : ""}><Icone nom="i-bulle" /></Link>
+      {/* Gros « + » au centre : ouvre la fenêtre de publication (choix de la catégorie, puis formulaire) */}
+      <a className="plus-m" href="#publier" aria-label="Publier"><span><Icone nom="i-plus" /></span></a>
+      <Link data-p="messages" href="/messages" aria-label="Messages" className={actif === "messages" ? "actif-m" : ""}><Icone nom="i-bulle" /></Link>
       {connecte ? (
         <Link data-p="profil" href="/profil" aria-label="Profil" className={`profil-onglet ${actif === "profil" ? "actif-m" : ""}`}><Avatar nom={nom} url={avatar} taille={30} /></Link>
       ) : (

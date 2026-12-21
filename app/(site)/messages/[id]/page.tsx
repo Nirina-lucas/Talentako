@@ -13,7 +13,7 @@ import { CarteCommande } from "@/components/messagerie/CarteCommande";
 import { ModaleAvis } from "@/components/messagerie/Avis";
 import { BoutonEnvoi } from "@/components/messagerie/Boutons";
 import { dateCourte, etatCommande, nombre, prenom, type Commande, type Message } from "@/components/messagerie/outils";
-import { avancerCommande, choisirArtiste, donnerAvis } from "../actions";
+import { avancerCommande, choisirArtiste, donnerAvis, rangerConversation } from "../actions";
 import "../../../styles/messagerie.css";
 
 export const metadata: Metadata = { title: "Conversation" };
@@ -46,7 +46,7 @@ async function Conversation({ params, searchParams }: Props) {
 
   const [{ data: membres }, { data: derniers }, { data: commandeBrute }, { data: demandeBrute }, { data: oeuvreBrute }, { data: compteOffres }, lignes] = await Promise.all([
     sb.from("conversation_members")
-      .select("user_id,last_read_at,profiles(id,full_name,avatar_url,role,city,available,specialties,base_price,delivery,whatsapp,contacts_visible)")
+      .select("user_id,last_read_at,archived_at,profiles(id,full_name,avatar_url,role,city,available,specialties,base_price,delivery,whatsapp,contacts_visible)")
       .eq("conversation_id", id),
     sb.from("messages").select("*").eq("conversation_id", id).order("created_at", { ascending: false }).limit(200),
     sb.from("orders").select("*").eq("conversation_id", id).neq("status", "annulee").order("created_at", { ascending: false }).limit(1).maybeSingle(),
@@ -63,6 +63,7 @@ async function Conversation({ params, searchParams }: Props) {
   const demande = demandeBrute as Demande | null;
   const oeuvre = oeuvreBrute as Oeuvre | null;
   const lAutre = (membres ?? []).find((m) => m.user_id !== user.id);
+  const archivee = !!(membres ?? []).find((m) => m.user_id === user.id)?.archived_at;
   const autre = (lAutre?.profiles as unknown as Autre | null) ?? null;
   const autreNom = autre?.full_name ?? "Compte supprimé";
   const autreArtiste = autre?.role === "artiste";
@@ -94,7 +95,7 @@ async function Conversation({ params, searchParams }: Props) {
 
   // Bandeau épinglé « À propos de … »
   const epingle = demande ? (
-    <Link className="epingle" href={demande.client_id === user.id ? "/demandes?vue=miennes" : "/demandes"}>
+    <Link className="epingle" href={demande.client_id === user.id ? "/demandes?vue=miennes" : "/communaute?sujet=devis"}>
       <Icone nom="i-devis" />
       <span>À propos de <b>{demande.title}</b>{demande.deadline ? ` · avant le ${dateCourte(demande.deadline)}` : ""}</span>
       <span className="bud">
@@ -136,6 +137,7 @@ async function Conversation({ params, searchParams }: Props) {
               <Link className="rond-m" href={lienFiche} aria-label="Voir la fiche"><Icone nom="i-oeil" /></Link>
             </>
           ) : null}
+          <MenuConversation conversation={id} archivee={archivee} />
         </div>
         {epingle}
         <Fil
@@ -232,5 +234,30 @@ async function Conversation({ params, searchParams }: Props) {
         />
       ) : null}
     </div>
+  );
+}
+
+// Menu « ⋯ » d'une conversation : Archiver / Désarchiver, Supprimer (pour moi seulement, avec confirmation)
+function MenuConversation({ conversation, archivee }: { conversation: string; archivee: boolean }) {
+  return (
+    <details className="menu-auteur menu-conv">
+      <summary title="Plus d'actions" aria-label="Plus d'actions"><Icone nom="i-points" /></summary>
+      <div className="menu-auteur-liste">
+        <form action={rangerConversation}>
+          <input type="hidden" name="conversation" value={conversation} />
+          <input type="hidden" name="action" value={archivee ? "desarchiver" : "archiver"} />
+          <button type="submit" className="lien-menu"><Icone nom="i-colis" />{archivee ? "Désarchiver" : "Archiver"}</button>
+        </form>
+        <details className="confirmer">
+          <summary><Icone nom="i-poubelle" />Supprimer</summary>
+          <form action={rangerConversation}>
+            <input type="hidden" name="conversation" value={conversation} />
+            <input type="hidden" name="action" value="supprimer" />
+            <p>Supprimer cette conversation&nbsp;? Elle disparaît de votre messagerie ; l&apos;autre personne garde sa copie.</p>
+            <button type="submit" className="btn btn-danger">Oui, supprimer</button>
+          </form>
+        </details>
+      </div>
+    </details>
   );
 }

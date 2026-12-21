@@ -5,7 +5,7 @@ export function Pied() {
     <footer>
       <span>TALENTAKO · Réseau indépendant des artistes de Madagascar</span>
       <nav>
-        <Link href="/demandes">Demandes de devis</Link>
+        <Link href="/communaute?sujet=devis">Demandes de devis</Link>
         <Link href="/artistes">Artistes</Link>
         <Link href="/communaute">Communauté</Link>
       </nav>

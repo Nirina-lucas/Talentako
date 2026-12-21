@@ -87,13 +87,13 @@ export function basculer(liste: string[], valeur: string) {
   return n.length ? n.join(",") : undefined;
 }
 
+// Les quatre sujets de la Communauté (un badge de couleur chacun : .cat.t-<cle>)
 export const SUJETS: { cle: string; label: string }[] = [
-  { cle: "devis", label: "Demandes de devis" },
+  { cle: "devis", label: "Devis" },
   { cle: "collaboration", label: "Collaboration" },
   { cle: "materiel", label: "Matériel" },
-  { cle: "tarifs", label: "Tarifs" },
-  { cle: "autre", label: "Autre" },
+  { cle: "question", label: "Question" },
 ];
-export const sujetLabel = (cle: string) => (cle === "devis" ? "Demande de devis" : SUJETS.find((s) => s.cle === cle)?.label ?? "Autre");
+export const sujetLabel = (cle: string) => (cle === "devis" ? "Demande de devis" : SUJETS.find((s) => s.cle === cle)?.label ?? "Question");
 
 export const pluriel = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`;

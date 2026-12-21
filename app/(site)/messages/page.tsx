@@ -43,7 +43,7 @@ async function Messages({ searchParams }: Props) {
                 : "Écrivez à un artiste depuis sa fiche, ou publiez une demande de devis : les artistes intéressés vous répondront ici."}
           </p>
           {artiste ? (
-            <Link className="btn btn-accent" href="/demandes"><Icone nom="i-devis" />Voir les demandes</Link>
+            <Link className="btn btn-accent" href="/communaute?sujet=devis"><Icone nom="i-devis" />Voir les demandes</Link>
           ) : (
             <Link className="btn btn-accent" href="/demandes/nouvelle"><Icone nom="i-plus" />Publier une demande</Link>
           )}

@@ -5,7 +5,7 @@ import { NavLiens } from "./NavLiens";
 import { OngletsMobile } from "./OngletsMobile";
 import { Icone } from "./Icone";
 import { Avatar } from "./Avatar";
-import { PublierOeuvre } from "./PublierOeuvre";
+import { FenetrePublier } from "./publier/FenetrePublier";
 
 const ICONES_NOTIF: Record<string, string> = { message: "i-bulle", offre: "i-coche", commande: "i-colis", jaime: "i-coeur", commentaire: "i-bulle", avis: "i-etoile" };
 
@@ -19,9 +19,10 @@ export async function Entete() {
           <Link className="logo" href="/"><span className="m" /><span><b>Talentako</b><small>Réseau des arts à Madagascar</small></span></Link>
           <NavLiens />
           <Link className="connexion" href="/connexion">Se connecter</Link>
-          <Link className="btn btn-accent" href="/inscription"><Icone nom="i-plus" />Publier une œuvre</Link>
+          <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier</a>
         </header>
         <OngletsMobile connecte={false} nom={null} avatar={null} />
+        <FenetrePublier userId={null} artiste={false} nom={null} ville={null} />
       </>
     );
   }
@@ -42,8 +43,7 @@ export async function Entete() {
         <NavLiens />
         <button type="button" className="ic-entete cloche" data-ouvre="notifs" aria-expanded="false" aria-controls="notifs" title="Notifications"><Icone nom="i-cloche" />{nonLues ? <i>{nonLues}</i> : null}</button>
         <Link className="ic-entete" data-p="messages" href="/messages" title="Messages"><Icone nom="i-bulle" />{messagesNonLus ? <i>{messagesNonLus}</i> : null}</Link>
-        {artiste ? <a className="btn btn-accent" href="#publier" style={{ height: 46, marginRight: 16 }}><Icone nom="i-plus" />Publier</a>
-                 : <Link className="btn btn-accent" href="/demandes/nouvelle" style={{ height: 46, marginRight: 16 }}><Icone nom="i-plus" />Demande</Link>}
+        <a className="btn btn-accent" href="#publier" style={{ height: 46, marginRight: 16 }}><Icone nom="i-plus" />Publier</a>
         <button type="button" className="moi" data-ouvre="moi" aria-expanded="false" aria-controls="moi"><Avatar nom={profil.full_name} url={profil.avatar_url} taille={42} /><span>{profil.full_name?.split(" ")[0]}<small>{artiste ? "Artiste" : "Client"}</small></span><Icone nom="i-bas" className="i fleche-bas" /></button>
       </header>
       <OngletsMobile connecte nom={profil.full_name} avatar={profil.avatar_url} />
@@ -71,7 +71,7 @@ export async function Entete() {
         <form action="/deconnexion" method="post"><button className="sortie" type="submit"><Icone nom="i-sortie" />Se déconnecter</button></form>
       </div>
 
-      {artiste ? <PublierOeuvre userId={user.id} /> : null}
+      <FenetrePublier userId={user.id} artiste={artiste} nom={profil.full_name} ville={profil.city} />
     </>
   );
 }

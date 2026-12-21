@@ -4,14 +4,18 @@ import { Icone } from "@/components/Icone";
 import { grouper, type LigneConversation } from "./donnees";
 import { quand } from "./outils";
 
-export type Filtre = "tous" | "nonlus" | "confirmees";
+export type Filtre = "tous" | "nonlus" | "confirmees" | "archivees";
 
-export const lireFiltre = (v: string | string[] | undefined): Filtre => (v === "nonlus" || v === "confirmees" ? v : "tous");
+export const lireFiltre = (v: string | string[] | undefined): Filtre => (v === "nonlus" || v === "confirmees" || v === "archivees" ? v : "tous");
 
 // Colonne de gauche : onglets, conversations groupées (vos demandes, autres échanges)
 export function ListeConversations({ lignes, actif, filtre, chemin }: { lignes: LigneConversation[]; actif: string | null; filtre: Filtre; chemin: string }) {
-  const nbNonLues = lignes.filter((l) => l.nonLus > 0).length;
-  const visibles = lignes.filter((l) => (filtre === "nonlus" ? l.nonLus > 0 || l.id === actif : filtre === "confirmees" ? l.confirmee : true));
+  const actives = lignes.filter((l) => !l.archivee);
+  const nbNonLues = actives.filter((l) => l.nonLus > 0).length;
+  const nbArchivees = lignes.length - actives.length;
+  const visibles = filtre === "archivees"
+    ? lignes.filter((l) => l.archivee)
+    : actives.filter((l) => (filtre === "nonlus" ? l.nonLus > 0 || l.id === actif : filtre === "confirmees" ? l.confirmee : true));
   const groupes = grouper(visibles);
   const lien = (f: Filtre) => (f === "tous" ? chemin : `${chemin}?filtre=${f}`);
   const suffixe = filtre === "tous" ? "" : `?filtre=${filtre}`;
@@ -24,20 +28,23 @@ export function ListeConversations({ lignes, actif, filtre, chemin }: { lignes: 
           <Link className={`puce${filtre === "tous" ? " on" : ""}`} href={lien("tous")} replace scroll={false}>Tous</Link>
           <Link className={`puce${filtre === "nonlus" ? " on" : ""}`} href={lien("nonlus")} replace scroll={false}>Non lus{nbNonLues ? <b className="nb">{nbNonLues}</b> : null}</Link>
           <Link className={`puce${filtre === "confirmees" ? " on" : ""}`} href={lien("confirmees")} replace scroll={false}>Confirmées</Link>
+          <Link className={`puce${filtre === "archivees" ? " on" : ""}`} href={lien("archivees")} replace scroll={false}>Archivées{nbArchivees ? <b className="nb gris">{nbArchivees}</b> : null}</Link>
         </nav>
       </div>
 
       <div className="defile-convs">
         {groupes.length === 0 ? (
           <div className="vide-liste">
-            <Icone nom={filtre === "tous" ? "i-bulle" : filtre === "nonlus" ? "i-coche" : "i-devis"} />
-            <b>{filtre === "tous" ? "Aucune conversation" : filtre === "nonlus" ? "Tout est lu" : "Aucune offre confirmée"}</b>
+            <Icone nom={filtre === "tous" ? "i-bulle" : filtre === "nonlus" ? "i-coche" : filtre === "archivees" ? "i-colis" : "i-devis"} />
+            <b>{filtre === "tous" ? "Aucune conversation" : filtre === "nonlus" ? "Tout est lu" : filtre === "archivees" ? "Aucune conversation archivée" : "Aucune offre confirmée"}</b>
             <span>
               {filtre === "tous"
                 ? "Écrivez à un artiste depuis sa fiche, ou publiez une demande de devis : les échanges arrivent ici."
                 : filtre === "nonlus"
                   ? "Vous avez lu tous vos messages."
-                  : "Les conversations avec une offre confirmée ou une commande apparaissent ici."}
+                  : filtre === "archivees"
+                    ? "Archivez une conversation depuis son menu « ⋯ » : elle revient d'elle-même au prochain message."
+                    : "Les conversations avec une offre confirmée ou une commande apparaissent ici."}
             </span>
             {filtre === "tous" ? <Link className="btn btn-accent" href="/artistes">Voir les artistes</Link> : <Link className="btn btn-ligne" href={chemin}>Voir tous les messages</Link>}
           </div>

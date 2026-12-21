@@ -7,7 +7,10 @@ import { ar, ilYa } from "@/lib/format";
 import { Icone, Etoile } from "@/components/Icone";
 import { Avatar } from "@/components/Avatar";
 import { Galerie } from "@/components/decouvrir/Galerie";
-import { basculerJaime, contacter } from "@/components/decouvrir/actions";
+import { basculerJaime, contacter, retirerOeuvre } from "@/components/decouvrir/actions";
+import { MenuAuteur } from "@/components/communaute/MenuAuteur";
+import { FenetreAncre } from "@/components/FenetreAncre";
+import { FormulaireOeuvre } from "@/components/publier/FormulaireOeuvre";
 import { iconeCat, libelleCat, MODES_REMISE, noteFr, premiereImage, prenom, type Stats } from "@/components/decouvrir/outils";
 import "../../../styles/decouvrir.css";
 
@@ -82,13 +85,21 @@ async function Oeuvre({ params }: { params: Params }) {
 
   return (
     <>
+      {aMoi && user ? (
+        <FenetreAncre ancre="modifier-oeuvre">
+          <FormulaireOeuvre userId={user.id} oeuvre={{ id: o.id, title: o.title, category: o.category, description: o.description, price: o.price, image_url: o.image_url, images: o.images, availability: o.availability }} />
+        </FenetreAncre>
+      ) : null}
       <section className="oeuvre">
         <Galerie images={images} titre={o.title} />
         <div className="infos">
           <div className="haut-o">
             <Link className="cat" href={o.category ? `/artistes?categorie=${o.category}` : "/artistes"}><Icone nom={iconeCat(o.category)} />{libelleCat(o.category)}</Link>
             {aMoi ? (
-              <span className="jaime" title="Personnes qui aiment cette œuvre"><Icone nom="i-coeur" />{nbJaime ?? 0}</span>
+              <>
+                <span className="jaime" title="Personnes qui aiment cette œuvre"><Icone nom="i-coeur" />{nbJaime ?? 0}</span>
+                <MenuAuteur modifier="#modifier-oeuvre" action={retirerOeuvre} champs={{ oeuvre: o.id }} quoi="cette œuvre" />
+              </>
             ) : (
               <form action={basculerJaime}>
                 <input type="hidden" name="oeuvre" value={o.id} />

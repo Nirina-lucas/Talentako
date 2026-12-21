@@ -69,3 +69,15 @@ export async function commander(f: FormData) {
   if (!ligne?.conversation_id) redirect(avecToast("/messages", message));
   redirect(avecToast(`/messages/${ligne.conversation_id}`, message));
 }
+
+// L'artiste retire son œuvre : elle disparaît du site (les commandes passées restent intactes)
+export async function retirerOeuvre(f: FormData) {
+  const oeuvre = texte(f, "oeuvre");
+  const { sb, user } = await moi();
+  if (!user) redirect(`/connexion?suite=${encodeURIComponent(`/oeuvres/${oeuvre}`)}`);
+  const { data, error } = await sb.from("artworks").update({ status: "retiree" }).eq("id", oeuvre).eq("user_id", user.id).select("id");
+  if (error || !data?.length) redirect(avecToast(`/oeuvres/${oeuvre}`, error?.message || "Suppression impossible"));
+  revalidatePath("/");
+  revalidatePath("/artistes");
+  redirect(avecToast(`/artistes/${user.id}`, "Votre œuvre est supprimée"));
+}

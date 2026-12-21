@@ -41,5 +41,5 @@ export async function enregistrerArts(formData: FormData) {
   if (error) redirect("/inscription/arts?erreur=1");
   revalidatePath("/", "layout");
   const publier = formData.get("suite") === "publier";
-  redirect(`/artistes/${user.id}?toast=${BIENVENUE}${publier ? "#publier" : ""}`);
+  redirect(`/artistes/${user.id}?toast=${BIENVENUE}${publier ? "#publier-oeuvre" : ""}`);
 }
