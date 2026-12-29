@@ -122,8 +122,8 @@ async function Fiche({ params, searchParams }: { params: Params; searchParams: P
               </>
             ) : (
               <>
-                {boutonContacter("btn btn-accent", `Contacter ${pn}`)}
-                <Link className="btn btn-ligne" href={`/demandes/nouvelle?artiste=${a.id}`}>Commande personnalisée</Link>
+                <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}><Icone nom="i-devis" />Commander à {pn}</Link>
+                {boutonContacter("btn btn-ligne", `Contacter ${pn}`)}
               </>
             )}
           </div>
@@ -142,7 +142,7 @@ async function Fiche({ params, searchParams }: { params: Params; searchParams: P
             {moiMeme ? "Montrez votre travail : vos œuvres apparaissent ici et dans l'onglet Œuvre." : `${pn} peut réaliser une œuvre sur mesure : proposez-lui votre projet.`}
             <div>
               {moiMeme ? <a className="btn btn-accent" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
-                : <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}>Commande personnalisée</Link>}
+                : <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}>Commander à {pn}</Link>}
             </div>
           </div>
         ) : (
@@ -250,8 +250,8 @@ async function Fiche({ params, searchParams }: { params: Params; searchParams: P
         </div>
       ) : (
         <div className="action-bas">
-          <Link className="btn btn-ligne carre" href={`/demandes/nouvelle?artiste=${a.id}`} title="Commande personnalisée" aria-label="Commande personnalisée"><Icone nom="i-devis" /></Link>
-          {boutonContacter("btn btn-accent", `Contacter ${pn}`)}
+          {boutonContacter("btn btn-ligne", "Contacter")}
+          <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}><Icone nom="i-devis" />Commander</Link>
         </div>
       )}
     </>

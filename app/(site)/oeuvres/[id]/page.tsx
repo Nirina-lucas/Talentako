@@ -130,7 +130,7 @@ async function Oeuvre({ params }: { params: Params }) {
               </>
             ) : (
               <>
-                <Link className="btn btn-accent" href={`/oeuvres/${o.id}/commander`}><Icone nom="i-panier" />Commander cette œuvre</Link>
+                <Link className="btn btn-accent" href={`/oeuvres/${o.id}/commander`}><Icone nom="i-panier" />Acheter cette œuvre</Link>
                 {question("btn btn-ligne", <><Icone nom="i-bulle" />Poser une question à l&apos;artiste</>)}
               </>
             )}
@@ -180,7 +180,7 @@ async function Oeuvre({ params }: { params: Params }) {
         ) : (
           <>
             {question("btn btn-ligne carre", <Icone nom="i-bulle" />, "Poser une question à l'artiste")}
-            <Link className="btn btn-accent" href={`/oeuvres/${o.id}/commander`}><Icone nom="i-panier" />Commander</Link>
+            <Link className="btn btn-accent" href={`/oeuvres/${o.id}/commander`}><Icone nom="i-panier" />Acheter</Link>
           </>
         )}
       </div>

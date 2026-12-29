@@ -95,7 +95,7 @@ async function Fiche({ params }: { params: Params }) {
               question("btn btn-accent", <><Icone nom="i-bulle" />Écrire à {pn}</>)
             ) : (
               <>
-                <Link className="btn btn-accent" href={`/materiel/${m.id}/commander`}><Icone nom="i-panier" />Commander</Link>
+                <Link className="btn btn-accent" href={`/materiel/${m.id}/commander`}><Icone nom="i-panier" />Acheter</Link>
                 {question("btn btn-ligne", <><Icone nom="i-bulle" />Poser une question</>)}
               </>
             )}
@@ -125,7 +125,7 @@ async function Fiche({ params }: { params: Params }) {
         ) : (
           <>
             {question("btn btn-ligne carre", <Icone nom="i-bulle" />, "Poser une question")}
-            <Link className="btn btn-accent" href={`/materiel/${m.id}/commander`}><Icone nom="i-panier" />Commander</Link>
+            <Link className="btn btn-accent" href={`/materiel/${m.id}/commander`}><Icone nom="i-panier" />Acheter</Link>
           </>
         )}
       </div>

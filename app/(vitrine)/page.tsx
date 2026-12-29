@@ -195,7 +195,7 @@ async function Contenu() {
                     <Link key={o.id} className="carte milieu sombre" data-tilt="7" href={`/oeuvres/${o.id}`}>
                       <div className="fond" style={img ? { backgroundImage: `url("${img}")` } : undefined} />
                       <div className="haut"><span className="tag">{libelleCat(o.category)}</span><span className="plus"><Icone nom="i-coeur" style={{ width: 16, height: 16 }} /></span></div>
-                      <div className="plaque"><h3>{o.title}</h3><p>{[qui, ar(o.price)].filter(Boolean).join(" · ")}</p><span className="btn btn-accent">Commander</span></div>
+                      <div className="plaque"><h3>{o.title}</h3><p>{[qui, ar(o.price)].filter(Boolean).join(" · ")}</p><span className="btn btn-accent">Acheter</span></div>
                       <span className="reflet" />
                     </Link>
                   );

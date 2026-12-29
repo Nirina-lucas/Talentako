@@ -8,7 +8,6 @@ import { Icone, Etoile } from "@/components/Icone";
 import { Avatar } from "@/components/Avatar";
 import { RangeeCategories } from "@/components/decouvrir/RangeeCategories";
 import { SelectAuto } from "@/components/decouvrir/SelectAuto";
-import { contacter } from "@/components/decouvrir/actions";
 import { libelleCat, noteFr, premiereImage, type Stats } from "@/components/decouvrir/outils";
 import "../../styles/decouvrir.css";
 
@@ -218,11 +217,7 @@ async function Liste({ searchParams }: { searchParams: Params }) {
                       {moiMeme ? (
                         <Link className="btn btn-accent" href="/profil">Modifier ma fiche</Link>
                       ) : (
-                        <form action={contacter}>
-                          <input type="hidden" name="artiste" value={a.id} />
-                          <input type="hidden" name="retour" value={`/artistes/${a.id}`} />
-                          <button className={`btn ${a.available ? "btn-accent" : "btn-ligne"}`} type="submit">Contacter</button>
-                        </form>
+                        <Link className={`btn ${a.available ? "btn-accent" : "btn-ligne"}`} href={`/demandes/nouvelle?artiste=${a.id}`}>Commander</Link>
                       )}
                       <Link className="btn btn-ligne" href={`/artistes/${a.id}`}>Voir la fiche</Link>
                     </div>

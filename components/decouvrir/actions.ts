@@ -59,7 +59,9 @@ export async function commander(f: FormData) {
   const paiement = texte(f, "paiement") || "mvola";
   const telephone = texte(f, "telephone");
   const quantite = Math.max(1, Math.round(Number(texte(f, "quantite"))) || 1);
-  const mot = [texte(f, "mot"), telephone ? `Téléphone : ${telephone}` : ""].filter(Boolean).join("\n");
+  const pourLe = /^\d{4}-\d{2}-\d{2}$/.test(texte(f, "pour_le"))
+    ? new Date(`${texte(f, "pour_le")}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const mot = [pourLe ? `Pour le ${pourLe}` : "", texte(f, "mot"), telephone ? `Téléphone : ${telephone}` : ""].filter(Boolean).join("\n");
   if (mode === "envoi" && !ville) redirect(`${page}?erreur=${encodeURIComponent("Indiquez la ville de livraison.")}`);
 
   const { data: commande, error } = await sb.rpc("commander", { objet, cible, quantite, mode, ville: ville || null, mot: mot || null, paiement });

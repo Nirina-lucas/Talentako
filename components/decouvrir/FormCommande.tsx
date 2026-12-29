@@ -25,7 +25,9 @@ export function FormCommande({ objet, id, titre, prix, image, stock, vendeur, vi
       <div className="corps">
         <div>
           <div className="etape">
-            <h2><i>1</i>Comment recevoir {chose} ?</h2>
+            <h2><i>1</i>Vos informations</h2>
+            <p className="mention">Elles partent dans votre message à {pn} avec la commande.</p>
+            <span className="etiquette">Comment recevoir {chose} ?</span>
             <div className="choix">
               {(modes.length ? modes : ["main-propre"]).map((m) => {
                 const r = MODES_REMISE[m] ?? MODES_REMISE["main-propre"];
@@ -41,6 +43,10 @@ export function FormCommande({ objet, id, titre, prix, image, stock, vendeur, vi
             </div>
             <div className="champs">
               <Quantite prix={prix} max={Math.max(1, stock)} />
+              <div>
+                <label className="etiquette" htmlFor="pour_le">Pour quand ? (facultatif)</label>
+                <input id="pour_le" className="champ" type="date" name="pour_le" min={new Date().toISOString().slice(0, 10)} />
+              </div>
               <div>
                 <label className="etiquette" htmlFor="ville">Votre ville</label>
                 <input id="ville" className="champ" name="ville" defaultValue={ville} placeholder="Antananarivo" autoComplete="address-level2" list="villes" />
@@ -85,7 +91,7 @@ export function FormCommande({ objet, id, titre, prix, image, stock, vendeur, vi
             <div className="ligne-envoi"><span>Frais d&apos;envoi</span>à confirmer</div>
             <div className="total"><span>Total estimé</span><b data-total="">{ar(prix)}</b></div>
           </div>
-          <button className="btn btn-accent envoyer" type="submit">Envoyer la commande à {pn}</button>
+          <button className="btn btn-accent envoyer" type="submit">Envoyer la commande à {pn} par message</button>
           <p className="ap">{pn} confirme sous 24 h{modes.includes("envoi") ? ", avec les frais d'envoi" : ""}. Vous échangez ensuite dans votre messagerie.</p>
         </aside>
       </div>

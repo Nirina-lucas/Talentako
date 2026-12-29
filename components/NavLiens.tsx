@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 const LIENS = [
+  { p: "decouvrir", href: "/", label: "Découvrir" },
   { p: "oeuvre", href: "/oeuvres", label: "Œuvre" },
   { p: "materiel", href: "/materiel", label: "Matériel" },
   { p: "communaute", href: "/communaute", label: "Communauté" },
-  { p: "decouvrir", href: "/", label: "Découvrir" },
 ];
 
 export function actifDe(chemin: string) {

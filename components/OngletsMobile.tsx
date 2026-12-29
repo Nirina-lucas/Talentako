@@ -22,12 +22,12 @@ export function OngletsMobile() {
   return (
     <nav ref={nav} className="onglets-mobile avec-glisse" data-actif={actif}>
       <span ref={glisse} className="glisse-m" />
+      <Link data-p="decouvrir" href="/" aria-label="Découvrir" className={actif === "decouvrir" ? "actif-m" : ""}><Icone nom="c-toutes" /></Link>
       <Link data-p="oeuvre" href="/oeuvres" aria-label="Œuvre" className={actif === "oeuvre" ? "actif-m" : ""}><Icone nom="i-image" /></Link>
-      <Link data-p="materiel" href="/materiel" aria-label="Matériel" className={actif === "materiel" ? "actif-m" : ""}><Icone nom="i-pinceau" /></Link>
       {/* Gros « + » au centre : ouvre la fenêtre de publication (choix de la catégorie, puis formulaire) */}
       <a className="plus-m" href="#publier" aria-label="Publier"><span><Icone nom="i-plus" /></span></a>
+      <Link data-p="materiel" href="/materiel" aria-label="Matériel" className={actif === "materiel" ? "actif-m" : ""}><Icone nom="i-pinceau" /></Link>
       <Link data-p="communaute" href="/communaute" aria-label="Communauté" className={actif === "communaute" ? "actif-m" : ""}><Icone nom="i-bulle" /></Link>
-      <Link data-p="decouvrir" href="/" aria-label="Découvrir" className={actif === "decouvrir" ? "actif-m" : ""}><Icone nom="c-toutes" /></Link>
     </nav>
   );
 }
