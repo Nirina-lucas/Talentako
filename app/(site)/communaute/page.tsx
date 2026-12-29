@@ -153,7 +153,7 @@ async function Fil({ searchParams }: { searchParams: Promise<Params> }) {
             <h3>Règles de la communauté</h3>
             <div className="regles">
               <div><Icone nom="i-coche" />Restez bienveillant, même en désaccord.</div>
-              <div><Icone nom="i-coche" />Pas de vente ici : les œuvres se publient dans Découvrir.</div>
+              <div><Icone nom="i-coche" />Pas de vente ici : œuvres et matériel ont leurs propres onglets.</div>
               <div><Icone nom="i-coche" />Partagez vos prix réels, ça aide tout le monde.</div>
             </div>
           </div>

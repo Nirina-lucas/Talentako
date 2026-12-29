@@ -174,3 +174,29 @@ body.defile :where(.vitrine) .hero { padding-top: 104px; }
 @media (max-width: 700px) {
   html .onglets-mobile[data-actif="oeuvre"] a[data-p="oeuvre"], html .onglets-mobile[data-actif="materiel"] a[data-p="materiel"] { color: #FFFFFF; background: rgba(255, 255, 255, .13); }
 }
+
+/* ── Pied de page : bande vert nuit, comme l'accueil ── */
+footer.pied { display: block; margin-top: 72px; padding: 64px 120px 32px; background: #04130E; color: rgba(244, 241, 234, .74); font-size: 14.5px; }
+footer.pied nav { all: unset; display: flex; flex-direction: column; gap: 12px; }
+footer.pied .pied-haut { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 48px; }
+footer.pied .pied-marque { max-width: 420px; }
+footer.pied .logo { color: #F4F1EA; }
+footer.pied .logo small { color: rgba(244, 241, 234, .56); }
+footer.pied .pied-marque p { margin-top: 18px; line-height: 1.6; }
+footer.pied .pied-paie { font-size: 13px; color: rgba(244, 241, 234, .56); }
+footer.pied nav b { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: #F4F1EA; }
+footer.pied nav a { color: rgba(244, 241, 234, .74); transition: color .2s; width: fit-content; }
+footer.pied nav a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+footer.pied nav a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; border-radius: 4px; }
+footer.pied .pied-bas { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(244, 241, 234, .56); }
+.vitrine > footer.pied { margin-top: 0; }
+@media (max-width: 1100px) { footer.pied { padding: 56px 48px 28px; } footer.pied .pied-haut { grid-template-columns: repeat(3, minmax(0, 1fr)); } footer.pied .pied-marque { grid-column: 1 / -1; max-width: none; } }
+@media (max-width: 700px) {
+  html footer.pied { flex-direction: initial; text-align: left; padding: 40px 20px 120px; margin-top: 40px; }
+  html footer.pied .pied-haut { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  html footer.pied nav { flex-wrap: nowrap; gap: 11px; }
+  html footer.pied .pied-bas { margin-top: 32px; }
+}
+footer.pied nav a { display: block; height: auto; padding: 0; border-radius: 0; background: none !important; font-size: 14.5px; font-weight: 400; line-height: 1.4; white-space: normal; }
+footer.pied nav a:hover { color: #FFFFFF !important; }
+@media (max-width: 700px) { html footer.pied { padding-bottom: 40px; } html footer.pied nav a { font-size: 14px; } }
