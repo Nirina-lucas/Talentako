@@ -8,7 +8,7 @@ import { Icone } from "@/components/Icone";
 
 export type OeuvreModifiable = {
   id: string; title: string; category: string | null; description: string | null; price: number | null;
-  image_url: string | null; images: string[] | null; availability: string | null;
+  image_url: string | null; images: string[] | null; availability: string | null; stock?: number;
 };
 const MAX_PHOTOS = 5;
 
@@ -42,9 +42,10 @@ export function FormulaireOeuvre({ userId, oeuvre, onRetour }: { userId: string;
       const champs = {
         title: String(form.get("titre")), category: cat, description: String(form.get("description") || ""),
         price: prix, image_url: urls[0], images: urls.slice(1), availability: String(form.get("dispo")),
+        stock: Math.max(1, Number(String(form.get("stock") || "1").replace(/\D/g, "")) || 1),
       };
       if (oeuvre) {
-        const { error } = await sb.from("artworks").update(champs).eq("id", oeuvre.id);
+        const { error } = await sb.from("artworks").update({ ...champs, status: "disponible" }).eq("id", oeuvre.id);
         if (error) throw error;
         routeur.replace(`/oeuvres/${oeuvre.id}?toast=${encodeURIComponent("Votre œuvre est modifiée")}`);
         routeur.refresh();
@@ -96,6 +97,7 @@ export function FormulaireOeuvre({ userId, oeuvre, onRetour }: { userId: string;
           <div><span className="etiquette">Tarif (Ar)</span><input className="champ" name="prix" inputMode="numeric" defaultValue={oeuvre?.price ?? ""} placeholder="150 000" /></div>
           <div><span className="etiquette">Disponibilité</span><select className="champ" name="dispo" defaultValue={oeuvre?.availability ?? "pret"}><option value="pret">Prête à partir</option><option value="sur-commande">Sur commande</option></select></div>
         </div>
+        <div><span className="etiquette">Quantité disponible</span><input className="champ" name="stock" type="number" min={1} inputMode="numeric" defaultValue={oeuvre?.stock || 1} /><span className="aide">1 pour une pièce unique ; plus pour des tirages ou des séries.</span></div>
         {erreur ? <p className="erreur">{erreur}</p> : null}
         <div className="actions">
           {onRetour ? <button type="button" className="btn btn-ligne" onClick={onRetour}>Retour</button> : <a className="btn btn-ligne" href="#ferme">Annuler</a>}

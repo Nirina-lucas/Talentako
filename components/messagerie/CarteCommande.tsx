@@ -39,6 +39,9 @@ function Annuler({ conversation, commande, libelle = "Annuler la commande" }: { 
 
 // La carte d'action du moment, en bas du fil : ce que JE dois faire maintenant (ou ce que l'on attend)
 export function CarteCommande({ commande: c, role, conversation, autreNom, objet, aDejaDonneAvis, numeroArtiste }: Props) {
+  // Le mot qui désigne l'objet de la commande : « œuvre » ou « matériel »
+  const mat = c.kind === "materiel";
+  const lA = mat ? "le matériel" : "l'œuvre", votreA = mat ? "votre matériel" : "votre œuvre";
   const autre = prenom(autreNom);
   const total = c.price + (c.shipping_fee ?? 0);
   const acompte = c.deposit_amount ?? Math.round(c.price / 2);
@@ -75,7 +78,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
     return (
       <div className="carte-chat">
         <div className="h"><Icone nom="i-envoi" />Commande envoyée</div>
-        <p>{autre} va confirmer la disponibilité de l&apos;œuvre et les éventuels frais d&apos;envoi. Vous serez prévenu ici.</p>
+        <p>{autre} va confirmer la disponibilité de {mat ? "l'article" : "l'œuvre"} et les éventuels frais d&apos;envoi. Vous serez prévenu ici.</p>
         <div className="prix">{nombre(c.price)} <small>Ar</small></div>
         <Annuler conversation={conversation} commande={id} />
       </div>
@@ -87,7 +90,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
     return (
       <div className="carte-chat">
         <div className="h"><Icone nom="i-mobile" />Prochaine étape : l&apos;acompte</div>
-        <p>{autre} demande 50 % pour commencer. Le reste à la remise de l&apos;œuvre. Vous payez directement l&apos;artiste.</p>
+        <p>{autre} demande 50 % pour commencer. Le reste à la remise de {mat ? "l'article" : "l'œuvre"}. Vous payez directement l&apos;artiste.</p>
         <div className="prix">{nombre(acompte)} <small>Ar</small></div>
         <div className="num">
           <span><b>{numeroArtiste ? "Numéro de l'artiste" : "Moyens de paiement"}</b>{numeroArtiste ?? "MVola, Orange Money, Airtel Money"}</span>
@@ -107,7 +110,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
   if (role === "client" && c.status === "acompte_paye") {
     return (
       <div className="carte-chat">
-        <div className="h"><Icone nom="i-pinceau" />{autre} prépare votre œuvre</div>
+        <div className="h"><Icone nom="i-pinceau" />{autre} prépare {votreA}</div>
         <p>Acompte de {nombre(acompte)} Ar signalé{c.deposit_paid_at ? ` le ${dateCourte(c.deposit_paid_at)}` : ""}. Vous serez prévenu dès la remise. Il restera {nombre(reste)} Ar à payer.</p>
         <Annuler conversation={conversation} commande={id} />
       </div>
@@ -118,7 +121,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
   if (role === "artiste" && (c.status === "confirmee" || c.status === "acompte_paye")) {
     return (
       <div className="carte-chat">
-        <b className="t">Vous avez remis {objet.length > 60 ? "l'œuvre" : `« ${objet} »`} à {autre} ?</b>
+        <b className="t">Vous avez remis {objet.length > 60 ? lA : `« ${objet} »`} à {autre} ?</b>
         <p>
           {c.status === "acompte_paye"
             ? `Acompte de ${nombre(acompte)} Ar reçu${c.deposit_paid_at ? ` le ${dateCourte(c.deposit_paid_at)}` : ""}. Il vous reste ${nombre(reste)} Ar à recevoir à la remise.`
@@ -127,7 +130,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
         </p>
         <form action={avancerCommande}>
           <Cache conversation={conversation} commande={id} etape="remise" />
-          <div className="btns"><BoutonEnvoi><Icone nom="i-colis" />Marquer l&apos;œuvre comme remise</BoutonEnvoi></div>
+          <div className="btns"><BoutonEnvoi><Icone nom="i-colis" />Marquer {lA} comme remis{mat ? "" : "e"}</BoutonEnvoi></div>
         </form>
         <Annuler conversation={conversation} commande={id} />
       </div>
@@ -138,7 +141,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
   if (role === "client" && c.status === "remise") {
     return (
       <div className="carte-chat">
-        <b className="t">Avez-vous bien reçu votre œuvre ?</b>
+        <b className="t">Avez-vous bien reçu {votreA} ?</b>
         <p>Confirmez pour terminer la commande.{reste ? ` Il reste ${nombre(reste)} Ar à payer à ${autre}.` : ""}</p>
         <form action={avancerCommande}>
           <Cache conversation={conversation} commande={id} etape="terminee" />
@@ -152,7 +155,7 @@ export function CarteCommande({ commande: c, role, conversation, autreNom, objet
   if (role === "artiste" && c.status === "remise") {
     return (
       <div className="carte-chat">
-        <div className="h"><Icone nom="i-colis" />Œuvre remise</div>
+        <div className="h"><Icone nom="i-colis" />{mat ? "Matériel remis" : "Œuvre remise"}</div>
         <p>{autre} doit confirmer la réception. La commande sera alors terminée et comptera dans vos ventes.</p>
       </div>
     );

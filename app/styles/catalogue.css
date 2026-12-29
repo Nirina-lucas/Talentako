@@ -1,0 +1,27 @@
+/* Catalogues « Œuvre » et « Matériel » : grille d'annonces (photo, titre, prix, vendeur) */
+:where(.p-catalogue) .page-tete { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+:where(.p-catalogue) .page-tete .liens-tete { display: flex; gap: 10px; flex: none; }
+:where(.p-catalogue) .grille-annonces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; padding-bottom: 72px; }
+:where(.p-catalogue) .annonce { display: block; min-width: 0; }
+:where(.p-catalogue) .annonce .ph { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; background: var(--nuit-3) center / cover; overflow: hidden; }
+:where(.p-catalogue) .annonce .ph .tag { position: absolute; left: 10px; top: 10px; height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; background: rgba(255,255,255,.92); font-size: 12px; font-weight: 600; color: var(--encre); }
+:where(.p-catalogue) .annonce h3 { margin-top: 12px; font: 600 16.5px/1.3 "Montserrat"; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.p-catalogue) .annonce .l { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; font-size: 13.5px; color: var(--encre-3); }
+:where(.p-catalogue) .annonce .l > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.p-catalogue) .annonce .l b { color: var(--accent); font-weight: 700; white-space: nowrap; }
+:where(.p-catalogue) .annonce:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+:where(.p-catalogue) .plus { display: flex; justify-content: center; padding-bottom: 72px; margin-top: -40px; }
+@media (max-width: 1100px) { :where(.p-catalogue) .grille-annonces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  html .p-catalogue .page-tete { flex-direction: column; align-items: stretch; }
+  html .p-catalogue .grille-annonces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; padding-bottom: 110px; }
+  html .p-catalogue .annonce h3 { font-size: 14.5px; }
+}
+
+/* Onglets Œuvres / Matériels sur une fiche */
+.onglets-fiche { display: flex; gap: 6px; margin: 44px 0 22px; }
+.onglets-fiche button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--encre-2); cursor: pointer; transition: background-color .2s, color .2s; }
+.onglets-fiche button span { font-weight: 500; color: var(--encre-3); }
+.onglets-fiche button:hover { background: var(--nuit-3); }
+.onglets-fiche button[aria-selected="true"] { background: var(--accent); color: var(--accent-encre); }
+.onglets-fiche button[aria-selected="true"] span { color: inherit; opacity: .75; }

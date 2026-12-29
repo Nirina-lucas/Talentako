@@ -15,11 +15,7 @@ type Params = Record<string, string | string[] | undefined>;
 export default function PagePublierDemande({ searchParams }: { searchParams: Promise<Params> }) {
   return (
     <main className="cadre p-publier">
-      <Link className="retour" href="/demandes"><Icone nom="i-retour" />Demandes de devis</Link>
-      <section className="page-tete">
-        <h1>Publier une <em>demande</em></h1>
-        <p>Décrivez votre projet et le prix que vous souhaitez. Votre demande paraît dans la Communauté : les artistes confirment l&apos;offre ou vous contactent.</p>
-      </section>
+      <Link className="retour" href="/communaute?sujet=devis"><Icone nom="i-retour" />Communauté</Link>
       <Suspense fallback={<div className="corps"><div className="vide-etat">Chargement du formulaire…</div></div>}>
         <Formulaire searchParams={searchParams} />
       </Suspense>
@@ -48,7 +44,20 @@ async function Formulaire({ searchParams }: { searchParams: Promise<Params> }) {
   }
   const moyennes = Object.fromEntries(Object.entries(sommes).map(([k, v]) => [k, Math.round(v.s / v.n / 1000) * 1000]));
 
+  const tete = artiste ? (
+    <section className="page-tete">
+      <h1>Commande <em>personnalisée</em></h1>
+      <p>Décrivez ce que vous voulez à {(artiste.full_name as string | null) ?? "l'artiste"} : format, contenu, caractéristiques, prix souhaité. La commande lui arrive en message privé.</p>
+    </section>
+  ) : (
+    <section className="page-tete">
+      <h1>Publier une <em>demande</em></h1>
+      <p>Décrivez votre projet et le prix que vous souhaitez. Votre demande paraît dans la Communauté : les artistes confirment l&apos;offre ou vous contactent.</p>
+    </section>
+  );
   return (
+    <>
+    {tete}
     <FormulaireDemande
       userId={user.id}
       nom={profil?.full_name ?? null}
@@ -56,5 +65,6 @@ async function Formulaire({ searchParams }: { searchParams: Promise<Params> }) {
       artiste={artiste ? { id: artiste.id as string, nom: (artiste.full_name as string | null) ?? "cet artiste", specialite: ((artiste.specialties as string[] | null) ?? [])[0] ?? null } : null}
       moyennes={moyennes}
     />
+    </>
   );
 }

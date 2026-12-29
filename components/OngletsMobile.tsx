@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { actifDe } from "./NavLiens";
 import { Icone } from "./Icone";
-import { Avatar } from "./Avatar";
 
-// Barre d'onglets flottante du mobile : Découvrir, Artistes, « + » (publier), Communauté, Profil (les messages sont dans l'en-tête) ; la pastille glisse
-export function OngletsMobile({ connecte, nom, avatar }: { connecte: boolean; nom: string | null; avatar: string | null }) {
+// Barre d'onglets flottante du mobile : Œuvre, Matériel, « + » (publier), Communauté, Découvrir.
+// Le profil et les messages sont dans l'en-tête (avatar, bulle). La pastille glisse vers l'onglet actif.
+export function OngletsMobile() {
   const actif = actifDe(usePathname());
   const nav = useRef<HTMLElement>(null);
   const glisse = useRef<HTMLSpanElement>(null);
@@ -22,16 +22,12 @@ export function OngletsMobile({ connecte, nom, avatar }: { connecte: boolean; no
   return (
     <nav ref={nav} className="onglets-mobile avec-glisse" data-actif={actif}>
       <span ref={glisse} className="glisse-m" />
-      <Link data-p="decouvrir" href="/" aria-label="Découvrir" className={actif === "decouvrir" ? "actif-m" : ""}><Icone nom="c-toutes" /></Link>
-      <Link data-p="artistes" href="/artistes" aria-label="Artistes" className={actif === "artistes" ? "actif-m" : ""}><Icone nom="i-gens" /></Link>
+      <Link data-p="oeuvre" href="/oeuvres" aria-label="Œuvre" className={actif === "oeuvre" ? "actif-m" : ""}><Icone nom="i-image" /></Link>
+      <Link data-p="materiel" href="/materiel" aria-label="Matériel" className={actif === "materiel" ? "actif-m" : ""}><Icone nom="i-pinceau" /></Link>
       {/* Gros « + » au centre : ouvre la fenêtre de publication (choix de la catégorie, puis formulaire) */}
       <a className="plus-m" href="#publier" aria-label="Publier"><span><Icone nom="i-plus" /></span></a>
       <Link data-p="communaute" href="/communaute" aria-label="Communauté" className={actif === "communaute" ? "actif-m" : ""}><Icone nom="i-bulle" /></Link>
-      {connecte ? (
-        <Link data-p="profil" href="/profil" aria-label="Profil" className={`profil-onglet ${actif === "profil" ? "actif-m" : ""}`}><Avatar nom={nom} url={avatar} taille={30} /></Link>
-      ) : (
-        <Link data-p="compte" href="/connexion" aria-label="Connexion" className="profil-onglet"><Icone nom="i-visage" /></Link>
-      )}
+      <Link data-p="decouvrir" href="/" aria-label="Découvrir" className={actif === "decouvrir" ? "actif-m" : ""}><Icone nom="c-toutes" /></Link>
     </nav>
   );
 }

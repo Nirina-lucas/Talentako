@@ -33,7 +33,7 @@ export default function FicheOeuvre({ params }: { params: Params }) {
 type OeuvreComplete = {
   id: string; user_id: string; title: string; category: string | null; description: string | null; price: number | null;
   image_url: string | null; images: string[] | null; dimensions: string | null; materials: string | null;
-  availability: string | null; delay_days: number | null; delivery_modes: string[] | null; status: string; created_at: string;
+  availability: string | null; delay_days: number | null; delivery_modes: string[] | null; status: string; created_at: string; stock: number;
   artiste: { id: string; full_name: string | null; city: string | null; avatar_url: string | null } | null;
 };
 
@@ -43,7 +43,7 @@ async function Oeuvre({ params }: { params: Params }) {
   const { sb, user } = await moi();
 
   const { data } = await sb.from("artworks")
-    .select("id, user_id, title, category, description, price, image_url, images, dimensions, materials, availability, delay_days, delivery_modes, status, created_at, artiste:profiles!artworks_user_id_fkey(id, full_name, city, avatar_url)")
+    .select("id, user_id, title, category, description, price, image_url, images, dimensions, materials, availability, delay_days, delivery_modes, status, created_at, stock, artiste:profiles!artworks_user_id_fkey(id, full_name, city, avatar_url)")
     .eq("id", id).maybeSingle();
   const o = data as unknown as OeuvreComplete | null;
   if (!o) notFound();
@@ -69,6 +69,7 @@ async function Oeuvre({ params }: { params: Params }) {
   const caracs = [
     o.dimensions ? ["Dimensions", o.dimensions] : null,
     o.materials ? ["Matière", o.materials] : null,
+    o.stock > 1 && !vendue ? ["Quantité", `${o.stock} disponibles`] : null,
     ["Délai", delai],
     ["Remise", modes.join(", ou ")],
     ["Mise en ligne", ilYa(o.created_at)],
@@ -87,14 +88,14 @@ async function Oeuvre({ params }: { params: Params }) {
     <>
       {aMoi && user ? (
         <FenetreAncre ancre="modifier-oeuvre">
-          <FormulaireOeuvre userId={user.id} oeuvre={{ id: o.id, title: o.title, category: o.category, description: o.description, price: o.price, image_url: o.image_url, images: o.images, availability: o.availability }} />
+          <FormulaireOeuvre userId={user.id} oeuvre={{ id: o.id, title: o.title, category: o.category, description: o.description, price: o.price, image_url: o.image_url, images: o.images, availability: o.availability, stock: o.stock }} />
         </FenetreAncre>
       ) : null}
       <section className="oeuvre">
         <Galerie images={images} titre={o.title} />
         <div className="infos">
           <div className="haut-o">
-            <Link className="cat" href={o.category ? `/artistes?categorie=${o.category}` : "/artistes"}><Icone nom={iconeCat(o.category)} />{libelleCat(o.category)}</Link>
+            <Link className="cat" href={o.category ? `/oeuvres?categorie=${o.category}` : "/oeuvres"}><Icone nom={iconeCat(o.category)} />{libelleCat(o.category)}</Link>
             {aMoi ? (
               <>
                 <span className="jaime" title="Personnes qui aiment cette œuvre"><Icone nom="i-coeur" />{nbJaime ?? 0}</span>

@@ -35,6 +35,8 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
   const [gardees, setGardees] = useState<string[]>(initiale?.ref_images ?? []);
   const [images, setImages] = useState<File[]>([]);
   const [pour, setPour] = useState<Artiste | null>(artiste);
+  const [format, setFormat] = useState(initiale?.format ?? "");
+  const [caracteristiques, setCaracteristiques] = useState(initiale?.features ?? "");
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -66,6 +68,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         const { error } = await sb.from("quotes").update({
           title: titre.trim(), category: cat, brief: description.trim() || null, ...(prixFige ? {} : { desired_price: montant }),
           deadline: date || null, city: ville.trim() || null, delivery_mode: remise, ref_images: [...gardees, ...urls], edited_at: new Date().toISOString(),
+          format: format.trim() || null, features: caracteristiques.trim() || null,
         }).eq("id", initiale.id);
         if (error) throw error;
         const retirees = (initiale.ref_images ?? []).filter((u) => !gardees.includes(u)).map((u) => u.split("/storage/v1/object/public/messages/")[1]).filter(Boolean);
@@ -76,8 +79,10 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
       }
       const { data, error } = await sb.from("quotes").insert({
         client_id: userId, title: titre.trim(), category: cat, brief: description.trim() || null, desired_price: montant,
-        deadline: date || null, city: ville.trim() || null, delivery_mode: remise, ref_images: urls, is_public: true, status: "ouverte",
-        artist_id: pour?.id ?? null,
+        deadline: date || null, city: ville.trim() || null, delivery_mode: remise, ref_images: urls, status: "ouverte",
+        // Commande personnalisée pour un artiste précis : privée, elle passe par message et ne paraît pas dans la Communauté
+        is_public: !pour, artist_id: pour?.id ?? null,
+        format: format.trim() || null, features: caracteristiques.trim() || null,
       }).select("id").single();
       if (error) throw error;
 
@@ -87,9 +92,14 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         if (!e2 && conv) {
           await sb.from("messages").insert({
             conversation_id: conv, sender_id: userId, kind: "texte", meta: { quote_id: data.id },
-            body: `Bonjour, je viens de publier une demande pour vous : « ${titre.trim()} », prix souhaité ${ar(montant)}${date ? `, ${quand.toLowerCase()}` : ""}.`,
+            body: [
+              `Bonjour, voici ma commande personnalisée : « ${titre.trim()} », prix souhaité ${ar(montant)}${date ? `, ${quand.toLowerCase()}` : ""}.`,
+              format.trim() ? `Format : ${format.trim()}` : "",
+              description.trim() ? `Contenu : ${description.trim()}` : "",
+              caracteristiques.trim() ? `Caractéristiques : ${caracteristiques.trim()}` : "",
+            ].filter(Boolean).join("\n"),
           });
-          routeur.push(`/messages/${conv}?toast=${encodeURIComponent(`Votre demande est envoyée à ${pour.nom} et publiée dans la Communauté`)}`);
+          routeur.push(`/messages/${conv}?toast=${encodeURIComponent(`Votre commande personnalisée est envoyée à ${pour.nom}`)}`);
           return;
         }
       }
@@ -107,7 +117,7 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         {pour ? (
           <div className="pour">
             <Icone nom="i-pinceau" />
-            <span>Demande pour <b>{pour.nom}</b>. Elle paraît aussi dans la Communauté.</span>
+            <span>Commande personnalisée pour <b>{pour.nom}</b>. Elle lui est envoyée en message privé et ne paraît pas dans la Communauté.</span>
             <Link href="/demandes/nouvelle" title="Publier pour tous les artistes" onClick={() => setPour(null)}><Icone nom="i-croix" /></Link>
           </div>
         ) : null}
@@ -124,8 +134,18 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
         </div>
         <label className="plein"><span className="etiquette">Description</span>
           <textarea className="champ" name="description" rows={5} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Pour l'anniversaire de mes parents. À partir de 2 photos, format 60 × 80 cm, peinture à l'huile ou acrylique." />
-          <span className="aide">Format, usage, style que vous aimez. Plus c&apos;est précis, plus les artistes répondent vite.</span>
+          <span className="aide">{pour ? "Le contenu de l'œuvre : sujet, personnes, scène, style." : "Format, usage, style que vous aimez. Plus c'est précis, plus les artistes répondent vite."}</span>
         </label>
+        {pour || initiale?.format || initiale?.features ? (
+          <>
+            <label><span className="etiquette">Format</span>
+              <input className="champ" name="format" maxLength={120} value={format} onChange={(e) => setFormat(e.target.value)} placeholder="60 × 80 cm, A4, sur toile…" />
+            </label>
+            <label><span className="etiquette">Caractéristiques</span>
+              <input className="champ" name="caracteristiques" maxLength={300} value={caracteristiques} onChange={(e) => setCaracteristiques(e.target.value)} placeholder="Acrylique, couleurs vives, cadre noir…" />
+            </label>
+          </>
+        ) : null}
         <div className="plein"><span className="etiquette">Images de référence (facultatif)</span>
           <div className="refs">
             {gardees.map((u) => (
@@ -187,16 +207,23 @@ export function FormulaireDemande({ userId, nom, villeParDefaut, artiste, moyenn
             <p className={description ? "" : "vide"}>{description || "Votre description paraîtra ici."}</p>
             <div className="ligne"><div><small>Prix souhaité</small><b>{montant ? ar(montant) : "— Ar"}</b></div><span>{quand}</span></div>
           </article>
+          {pour ? (
+          <div className="qui-voit">
+            <div><Icone nom="i-cadenas" /><span><b>Seul {pour.nom}</b> voit cette commande : elle lui arrive dans votre messagerie.</span></div>
+            <div><Icone nom="i-bulle" /><span>{pour.nom} confirme l&apos;offre ou vous répond dans la conversation ; tout le suivi se fait là.</span></div>
+          </div>
+          ) : (
           <div className="qui-voit">
             <div><Icone nom="i-gens" /><span><b>Tout le monde</b> voit le titre, la description et la discipline.</span></div>
             <div><Icone nom="i-cadenas" /><span><b>Seuls les membres connectés</b> voient votre prix.</span></div>
             <div><Icone nom="i-bulle" /><span>Votre demande paraît <b>dans la Communauté</b>. Les artistes confirment l&apos;offre ou vous écrivent <b>dans votre messagerie</b>.</span></div>
           </div>
+          )}
         </div>
         <div className="envoi">
           <p>Votre demande reste en ligne jusqu&apos;à ce que vous la fermiez, dès que vous avez trouvé votre artiste.</p>
           {erreur ? <p className="erreur" role="alert">{erreur}</p> : null}
-          <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}><Icone nom="i-envoi" />{envoi ? "Enregistrement…" : initiale ? "Enregistrer les modifications" : "Publier la demande"}</button>
+          <button className={`btn btn-accent${envoi ? " charge" : ""}`} type="submit" disabled={envoi}><Icone nom="i-envoi" />{envoi ? "Enregistrement…" : initiale ? "Enregistrer les modifications" : pour ? `Envoyer à ${pour.nom}` : "Publier la demande"}</button>
         </div>
       </div>
     </form>

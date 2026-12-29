@@ -49,23 +49,25 @@ export async function repondreAvis(f: FormData) {
 
 // Commande d'une œuvre : la commande part dans la conversation avec l'artiste
 export async function commander(f: FormData) {
-  const oeuvre = texte(f, "oeuvre");
-  const page = `/oeuvres/${oeuvre}/commander`;
+  const objet = texte(f, "objet") === "materiel" ? "materiel" : "oeuvre";
+  const cible = texte(f, "cible") || texte(f, "oeuvre");
+  const page = objet === "materiel" ? `/materiel/${cible}/commander` : `/oeuvres/${cible}/commander`;
   const { sb, user } = await moi();
   if (!user) redirect(`/connexion?suite=${encodeURIComponent(page)}`);
   const mode = texte(f, "mode") || "main-propre";
   const ville = texte(f, "ville");
   const paiement = texte(f, "paiement") || "mvola";
   const telephone = texte(f, "telephone");
+  const quantite = Math.max(1, Math.round(Number(texte(f, "quantite"))) || 1);
   const mot = [texte(f, "mot"), telephone ? `Téléphone : ${telephone}` : ""].filter(Boolean).join("\n");
   if (mode === "envoi" && !ville) redirect(`${page}?erreur=${encodeURIComponent("Indiquez la ville de livraison.")}`);
 
-  const { data: commande, error } = await sb.rpc("commander_oeuvre", { oeuvre, mode, ville: ville || null, mot: mot || null, paiement });
+  const { data: commande, error } = await sb.rpc("commander", { objet, cible, quantite, mode, ville: ville || null, mot: mot || null, paiement });
   if (error || !commande) redirect(`${page}?erreur=${encodeURIComponent(error?.message || "La commande n'a pas pu être envoyée.")}`);
 
   const { data: ligne } = await sb.from("orders").select("conversation_id, artist:profiles!orders_artist_id_fkey(full_name)").eq("id", commande).maybeSingle();
   const artiste = (ligne?.artist as unknown as { full_name: string | null } | null)?.full_name;
-  const message = `Commande envoyée à ${prenom(artiste)}. Il confirme sous 24 h.`;
+  const message = `Commande envoyée à ${prenom(artiste)}, qui confirme sous 24 h.`;
   if (!ligne?.conversation_id) redirect(avecToast("/messages", message));
   redirect(avecToast(`/messages/${ligne.conversation_id}`, message));
 }
@@ -80,4 +82,15 @@ export async function retirerOeuvre(f: FormData) {
   revalidatePath("/");
   revalidatePath("/artistes");
   redirect(avecToast(`/artistes/${user.id}`, "Votre œuvre est supprimée"));
+}
+
+// L'artiste retire son annonce de matériel (les commandes passées restent intactes)
+export async function retirerMateriel(f: FormData) {
+  const materiel = texte(f, "materiel");
+  const { sb, user } = await moi();
+  if (!user) redirect(`/connexion?suite=${encodeURIComponent(`/materiel/${materiel}`)}`);
+  const { data, error } = await sb.from("materials").update({ status: "retire" }).eq("id", materiel).eq("user_id", user.id).select("id");
+  if (error || !data?.length) redirect(avecToast(`/materiel/${materiel}`, error?.message || "Suppression impossible"));
+  revalidatePath("/materiel");
+  redirect(avecToast(`/artistes/${user.id}?onglet=materiels`, "Votre annonce est supprimée"));
 }

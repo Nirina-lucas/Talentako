@@ -289,3 +289,9 @@
 @media (min-width: 701px) {
   :where(.p-commande) .recap .titre-r { display: block; }
 }
+
+/* Quantité dans le formulaire de commande */
+:where(.p-commande) .quantite .q-ligne { display: flex; align-items: center; gap: 8px; }
+:where(.p-commande) .quantite button { width: 46px; height: 46px; border: 0; border-radius: 14px; background: var(--nuit-3); font: 600 20px/1 "Montserrat"; color: var(--encre); cursor: pointer; }
+:where(.p-commande) .quantite button:disabled { opacity: .4; cursor: default; }
+:where(.p-commande) .quantite input { width: 80px; height: 46px; border: 0; border-radius: 14px; background: var(--nuit-3); text-align: center; font: 600 16px "Montserrat"; color: var(--encre); }

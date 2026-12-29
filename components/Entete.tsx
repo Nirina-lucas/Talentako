@@ -21,7 +21,7 @@ export async function Entete() {
           <Link className="connexion" href="/connexion">Se connecter</Link>
           <a className="btn btn-accent" href="#publier"><Icone nom="i-plus" />Publier</a>
         </header>
-        <OngletsMobile connecte={false} nom={null} avatar={null} />
+        <OngletsMobile />
         <FenetrePublier userId={null} artiste={false} nom={null} ville={null} />
       </>
     );
@@ -46,7 +46,7 @@ export async function Entete() {
         <a className="btn btn-accent" href="#publier" style={{ height: 46, marginRight: 16 }}><Icone nom="i-plus" />Publier</a>
         <button type="button" className="moi" data-ouvre="moi" aria-expanded="false" aria-controls="moi"><Avatar nom={profil.full_name} url={profil.avatar_url} taille={42} /><span>{profil.full_name?.split(" ")[0]}<small>{artiste ? "Artiste" : "Client"}</small></span><Icone nom="i-bas" className="i fleche-bas" /></button>
       </header>
-      <OngletsMobile connecte nom={profil.full_name} avatar={profil.avatar_url} />
+      <OngletsMobile />
 
       <div className="panneau-notifs" id="notifs">
         <div className="t"><b>Notifications</b><Link href="/notifications">Tout voir</Link></div>

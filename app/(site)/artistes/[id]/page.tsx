@@ -7,19 +7,21 @@ import { ar } from "@/lib/format";
 import { Icone, Etoile } from "@/components/Icone";
 import { Avatar } from "@/components/Avatar";
 import { contacter, repondreAvis } from "@/components/decouvrir/actions";
+import { OngletsFiche } from "@/components/decouvrir/OngletsFiche";
 import { contactsVisibles, iconeCat, libelleCat, noteFr, premiereImage, prenom, type OeuvreCourte, type Stats } from "@/components/decouvrir/outils";
 import "../../../styles/decouvrir.css";
+import "../../../styles/catalogue.css";
 
 export const metadata: Metadata = { title: "Fiche artiste" };
 
 type Params = Promise<{ id: string }>;
 
-export default function FicheArtiste({ params }: { params: Params }) {
+export default function FicheArtiste({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <main className="cadre p-artiste">
-      <Link className="retour" href="/artistes"><Icone nom="i-retour" />Tous les artistes</Link>
+      <Link className="retour" href="/oeuvres"><Icone nom="i-retour" />Œuvres</Link>
       <Suspense fallback={<div style={{ minHeight: 700 }} />}>
-        <Fiche params={params} />
+        <Fiche params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );
@@ -34,19 +36,22 @@ type Avis = {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const dateCourte = (d: string) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 
-async function Fiche({ params }: { params: Params }) {
+async function Fiche({ params, searchParams }: { params: Params; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { id } = await params;
+  const onglet = (await searchParams).onglet === "materiels" ? "materiels" : "oeuvres";
   if (!UUID.test(id)) notFound();
   const { sb, user } = await moi();
 
-  const [{ data: p }, { data: st }, { data: oeuvresBrutes }, { data: avisBruts }] = await Promise.all([
+  const [{ data: p }, { data: st }, { data: oeuvresBrutes }, { data: avisBruts }, { data: materielsBruts }] = await Promise.all([
     sb.from("profiles").select("*").eq("id", id).maybeSingle(),
     sb.from("artist_stats").select("artist_id, note, nb_avis, nb_ventes").eq("artist_id", id).maybeSingle(),
     sb.from("artworks").select("id, user_id, title, category, price, image_url, images, status, dimensions, materials, created_at")
       .eq("user_id", id).neq("status", "retiree").order("created_at", { ascending: false }).limit(60),
     sb.from("reviews").select("id, rating, tags, comment, photo_url, artist_reply, replied_at, created_at, client:profiles!reviews_client_id_fkey(full_name, avatar_url)")
       .eq("artist_id", id).order("created_at", { ascending: false }).limit(50),
+    sb.from("materials").select("id, title, price, images, stock, condition, status").eq("user_id", id).neq("status", "retire").order("created_at", { ascending: false }).limit(60),
   ]);
+  const materiels = (materielsBruts ?? []) as { id: string; title: string; price: number | null; images: string[]; stock: number; condition: string; status: string }[];
   const a = p as Profil | null;
   if (!a || a.role !== "artiste") notFound();
 
@@ -118,7 +123,7 @@ async function Fiche({ params }: { params: Params }) {
             ) : (
               <>
                 {boutonContacter("btn btn-accent", `Contacter ${pn}`)}
-                <Link className="btn btn-ligne" href={`/demandes/nouvelle?artiste=${a.id}`}>Lui proposer un projet</Link>
+                <Link className="btn btn-ligne" href={`/demandes/nouvelle?artiste=${a.id}`}>Commande personnalisée</Link>
               </>
             )}
           </div>
@@ -126,31 +131,56 @@ async function Fiche({ params }: { params: Params }) {
         </aside>
       </section>
 
-      <h2 className="sec">{moiMeme ? "Mes œuvres" : "Ses œuvres"} <span>{oeuvres.length} œuvre{oeuvres.length > 1 ? "s" : ""}</span></h2>
-      {oeuvres.length === 0 ? (
-        <div className="vide-etat">
-          <b>Pas encore d&apos;œuvre publiée</b>
-          {moiMeme ? "Montrez votre travail : vos œuvres apparaissent ici et sur la page des artistes." : `${pn} peut réaliser une œuvre sur mesure : proposez-lui votre projet.`}
-          <div>
-            {moiMeme ? <a className="btn btn-accent" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
-              : <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}>Lui proposer un projet</Link>}
+      <OngletsFiche
+        initial={onglet}
+        nbOeuvres={oeuvres.length}
+        nbMateriels={materiels.length}
+        oeuvres={
+        oeuvres.length === 0 ? (
+          <div className="vide-etat">
+            <b>Pas encore d&apos;œuvre publiée</b>
+            {moiMeme ? "Montrez votre travail : vos œuvres apparaissent ici et dans l'onglet Œuvre." : `${pn} peut réaliser une œuvre sur mesure : proposez-lui votre projet.`}
+            <div>
+              {moiMeme ? <a className="btn btn-accent" href="#publier-oeuvre"><Icone nom="i-plus" />Publier une œuvre</a>
+                : <Link className="btn btn-accent" href={`/demandes/nouvelle?artiste=${a.id}`}>Commande personnalisée</Link>}
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="galerie">
-          {oeuvres.map((o) => {
-            const img = premiereImage(o);
-            const detail = [o.materials, o.dimensions].filter(Boolean).join(", ") || libelleCat(o.category);
-            return (
-              <Link key={o.id} className="oeuvre-c" href={`/oeuvres/${o.id}`}>
-                <div className="ph" style={img ? { backgroundImage: `url("${img}")` } : undefined} />
-                <h3>{o.title}</h3>
-                <div className="l"><span>{detail}</span>{o.status === "vendue" ? <span className="vendue">Vendue</span> : <b>{ar(o.price)}</b>}</div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+        ) : (
+          <div className="galerie">
+            {oeuvres.map((o) => {
+              const img = premiereImage(o);
+              const detail = [o.materials, o.dimensions].filter(Boolean).join(", ") || libelleCat(o.category);
+              return (
+                <Link key={o.id} className="oeuvre-c" href={`/oeuvres/${o.id}`}>
+                  <div className="ph" style={img ? { backgroundImage: `url("${img}")` } : undefined} />
+                  <h3>{o.title}</h3>
+                  <div className="l"><span>{detail}</span>{o.status === "vendue" ? <span className="vendue">Vendue</span> : <b>{ar(o.price)}</b>}</div>
+                </Link>
+              );
+            })}
+          </div>
+        )
+        }
+        materiels={
+          materiels.length === 0 ? (
+            <div className="vide-etat">
+              <b>Pas de matériel en vente</b>
+              {moiMeme ? "Vendez votre matériel (pinceaux, toiles, outils) : il paraît ici et dans l'onglet Matériel." : `${pn} ne vend pas de matériel pour l'instant.`}
+              {moiMeme ? <div><a className="btn btn-accent" href="#publier-materiel"><Icone nom="i-plus" />Vendre du matériel</a></div> : null}
+            </div>
+          ) : (
+            <div className="galerie">
+              {materiels.map((m) => (
+                <Link key={m.id} className="oeuvre-c" href={`/materiel/${m.id}`}>
+                  <div className="ph" style={m.images[0] ? { backgroundImage: `url("${m.images[0]}")` } : undefined} />
+                  <h3>{m.title}</h3>
+                  <div className="l"><span>{m.condition === "occasion" ? "Occasion" : "Neuf"}{m.stock > 1 ? ` · ${m.stock} disponibles` : ""}</span>{m.status === "vendu" ? <span className="vendue">Vendu</span> : <b>{ar(m.price)}</b>}</div>
+                </Link>
+              ))}
+            </div>
+          )
+        }
+      />
 
       <section className="avis" id="avis-clients">
         <h2>
@@ -220,7 +250,7 @@ async function Fiche({ params }: { params: Params }) {
         </div>
       ) : (
         <div className="action-bas">
-          <Link className="btn btn-ligne carre" href={`/demandes/nouvelle?artiste=${a.id}`} title="Lui proposer un projet" aria-label="Lui proposer un projet"><Icone nom="i-devis" /></Link>
+          <Link className="btn btn-ligne carre" href={`/demandes/nouvelle?artiste=${a.id}`} title="Commande personnalisée" aria-label="Commande personnalisée"><Icone nom="i-devis" /></Link>
           {boutonContacter("btn btn-accent", `Contacter ${pn}`)}
         </div>
       )}

@@ -16,8 +16,11 @@ export type Message = {
 
 export type Commande = {
   id: string;
-  kind: "oeuvre" | "devis";
+  kind: "oeuvre" | "devis" | "materiel" | "message";
   artwork_id: string | null;
+  material_id: string | null;
+  title: string | null;
+  quantity: number;
   quote_id: string | null;
   client_id: string;
   artist_id: string;

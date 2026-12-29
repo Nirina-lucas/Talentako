@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { Icone } from "@/components/Icone";
-import { ar, categorie, ilYa } from "@/lib/format";
+import { categorie, ilYa } from "@/lib/format";
 import { contacter } from "@/app/(site)/demandes/actions";
 import { pluriel, sujetLabel } from "@/components/devis/outils";
 import { Jaime } from "./Jaime";
@@ -42,17 +42,13 @@ export function CartePublication({ p, ctx, uid, role, retour }: { p: Publication
   );
 }
 
-// Détails propres au sujet : type d'art et ville (Collaboration), vente ou recherche et prix (Matériel)
+// Détails propres au sujet : type d'art et ville (Collaboration)
 export function InfosPost({ p }: { p: Publication }) {
   const bouts: React.ReactNode[] = [];
   if (p.topic === "collaboration") {
     const c = categorie(p.category);
     if (c) bouts.push(<span key="c"><Icone nom={c.icon} />{c.label}</span>);
     if (p.city) bouts.push(<span key="v"><Icone nom="i-lieu" />{p.city}</span>);
-  }
-  if (p.topic === "materiel") {
-    bouts.push(<span key="k" className={`sorte ${p.sale_kind === "recherche" ? "cherche" : "vend"}`}>{p.sale_kind === "recherche" ? "Recherché" : "À vendre"}</span>);
-    if (p.price != null) bouts.push(<span key="p" className="prix-p">{p.sale_kind === "recherche" ? "Budget " : ""}{ar(p.price)}</span>);
   }
   return bouts.length ? <div className="infos-post">{bouts}</div> : null;
 }

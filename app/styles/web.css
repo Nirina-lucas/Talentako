@@ -169,3 +169,8 @@ body.defile :where(.vitrine) .hero { padding-top: 104px; }
 .menu-auteur-liste .lien-menu:hover { background: var(--nuit-3); }
 .messagerie .onglets .nb.gris { background: var(--nuit-3); color: var(--encre-2); }
 :where(.p-oeuvre) .infos .haut-o .menu-auteur { margin-left: 0; }
+
+/* Barre mobile : onglets Œuvre et Matériel actifs */
+@media (max-width: 700px) {
+  html .onglets-mobile[data-actif="oeuvre"] a[data-p="oeuvre"], html .onglets-mobile[data-actif="materiel"] a[data-p="materiel"] { color: #FFFFFF; background: rgba(255, 255, 255, .13); }
+}

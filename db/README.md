@@ -8,7 +8,7 @@ Les migrations sont dans `db/migrations/`, numérotées. **On les applique à la
 
 Chaque fichier est **rejouable** : il n'efface rien et n'ajoute que ce qui manque (`if not exists`, `create or replace`, politiques supprimées puis recréées). Les tables du site actuel (`profiles`, `artworks`, `quotes`, `posts`, `replies`) sont conservées et complétées ; leurs données restent en place.
 
-**001 à 008 appliquées le 16 décembre 2026, 009 le 17 décembre 2026, 010 le 21 décembre 2026** sur le projet zmqlwcvkybzjqkbcwvvp (sauvegarde des 5 tables prise juste avant, hors du dépôt).
+**001 à 008 appliquées le 16 décembre 2026, 009 le 17 décembre 2026, 010 le 21 décembre 2026, 011 le 29 décembre 2026** sur le projet zmqlwcvkybzjqkbcwvvp (sauvegarde des 5 tables prise juste avant, hors du dépôt).
 Adaptations à la base réelle : la fonction existante `handle_new_user` (déclencheur `on_auth_user_created`) est mise à jour au lieu d'en ajouter une seconde ;
 les contraintes `quotes_status_check` et `posts_topic_check` sont élargies en gardant les valeurs de l'ancien site, qui continue donc de fonctionner.
 
@@ -28,6 +28,7 @@ Les 8 fichiers ont été testés deux fois de suite sur une base PostgreSQL loca
 | 008 | Notifications sur toutes les actions (messages, offres, étapes de commande, j'aime, commentaires, avis) |
 | 009 | Catégories ajoutées par les membres (fonction `ajouter_categorie`, logo = icône ou image), date de modification des publications et demandes (la publication suit sa demande), suppression d'une demande bloquée une fois l'artiste choisi, publications enregistrées (`post_saves`, privées) |
 | 010 | Communauté en 4 sujets (Devis, Collaboration, Matériel, Question ; « Tarifs » et « Autre » deviennent Question), champs propres à chaque sujet (type d'art, ville, prix, vente/recherche). Une seule conversation par duo (doublons fusionnés sans perte, `ouvrir_conversation` verrouillée par duo), archivage et suppression « pour moi » (`ranger_conversation`), un nouveau message fait réapparaître la conversation |
+| 011 | Matériel à vendre (`materials`, artistes seulement), quantités (`stock` des œuvres et du matériel, `quantity` des commandes), fonction `commander` (œuvre ou matériel), commande par message (`commander_par_message`), le stock baisse à la réception. Toutes les ventes passent par `orders` : `artist_stats.nb_ventes` les compte toutes. Commandes personnalisées privées (`format`, `features`) ; « Matériel » quitte la Communauté |
 
 ## Réglages à faire dans le tableau de bord Supabase
 

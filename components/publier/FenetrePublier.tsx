@@ -6,16 +6,17 @@ import { Icone } from "@/components/Icone";
 import { FormulaireDemande } from "@/components/devis/FormulaireDemande";
 import { FormulairePost, type SujetPost } from "./FormulairePost";
 import { FormulaireOeuvre } from "./FormulaireOeuvre";
+import { FormulaireMateriel } from "./FormulaireMateriel";
 import "@/app/styles/devis.css";
 
-type Etape = "choix" | "devis" | SujetPost | "oeuvre";
+type Etape = "choix" | "devis" | SujetPost | "oeuvre" | "materiel";
 
 const CARTES: { cle: Exclude<Etape, "choix">; titre: string; texte: string; icone: string; artiste?: boolean }[] = [
   { cle: "devis", titre: "Demande de devis", texte: "Un projet à confier, avec le prix que vous souhaitez.", icone: "i-devis" },
   { cle: "collaboration", titre: "Collaboration", texte: "Trouver un partenaire pour un projet ou une commande.", icone: "i-gens" },
-  { cle: "materiel", titre: "Matériel", texte: "Vendre ou chercher du matériel, des fournitures.", icone: "i-pinceau" },
   { cle: "question", titre: "Question", texte: "Demander conseil : prix, technique, fournisseur.", icone: "i-bulle" },
   { cle: "oeuvre", titre: "Œuvre", texte: "Mettre une de vos œuvres en vente.", icone: "i-image", artiste: true },
+  { cle: "materiel", titre: "Matériel", texte: "Vendre votre matériel : pinceaux, toiles, outils…", icone: "i-pinceau", artiste: true },
 ];
 
 const abonner = (f: () => void) => { window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); };
@@ -56,7 +57,7 @@ export function FenetrePublier({ userId, artiste, nom, ville }: { userId: string
     boite = (
       <div className="boite boite-simple"><div className="form">
         <div className="haut"><h2>Publier</h2><a className="fermer" href="#ferme" title="Fermer"><Icone nom="i-croix" /></a></div>
-        <p className="sous">Connectez-vous pour publier une demande de devis, une collaboration, du matériel ou une question.</p>
+        <p className="sous">Connectez-vous pour publier une demande de devis, une collaboration ou une question.</p>
         <div className="actions">
           <Link className="btn btn-ligne" href="/inscription">Créer un compte</Link>
           <Link className="btn btn-accent" href="/connexion?suite=%2Fcommunaute">Se connecter</Link>
@@ -67,7 +68,7 @@ export function FenetrePublier({ userId, artiste, nom, ville }: { userId: string
     boite = (
       <div className="boite boite-simple"><div className="form">
         <div className="haut"><h2>Que voulez-vous publier ?</h2><a className="fermer" href="#ferme" title="Fermer"><Icone nom="i-croix" /></a></div>
-        <p className="sous">Votre publication paraît dans la Communauté.</p>
+        <p className="sous">{artiste ? "Les demandes, collaborations et questions paraissent dans la Communauté ; vos œuvres et votre matériel, dans leurs onglets et sur votre fiche." : "Votre publication paraît dans la Communauté."}</p>
         <div className={`cartes-pub n${cartes.length}`}>
           {cartes.map((c) => (
             <button type="button" key={c.cle} className={`carte-pub t-${c.cle}`} onClick={() => choisir(c.cle)}>
@@ -90,6 +91,8 @@ export function FenetrePublier({ userId, artiste, nom, ville }: { userId: string
         <div className="p-publier"><FormulaireDemande userId={userId} nom={nom} villeParDefaut={ville ?? ""} artiste={null} moyennes={moyennes} /></div>
       </div>
     );
+  } else if (etape === "materiel") {
+    boite = <div className="boite boite-simple"><FormulaireMateriel key={ancre} userId={userId} villeParDefaut={ville} onRetour={retour} /></div>;
   } else if (etape === "oeuvre") {
     boite = <FormulaireOeuvre key={ancre} userId={userId} onRetour={retour} />;
   } else {

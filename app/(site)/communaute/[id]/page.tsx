@@ -145,7 +145,7 @@ async function Discussion({ params }: { params: Promise<{ id: string }> }) {
       {uid && uid === p.user_id && !p.quote_id ? (
         <FenetreAncre ancre="modifier">
           <div className="boite boite-simple">
-            <FormulairePost sujet={(["collaboration", "materiel", "question"].includes(p.topic) ? p.topic : "question") as SujetPost} userId={uid} publication={p} />
+            <FormulairePost sujet={(["collaboration", "question"].includes(p.topic) ? p.topic : "question") as SujetPost} userId={uid} publication={p} />
           </div>
         </FenetreAncre>
       ) : null}

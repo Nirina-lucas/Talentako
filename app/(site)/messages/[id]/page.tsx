@@ -13,7 +13,8 @@ import { CarteCommande } from "@/components/messagerie/CarteCommande";
 import { ModaleAvis } from "@/components/messagerie/Avis";
 import { BoutonEnvoi } from "@/components/messagerie/Boutons";
 import { dateCourte, etatCommande, nombre, prenom, type Commande, type Message } from "@/components/messagerie/outils";
-import { avancerCommande, choisirArtiste, donnerAvis, rangerConversation } from "../actions";
+import { avancerCommande, choisirArtiste, commanderParMessage, donnerAvis, rangerConversation } from "../actions";
+import { FenetreAncre } from "@/components/FenetreAncre";
 import "../../../styles/messagerie.css";
 
 export const metadata: Metadata = { title: "Conversation" };
@@ -86,7 +87,7 @@ async function Conversation({ params, searchParams }: Props) {
   const nbCommandesClient = commandesClientRes.count ?? 0;
 
   const etat = etatCommande(commande);
-  const objet = demande?.title ?? oeuvre?.title ?? "Votre commande";
+  const objet = (commande?.title ?? demande?.title ?? oeuvre?.title ?? "Votre commande") + (commande && commande.quantity > 1 ? ` × ${commande.quantity}` : "");
   const specialite = autre?.specialties?.[0] ? categorie(autre.specialties[0])?.label : null;
   const prixConvenu = commande ? commande.price + (commande.shipping_fee ?? 0) : null;
   const numeroArtiste = autreArtiste && autre?.whatsapp && autre.contacts_visible?.whatsapp !== false ? autre.whatsapp : null;
@@ -117,9 +118,29 @@ async function Conversation({ params, searchParams }: Props) {
   ) : null;
 
   const lienFiche = autreArtiste && autre ? `/artistes/${autre.id}` : null;
+  // Commande simple par message : le client la passe à l'artiste, qui la confirme comme une autre commande
+  const peutCommander = autreArtiste && !!autre;
 
   return (
     <div className="app messagerie vue-fil">
+      {peutCommander ? (
+        <FenetreAncre ancre="commande-message">
+          <div className="boite boite-simple">
+            <form className="form" action={commanderParMessage}>
+              <input type="hidden" name="conversation" value={id} />
+              <div className="haut"><h2>Commander à {prenom(autreNom)}</h2><a className="fermer" href="#ferme" title="Fermer"><Icone nom="i-croix" /></a></div>
+              <p className="sous">Pour une commande convenue ensemble dans la discussion. {prenom(autreNom)} la confirme, puis le suivi (acompte, remise, réception) se fait ici, et la vente compte sur sa fiche.</p>
+              <label><span className="etiquette">Ce que vous commandez</span><input className="champ" name="titre" required maxLength={140} placeholder="Portrait A4 au crayon" /></label>
+              <div className="deux">
+                <label><span className="etiquette">Prix convenu (à l&apos;unité)</span><span className="suffixe"><input className="champ" name="prix" required inputMode="numeric" placeholder="80 000" /><span>Ar</span></span></label>
+                <label><span className="etiquette">Quantité</span><input className="champ" name="quantite" type="number" min={1} defaultValue={1} /></label>
+              </div>
+              <label><span className="etiquette">Précisions (facultatif)</span><textarea className="champ" name="mot" rows={3} maxLength={800} placeholder="Délai, format, remise…" /></label>
+              <div className="actions"><a className="btn btn-ligne" href="#ferme">Annuler</a><button className="btn btn-accent" type="submit"><Icone nom="i-envoi" />Envoyer la commande</button></div>
+            </form>
+          </div>
+        </FenetreAncre>
+      ) : null}
       <ListeConversations lignes={lignes} actif={id} filtre={filtre} chemin="/messages" />
 
       <section className="fil">
@@ -137,7 +158,7 @@ async function Conversation({ params, searchParams }: Props) {
               <Link className="rond-m" href={lienFiche} aria-label="Voir la fiche"><Icone nom="i-oeil" /></Link>
             </>
           ) : null}
-          <MenuConversation conversation={id} archivee={archivee} />
+          <MenuConversation conversation={id} archivee={archivee} peutCommander={peutCommander} />
         </div>
         {epingle}
         <Fil
@@ -238,11 +259,12 @@ async function Conversation({ params, searchParams }: Props) {
 }
 
 // Menu « ⋯ » d'une conversation : Archiver / Désarchiver, Supprimer (pour moi seulement, avec confirmation)
-function MenuConversation({ conversation, archivee }: { conversation: string; archivee: boolean }) {
+function MenuConversation({ conversation, archivee, peutCommander }: { conversation: string; archivee: boolean; peutCommander: boolean }) {
   return (
     <details className="menu-auteur menu-conv">
       <summary title="Plus d'actions" aria-label="Plus d'actions"><Icone nom="i-points" /></summary>
       <div className="menu-auteur-liste">
+        {peutCommander ? <a href="#commande-message"><Icone nom="i-panier" />Passer une commande</a> : null}
         <form action={rangerConversation}>
           <input type="hidden" name="conversation" value={conversation} />
           <input type="hidden" name="action" value={archivee ? "desarchiver" : "archiver"} />

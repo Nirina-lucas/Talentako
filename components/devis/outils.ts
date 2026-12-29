@@ -4,7 +4,7 @@ import { ar } from "@/lib/format";
 export const STATUTS_OUVERTS = ["ouverte", "nouvelle"];
 
 // Colonnes lisibles par tous ; les visiteurs n'ont pas le droit de lire desired_price
-export const COLS_DEMANDE_PUB = "id,client_id,artist_id,title,project_type,category,brief,deadline,delay,city,delivery_mode,ref_images,is_public,status,chosen_artist_id,created_at,edited_at";
+export const COLS_DEMANDE_PUB = "id,client_id,artist_id,title,project_type,category,brief,deadline,delay,city,delivery_mode,ref_images,is_public,status,chosen_artist_id,created_at,edited_at,format,features";
 export const COLS_DEMANDE = `${COLS_DEMANDE_PUB},desired_price`;
 
 export type Demande = {
@@ -25,6 +25,8 @@ export type Demande = {
   chosen_artist_id: string | null;
   created_at: string;
   edited_at?: string | null;
+  format?: string | null;
+  features?: string | null;
   desired_price?: number | null;
 };
 
@@ -91,7 +93,6 @@ export function basculer(liste: string[], valeur: string) {
 export const SUJETS: { cle: string; label: string }[] = [
   { cle: "devis", label: "Devis" },
   { cle: "collaboration", label: "Collaboration" },
-  { cle: "materiel", label: "Matériel" },
   { cle: "question", label: "Question" },
 ];
 export const sujetLabel = (cle: string) => (cle === "devis" ? "Demande de devis" : SUJETS.find((s) => s.cle === cle)?.label ?? "Question");

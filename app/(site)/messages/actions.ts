@@ -70,3 +70,15 @@ export async function rangerConversation(f: FormData) {
   if (action === "desarchiver") redirect(vers(conv, "Conversation désarchivée"));
   redirect(`/messages?toast=${encodeURIComponent(action === "archiver" ? "Conversation archivée : retrouvez-la dans « Archivées »" : "Conversation supprimée de votre messagerie")}`);
 }
+
+// Commande simple passée depuis la conversation (prix convenu ensemble) ; l'artiste la confirme ensuite
+export async function commanderParMessage(f: FormData) {
+  const conv = texte(f, "conversation");
+  if (!UUID.test(conv)) redirect("/messages");
+  const prix = montantDe(texte(f, "prix"));
+  if (prix == null) redirect(vers(conv, "Indiquez le prix convenu"));
+  const quantite = Math.max(1, Math.round(Number(texte(f, "quantite"))) || 1);
+  const sb = await connecte();
+  const { error } = await sb.rpc("commander_par_message", { conv, titre: texte(f, "titre"), prix, quantite, mot: texte(f, "mot") || null });
+  redirect(vers(conv, error ? error.message : "Commande envoyée : l'artiste la confirme dans la conversation"));
+}
